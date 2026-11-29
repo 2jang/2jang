@@ -12,6 +12,8 @@ export interface SchemaColumn {
 export interface SchemaTable {
   id: string;
   name: string;
+  /** 이름이 길어 표 폭을 넘을 때 줄이는 글자 크기. 기본은 13 */
+  nameSize?: number;
   /** 이름 아래에 적는 한 줄 설명 */
   note?: string;
   x: number;
@@ -250,6 +252,7 @@ export const timetableSchema: SchemaData = {
   ],
 };
 
+// 간단히 보기: 지원과 현장 인증에 관련된 표 7개. 페이지에서 처음에 보이는 그림이다.
 export const dongguramiSchema: SchemaData = {
   id: 'donggurami-schema',
   label: '동구라미 데이터 모델 중 지원과 현장 인증 부분',
@@ -298,7 +301,320 @@ export const dongguramiSchema: SchemaData = {
   notes: [
     'uk_aplict_active = UNIQUE(club_id, profile_id, active_flag). active_flag 는 처리 전인 지원서에서만 값이 있는 생성 컬럼입니다.',
     'EventVerification 은 외래 키 없이 UUID 값으로 사용자와 동아리를 가리킵니다.',
-    '그 밖의 테이블: ClubIntro, ClubCategory, Notice, 사진, 토큰, Admin 등',
+    '나머지 표 15개는 자세히 보기에 있습니다.',
+  ],
+};
+
+// 자세히 보기: 2025년 10월 코드의 엔티티 22개 전체. 네 줄로 놓았다(x = 8, 212, 416, 620, 폭 172).
+// Club 으로 가는 선은 셋째·넷째 줄 사이(x 606)와 오른쪽 바깥(x 812)에 모은다.
+export const dongguramiSchemaFull: SchemaData = {
+  id: 'donggurami-schema-full',
+  label: '동구라미 데이터 모델 (테이블 22개)',
+  width: 820,
+  tables: [
+    // 첫째 줄: 계정, 인증 코드, 공지 작성자
+    {
+      id: 'user',
+      name: 'User',
+      note: '학생 계정',
+      x: 8,
+      y: 20,
+      w: 172,
+      columns: [
+        { name: 'user_id', key: 'PK' },
+        { name: 'uuid', key: 'UQ' },
+        { name: 'user_account', key: 'UQ' },
+        { name: 'email', key: 'UQ' },
+        { name: 'role' },
+      ],
+    },
+    {
+      id: 'authToken',
+      name: 'AuthToken',
+      note: '비밀번호 찾기 인증 코드',
+      x: 8,
+      y: 190,
+      w: 172,
+      columns: [{ name: 'user_uuid', key: 'FK' }, { name: 'auth_code' }],
+    },
+    {
+      id: 'withdrawalToken',
+      name: 'WithdrawalToken',
+      note: '회원 탈퇴 인증 코드',
+      x: 8,
+      y: 306,
+      w: 172,
+      columns: [{ name: 'user_uuid', key: 'FK' }, { name: 'withdrawal_code' }],
+    },
+    {
+      id: 'emailToken',
+      name: 'EmailToken',
+      note: '가입 메일 인증',
+      x: 8,
+      y: 422,
+      w: 172,
+      columns: [
+        { name: 'email', key: 'UQ' },
+        { name: 'email_token_uuid', key: 'UQ' },
+        { name: 'is_verified' },
+      ],
+    },
+    {
+      id: 'floorPhoto',
+      name: 'FloorPhoto',
+      note: '동아리방 층별 도면',
+      x: 8,
+      y: 556,
+      w: 172,
+      columns: [{ name: 'floor_photo_floor' }],
+    },
+    {
+      id: 'admin',
+      name: 'Admin',
+      note: '동아리연합회 계정',
+      x: 8,
+      y: 656,
+      w: 172,
+      columns: [{ name: 'admin_id', key: 'PK' }, { name: 'admin_account', key: 'UQ' }, { name: 'role' }],
+    },
+
+    // 둘째 줄: 회원 정보, 현장 인증, 가입 요청, 카테고리, 공지
+    {
+      id: 'profile',
+      name: 'Profile',
+      note: '회원 정보',
+      x: 212,
+      y: 20,
+      w: 172,
+      columns: [
+        { name: 'profile_id', key: 'PK' },
+        { name: 'user_id', key: 'FK' },
+        { name: 'user_name' },
+        { name: 'student_number' },
+        { name: 'user_hp' },
+        { name: 'fcm_token' },
+      ],
+    },
+    {
+      id: 'event',
+      name: 'EventVerification',
+      note: '행사 현장 인증 이력',
+      x: 212,
+      y: 208,
+      w: 172,
+      columns: [
+        { name: 'user_uuid', key: 'UQ' },
+        { name: 'club_uuid' },
+        { name: 'user_id' },
+        { name: 'profile_id' },
+        { name: 'verified_at' },
+      ],
+      main: true,
+    },
+    {
+      id: 'memberTemp',
+      name: 'ClubMemberTemp',
+      note: '기존 부원 가입 요청',
+      x: 212,
+      y: 378,
+      w: 172,
+      columns: [
+        { name: 'club_membertemp_id', key: 'PK' },
+        { name: 'profile_temp_account' },
+        { name: 'total_club_request' },
+      ],
+    },
+    {
+      id: 'category',
+      name: 'ClubCategory',
+      note: '카테고리',
+      x: 212,
+      y: 512,
+      w: 172,
+      columns: [
+        { name: 'club_category_id', key: 'PK' },
+        { name: 'club_category_uuid', key: 'UQ' },
+        { name: 'club_category_name' },
+      ],
+    },
+    {
+      id: 'notice',
+      name: 'Notice',
+      note: '공지',
+      x: 212,
+      y: 656,
+      w: 172,
+      columns: [
+        { name: 'notice_id', key: 'PK' },
+        { name: 'notice_uuid', key: 'UQ' },
+        { name: 'admin_id', key: 'FK' },
+      ],
+    },
+
+    // 셋째 줄: 회원과 동아리를 잇는 표
+    {
+      id: 'members',
+      name: 'ClubMembers',
+      note: '동아리 부원',
+      x: 416,
+      y: 20,
+      w: 172,
+      columns: [
+        { name: 'club_member_uuid', key: 'UQ' },
+        { name: 'profile_id', key: 'FK' },
+        { name: 'club_id', key: 'FK' },
+      ],
+    },
+    {
+      id: 'aplict',
+      name: 'Aplict',
+      note: '지원 기록',
+      x: 416,
+      y: 154,
+      w: 172,
+      columns: [
+        { name: 'aplict_uuid', key: 'UQ' },
+        { name: 'club_id', key: 'FK' },
+        { name: 'profile_id', key: 'FK' },
+        { name: 'aplict_status' },
+        { name: 'aplict_checked' },
+        { name: 'active_flag' },
+        { name: 'uk_aplict_active', key: 'UQ' },
+      ],
+      main: true,
+    },
+    {
+      id: 'accountStatus',
+      name: 'ClubMemberAccountStatus',
+      nameSize: 11.5,
+      note: '동아리별 가입 승인 대기',
+      x: 416,
+      y: 378,
+      w: 172,
+      columns: [
+        { name: 'club_id', key: 'FK' },
+        { name: 'clubmembertemp_id', key: 'FK' },
+      ],
+    },
+    {
+      id: 'mapping',
+      name: 'ClubCategoryMapping',
+      note: '동아리와 카테고리 연결',
+      x: 416,
+      y: 512,
+      w: 172,
+      columns: [
+        { name: 'club_id', key: 'FK' },
+        { name: 'club_category_id', key: 'FK' },
+      ],
+    },
+    {
+      id: 'noticePhoto',
+      name: 'NoticePhoto',
+      note: '공지 사진',
+      x: 416,
+      y: 656,
+      w: 172,
+      columns: [{ name: 'notice_id', key: 'FK' }, { name: 'photo_order' }],
+    },
+
+    // 넷째 줄: 동아리와 동아리 정보
+    {
+      id: 'club',
+      name: 'Club',
+      note: '동아리',
+      x: 620,
+      y: 20,
+      w: 172,
+      columns: [
+        { name: 'club_id', key: 'PK' },
+        { name: 'club_uuid', key: 'UQ' },
+        { name: 'club_name', key: 'UQ' },
+        { name: 'department' },
+        { name: 'club_room_number' },
+      ],
+    },
+    {
+      id: 'leader',
+      name: 'Leader',
+      note: '동아리 회장 계정',
+      x: 620,
+      y: 190,
+      w: 172,
+      columns: [
+        { name: 'leader_account', key: 'UQ' },
+        { name: 'leader_uuid' },
+        { name: 'club_id', key: 'FK' },
+        { name: 'role' },
+      ],
+    },
+    {
+      id: 'intro',
+      name: 'ClubIntro',
+      note: '소개 글 · 모집 글',
+      x: 620,
+      y: 342,
+      w: 172,
+      columns: [
+        { name: 'club_intro_id', key: 'PK' },
+        { name: 'club_id', key: 'FK' },
+        { name: 'club_recruitment' },
+        { name: 'googleForm_url' },
+      ],
+    },
+    {
+      id: 'introPhoto',
+      name: 'ClubIntroPhoto',
+      note: '소개 사진',
+      x: 620,
+      y: 510,
+      w: 172,
+      columns: [{ name: 'club_intro_id', key: 'FK' }, { name: 'photo_order' }],
+    },
+    {
+      id: 'mainPhoto',
+      name: 'ClubMainPhoto',
+      note: '대표 사진',
+      x: 620,
+      y: 626,
+      w: 172,
+      columns: [{ name: 'club_id', key: 'FK' }],
+    },
+    {
+      id: 'hashtag',
+      name: 'ClubHashtag',
+      note: '해시태그',
+      x: 620,
+      y: 724,
+      w: 172,
+      columns: [{ name: 'club_id', key: 'FK' }, { name: 'club_hashtag' }],
+    },
+  ],
+  links: [
+    { from: ['user', 'right'], to: ['profile', 'left'], ends: ['1', '1'] },
+    { from: ['authToken', 'right'], to: ['user', 'right'], ends: ['1', '1'], via: 198 },
+    { from: ['withdrawalToken', 'right'], to: ['user', 'right'], ends: ['1', '1'], via: 198 },
+    { from: ['profile', 'right'], to: ['members', 'left'], ends: ['1', 'N'] },
+    { from: ['profile', 'right'], to: ['aplict', 'left'], ends: ['1', 'N'], via: 398 },
+    { from: ['members', 'right'], to: ['club', 'left'], ends: ['N', '1'] },
+    { from: ['aplict', 'right'], to: ['club', 'left'], ends: ['N', '1'], via: 606 },
+    { from: ['accountStatus', 'right'], to: ['club', 'left'], ends: ['N', '1'], via: 606 },
+    { from: ['mapping', 'right'], to: ['club', 'left'], ends: ['N', '1'], via: 606 },
+    { from: ['memberTemp', 'right'], to: ['accountStatus', 'left'], ends: ['1', 'N'] },
+    { from: ['category', 'right'], to: ['mapping', 'left'], ends: ['1', 'N'] },
+    { from: ['leader', 'right'], to: ['club', 'right'], ends: ['1', '1'], via: 812 },
+    { from: ['intro', 'right'], to: ['club', 'right'], ends: ['1', '1'], via: 812 },
+    { from: ['mainPhoto', 'right'], to: ['club', 'right'], ends: ['1', '1'], via: 812 },
+    { from: ['hashtag', 'right'], to: ['club', 'right'], ends: ['N', '1'], via: 812 },
+    { from: ['intro', 'bottom'], to: ['introPhoto', 'top'], ends: ['1', 'N'] },
+    { from: ['admin', 'right'], to: ['notice', 'left'], ends: ['1', 'N'] },
+    { from: ['notice', 'right'], to: ['noticePhoto', 'left'], ends: ['1', 'N'] },
+  ],
+  notes: [
+    'uk_aplict_active = UNIQUE(club_id, profile_id, active_flag). active_flag 는 처리 전인 지원서에서만 값이 있는 생성 컬럼입니다.',
+    'EventVerification 은 외래 키 없이 UUID 값으로 사용자와 동아리를 가리킵니다.',
+    'AuthToken 과 WithdrawalToken 의 user_uuid 는 User 의 uuid 를 참조합니다.',
+    '표마다 자동 증가 숫자 기본 키가 있고, 그림에는 다른 표가 참조하는 기본 키만 적었습니다.',
   ],
 };
 
