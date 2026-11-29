@@ -1693,6 +1693,15 @@ figcaption {
   min-width: 700px;
 }
 
+/* 간단히 보기 · 자세히 보기 단추가 붙은 DB 구조 그림 */
+.schema-switch {
+  margin-top: 1.4rem;
+}
+
+.case-prose .schema-switch figure {
+  margin-top: 0.7rem;
+}
+
 .schema-column {
   fill: var(--dia-text);
   font-family: var(--mono);

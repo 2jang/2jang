@@ -1,0 +1,43 @@
+---
+// DB 구조 그림을 간단히 보기와 자세히 보기로 바꿔 보여 준다. 처음에는 간단히 보기가 보인다.
+import Schema from './Schema.astro';
+import type { SchemaData } from '../data/schemas';
+
+interface Props {
+  simple: SchemaData;
+  full: SchemaData;
+  caption?: string;
+}
+
+const { simple, full, caption } = Astro.props;
+---
+
+<div class="schema-switch" data-schema-switch>
+  <div class="slider-tabs" role="tablist" aria-label="데이터 모델 보기 방식">
+    <button type="button" role="tab" aria-selected="true" data-schema-view="simple">간단히 보기</button>
+    <button type="button" role="tab" aria-selected="false" data-schema-view="full">자세히 보기</button>
+  </div>
+  <div data-schema-panel="simple">
+    <Schema {...simple} caption={caption} />
+  </div>
+  <div data-schema-panel="full" hidden>
+    <Schema {...full} caption={caption} />
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-schema-switch]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-schema-view]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-schema-panel]'));
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const view = tab.dataset.schemaView;
+        tabs.forEach((item) => item.setAttribute('aria-selected', item === tab ? 'true' : 'false'));
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.schemaPanel !== view;
+        });
+      });
+    });
+  });
+</script>

@@ -92,7 +92,13 @@ const height = notes.length > 0 ? noteTop + (notes.length - 1) * 18 + 12 : botto
                 stroke={table.main ? 'var(--dia-main-edge)' : 'var(--dia-edge)'}
                 stroke-width={table.main ? 2 : 1.25}
               />
-              <text x={table.x + 12} y={table.y + 20} font-weight="600" fill="var(--dia-text)">
+              <text
+                x={table.x + 12}
+                y={table.y + 20}
+                font-weight="600"
+                font-size={table.nameSize}
+                fill="var(--dia-text)"
+              >
                 {table.name}
               </text>
               {table.note && (
