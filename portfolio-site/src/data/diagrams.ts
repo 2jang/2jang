@@ -7,7 +7,7 @@ export interface DiagramBox {
   h: number;
   name: string;
   lines?: string[];
-  /** 직접 만들었거나 일부라도 만든 부분이면 강조한다. 일부만 만든 곳은 그림 설명에 적는다. */
+  /** 절반 이상 만들었거나 핵심 부분을 만든 곳이면 강조한다. 그 밖에 일부만 만든 곳은 그림 설명에 적는다. */
   main?: boolean;
 }
 
@@ -67,7 +67,7 @@ export const hwaseongArch: DiagramData = {
     },
     { x: 362, y: 60, w: 144, h: 56, name: '결과 JSON', lines: ['지표 파일 20개'], main: true },
     { x: 24, y: 182, w: 120, h: 56, name: '브라우저', lines: ['교통 담당자'] },
-    { x: 200, y: 182, w: 100, h: 56, name: 'Caddy', lines: ['HTTPS 처리'], main: true },
+    { x: 200, y: 182, w: 100, h: 56, name: 'Caddy', lines: ['HTTPS 처리'] },
     {
       x: 324,
       y: 182,
@@ -78,10 +78,10 @@ export const hwaseongArch: DiagramData = {
       main: true,
     },
     { x: 600, y: 182, w: 136, h: 56, name: 'AI 프로바이더', lines: ['4종 · 장애 시 대체 호출'] },
-    { x: 24, y: 278, w: 150, h: 56, name: 'Cloudflare Pages', lines: ['정적 프론트엔드'], main: true },
+    { x: 24, y: 278, w: 150, h: 56, name: 'Cloudflare Pages', lines: ['정적 프론트엔드'] },
     { x: 24, y: 374, w: 124, h: 40, name: 'main에 push' },
     { x: 171, y: 374, w: 124, h: 40, name: '테스트 통과', main: true },
-    { x: 318, y: 374, w: 124, h: 40, name: 'SSH 배포', main: true },
+    { x: 318, y: 374, w: 124, h: 40, name: 'SSH 배포' },
     { x: 465, y: 374, w: 124, h: 40, name: '헬스체크 대기', main: true },
     { x: 612, y: 374, w: 124, h: 40, name: '외부 접속 확인', main: true },
   ],
@@ -122,10 +122,9 @@ export const dongguramiArch: DiagramData = {
       h: 72,
       name: 'Spring Boot 3 서버',
       lines: ['Security · CORS · JWT 필터', '레이트리밋 → 도메인 서비스 → JPA'],
-      main: true,
     },
-    { x: 596, y: 60, w: 140, h: 56, name: 'MySQL 8', lines: ['회원 · 동아리 · 지원서'], main: true },
-    { x: 596, y: 148, w: 140, h: 56, name: 'Redis', lines: ['리프레시 토큰 · 요청 제한'], main: true },
+    { x: 596, y: 60, w: 140, h: 56, name: 'MySQL 8', lines: ['회원 · 동아리 · 지원서'] },
+    { x: 596, y: 148, w: 140, h: 56, name: 'Redis', lines: ['리프레시 토큰 · 요청 제한'] },
     { x: 24, y: 244, w: 160, h: 56, name: 'FCM', lines: ['합격 여부 푸시 알림'] },
     { x: 208, y: 244, w: 160, h: 56, name: 'Naver SMTP', lines: ['학교 메일 인증'] },
     { x: 392, y: 244, w: 160, h: 56, name: 'AWS S3', lines: ['사진 업로드'] },
@@ -152,11 +151,11 @@ export const dongguramiDeploy: DiagramData = {
   boxes: [
     { x: 24, y: 88, w: 124, h: 56, name: 'PR 머지', lines: ['main 브랜치'], main: true },
     { x: 168, y: 88, w: 116, h: 56, name: '빌드 · 전송', lines: ['GitHub Actions'] },
-    { x: 304, y: 88, w: 144, h: 56, name: '새 WAS 기동', lines: ['미사용 포트에서 실행'], main: true },
+    { x: 304, y: 88, w: 144, h: 56, name: '새 WAS 기동', lines: ['미사용 포트에서 실행'] },
     { x: 608, y: 88, w: 128, h: 56, name: '트래픽 전환', lines: ['이전 버전 종료'] },
     { x: 444, y: 208, w: 168, h: 56, name: '자가복구', lines: ['전체 종료 후 재시작'], main: true },
   ],
-  diamonds: [{ cx: 528, cy: 116, rx: 60, ry: 40, lines: ['헬스체크', '통과?'], main: true }],
+  diamonds: [{ cx: 528, cy: 116, rx: 60, ry: 40, lines: ['헬스체크', '통과?'] }],
   arrows: [
     'M148 116H168',
     'M284 116H304',
@@ -182,7 +181,7 @@ export const privacyLensArch: DiagramData = {
     { x: 24, y: 390, w: 712, h: 102, name: '분석 엔진 · 서버 한 대에 하나 (OCR → 객체 검출 → 판정 → 가림)' },
   ],
   boxes: [
-    { x: 24, y: 60, w: 160, h: 56, name: '브라우저', lines: ['사진 업로드 · 진행 표시'], main: true },
+    { x: 24, y: 60, w: 160, h: 56, name: '브라우저', lines: ['사진 업로드 · 진행 표시'] },
     { x: 290, y: 60, w: 180, h: 56, name: 'Cloudflare Tunnel', lines: ['개인 도메인 · HTTPS'], main: true },
     {
       x: 40,
@@ -297,15 +296,7 @@ export const privacyLensEngine: DiagramData = {
       lines: ['PaddleOCR 추론을', '전용 스레드 1개에 고정'],
       main: true,
     },
-    {
-      x: 209,
-      y: 212,
-      w: 156,
-      h: 68,
-      name: '객체 검출',
-      lines: ['번호판 · 증명사진 · 물건', '팀원 모델을 엔진에 연결'],
-      main: true,
-    },
+    { x: 209, y: 212, w: 156, h: 68, name: '객체 검출', lines: ['번호판 · 증명사진 · 물건', '모델과 검출 코드는 팀원'] },
     {
       x: 394,
       y: 212,
