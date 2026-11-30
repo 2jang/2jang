@@ -87,7 +87,7 @@ export const mainProjects: Project[] = [
     service: '수원대 동아리 모집 플랫폼',
     summary:
       '수원대학교 중앙동아리의 모집 과정을 한곳에 모은 서비스입니다. 학생은 동아리를 찾아 지원하고, 회장은 지원자를 선발하고, 동아리연합회는 동아리와 공지를 관리합니다.',
-    period: '2025.09 ~ 2025.10',
+    period: '2025.05 ~ 2025.12',
     role: '2기 백엔드 팀장',
     tech: ['Spring Boot 3', 'JPA', 'MySQL'],
     path: 'projects/donggurami/',
