@@ -118,9 +118,9 @@ const markerId = `${id}-arrow`;
           <g>
             <polygon
               points={`${d.cx - d.rx},${d.cy} ${d.cx},${d.cy - d.ry} ${d.cx + d.rx},${d.cy} ${d.cx},${d.cy + d.ry}`}
-              fill="var(--dia-box)"
-              stroke="var(--dia-edge)"
-              stroke-width="1.25"
+              fill={d.main ? 'var(--dia-main)' : 'var(--dia-box)'}
+              stroke={d.main ? 'var(--dia-main-edge)' : 'var(--dia-edge)'}
+              stroke-width={d.main ? 2 : 1.25}
             />
             {d.lines.map((line, i) => (
               <text

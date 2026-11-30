@@ -112,7 +112,8 @@ export const mainProjects: Project[] = [
     tech: ['FastAPI', 'PaddleOCR', 'asyncio'],
     path: 'projects/privacy-lens/',
     repos: [{ label: 'GitHub', url: 'https://github.com/2026-usw-project/privacy-lens' }],
-    demo: { url: 'https://privacy-lens.2jang.dev', up: true },
+    // 2026-11-30 확인: 주소가 502 를 응답해 링크를 숨겼다. 서버를 다시 켜면 up 을 true 로 되돌린다.
+    demo: { url: 'https://privacy-lens.2jang.dev', up: false },
     cover: {
       kind: 'window-phone',
       window: 'privacy-lens/pc/10-protected-parcel.webp',
