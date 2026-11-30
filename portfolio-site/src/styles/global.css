@@ -2017,6 +2017,11 @@ body:has(.lightbox[open]) {
     padding-inline: 0.45rem;
   }
 
+  /* 좁은 화면에서는 긴 표 머리글을 줄바꿈해 표가 화면 밖으로 나가지 않게 한다. */
+  .case-prose th {
+    white-space: normal;
+  }
+
   .slider-arrow.prev {
     left: 0.3rem;
   }

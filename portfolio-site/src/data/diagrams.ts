@@ -232,7 +232,7 @@ export const privacyLensArch: DiagramData = {
       w: 204,
       h: 68,
       name: '엔진 배정',
-      lines: ['유휴 엔진에 1건씩 · 담당 엔진 고정', '처리 전 연결 실패만 재시도'],
+      lines: ['빈 엔진에 1건씩 · 담당 엔진 고정', '처리 전 연결 실패만 재시도'],
       main: true,
     },
     { x: 40, y: 422, w: 204, h: 56, name: '엔진 1', lines: ['홈서버(미니PC)'], main: true },
@@ -294,7 +294,7 @@ export const privacyLensEngine: DiagramData = {
       lines: ['PaddleOCR 추론을', '전용 스레드 1개에 고정'],
       main: true,
     },
-    { x: 209, y: 212, w: 156, h: 68, name: '객체 검출', lines: ['번호판 · 증명사진 · 물건', 'YOLO 모델은 팀원이 학습'] },
+    { x: 209, y: 212, w: 156, h: 68, name: '객체 검출', lines: ['번호판 · 증명사진 · 물건', '모델과 검출 코드는 팀원'] },
     {
       x: 394,
       y: 212,
