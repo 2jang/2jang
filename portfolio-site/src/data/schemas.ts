@@ -116,7 +116,6 @@ export const washcallSchema: SchemaData = {
         { name: 'machine_uuid', key: 'PK' },
         { name: 'machine_id', key: 'UQ' },
       ],
-      main: true,
     },
     { id: 'time', name: 'time_table', note: '코스별 평균 시간', x: 20, y: 362, w: 196 },
     {
@@ -131,7 +130,7 @@ export const washcallSchema: SchemaData = {
     { id: 'standard', name: 'standard_table', note: '기기별 진동 기준값 이력', x: 544, y: 362, w: 196 },
     { id: 'tip', name: 'ai_tip_cache', note: 'AI 추천 문구 캐시', x: 20, y: 488, w: 196, main: true },
     { id: 'weather', name: 'weather_cache', note: '기상청 예보 캐시', x: 264, y: 488, w: 232, main: true },
-    { id: 'raw', name: 'raw_sensor_data', note: '센서 원시 샘플', x: 544, y: 488, w: 196, main: true },
+    { id: 'raw', name: 'raw_sensor_data', note: '센서 측정값', x: 544, y: 488, w: 196, main: true },
   ],
   links: [
     { from: ['user', 'right'], to: ['reservation', 'left'], ends: ['1', 'N'] },
@@ -144,7 +143,7 @@ export const washcallSchema: SchemaData = {
   ],
   marks: [
     { x: 20, y: 350, text: '집계와 기준값' },
-    { x: 20, y: 476, text: '캐시와 원시 데이터' },
+    { x: 20, y: 476, text: '캐시와 센서 측정값' },
   ],
 };
 
