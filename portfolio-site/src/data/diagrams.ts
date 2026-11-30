@@ -63,7 +63,7 @@ export const hwaseongArch: DiagramData = {
       lines: ['지표 계산 · 시뮬레이션', '수집 · 격자 조인은 팀원'],
       main: true,
     },
-    { x: 362, y: 60, w: 144, h: 56, name: '결과 JSON', lines: ['지표 파일 21개'] },
+    { x: 362, y: 60, w: 144, h: 56, name: '결과 JSON', lines: ['지표 파일 20개'] },
     { x: 24, y: 182, w: 120, h: 56, name: '브라우저', lines: ['교통 담당자'] },
     { x: 200, y: 182, w: 100, h: 56, name: 'Caddy', lines: ['HTTPS 처리'] },
     {
@@ -81,7 +81,7 @@ export const hwaseongArch: DiagramData = {
     { x: 171, y: 374, w: 124, h: 40, name: '테스트 통과', main: true },
     { x: 318, y: 374, w: 124, h: 40, name: 'SSH 배포' },
     { x: 465, y: 374, w: 124, h: 40, name: '헬스체크 대기', main: true },
-    { x: 612, y: 374, w: 124, h: 40, name: '외부 접속 확인' },
+    { x: 612, y: 374, w: 124, h: 40, name: '외부 접속 확인', main: true },
   ],
   arrows: [
     'M154 88H178',
