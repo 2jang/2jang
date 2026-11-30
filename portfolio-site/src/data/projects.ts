@@ -68,9 +68,10 @@ export const mainProjects: Project[] = [
       { label: 'GitHub (백엔드)', url: 'https://github.com/2026-AIHwaseong-project/hwaseong-dashboard-backend' },
       { label: 'GitHub (프론트엔드)', url: 'https://github.com/2026-AIHwaseong-project/hwaseong-dashboard' },
     ],
+    // 2026-12-01: 홈서버로 옮기는 동안 서비스 링크를 모두 숨겼다. 호스팅을 마치면 up 을 true 로 되돌린다.
     demo: {
       url: 'https://hwaseong-dashboard.pages.dev',
-      up: true,
+      up: false,
       note: '대회 종료 후 서버를 내려, 녹화된 데이터로 동작하는 보관판입니다.',
     },
     cover: {
@@ -92,7 +93,8 @@ export const mainProjects: Project[] = [
     tech: ['Spring Boot 3', 'JPA', 'MySQL'],
     path: 'projects/donggurami/',
     repos: [{ label: 'GitHub', url: 'https://github.com/2jang/USW-Circle-Link-Server' }],
-    demo: { url: 'https://donggurami.net', up: true },
+    // 2026-12-01: 홈서버로 옮기는 동안 서비스 링크를 모두 숨겼다. 호스팅을 마치면 up 을 true 로 되돌린다.
+    demo: { url: 'https://donggurami.net', up: false },
     cover: {
       kind: 'phones',
       left: 'donggurami/mobile/app-01-list.webp',
@@ -139,7 +141,8 @@ export const subProjects: Project[] = [
       { label: 'GitHub (서버)', url: 'https://github.com/2jang/WashCall-Server' },
       { label: 'GitHub (웹)', url: 'https://github.com/2jang/WashCall-Web' },
     ],
-    demo: { url: 'https://washcall.2jang.dev', up: true },
+    // 2026-12-01 확인: 주소를 찾지 못해(DNS 기록 없음) 링크를 숨겼다. 홈서버에 다시 올리면 up 을 true 로 되돌린다.
+    demo: { url: 'https://washcall.2jang.dev', up: false },
     cover: {
       kind: 'browser-phone',
       browser: 'washcall/pc/04-realtime-status.webp',
@@ -178,7 +181,8 @@ export const subProjects: Project[] = [
     tech: ['Spring Boot 3', 'MyBatis', 'JSP'],
     path: 'projects/easygym/',
     repos: [{ label: 'GitHub', url: 'https://github.com/2jang/easyGym' }],
-    demo: { url: 'https://easygym.2jang.dev', up: true },
+    // 2026-12-01 확인: 주소를 찾지 못해(DNS 기록 없음) 링크를 숨겼다. 홈서버에 다시 올리면 up 을 true 로 되돌린다.
+    demo: { url: 'https://easygym.2jang.dev', up: false },
     cover: {
       kind: 'browser-phone',
       browser: 'easygym/pc/05-list.webp',
@@ -219,7 +223,8 @@ export const subProjects: Project[] = [
     path: 'projects/suwon-ai/',
     award: '대상',
     repos: [{ label: 'GitHub', url: 'https://github.com/2jang/sw-hackathon-react' }],
-    demo: { url: 'https://suwonai.2jang.dev', up: true },
+    // 2026-12-01 확인: 주소를 찾지 못해(DNS 기록 없음) 링크를 숨겼다. 홈서버에 다시 올리면 up 을 true 로 되돌린다.
+    demo: { url: 'https://suwonai.2jang.dev', up: false },
     cover: {
       kind: 'browser-phone',
       browser: 'suwon-ai/pc/01-home.webp',
