@@ -412,7 +412,7 @@ export const shotSets: Record<string, ShotSet> = {
   },
 
   washcall: {
-    note: '화면은 앱의 목업 모드(데모 데이터)로 촬영했습니다. 혼잡도 그래프만 운영 중에 쌓인 집계 값입니다. 화면 디자인과 화면 로직 대부분은 팀원 작업입니다.',
+    note: '화면은 서버 없이 예시 데이터로 동작하는 데모 모드에서 촬영했습니다. 혼잡도 그래프만 운영 중에 쌓인 실제 값입니다. 화면 디자인과 화면 동작 대부분은 팀원 작업입니다.',
     extras: [{ file: `${WCW}/pc/00-overview`, id: 'overview', device: 'pc' }],
     tabs: [
       {
@@ -437,7 +437,7 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${WCW}/mobile/07-notify-me-during-wash`,
             title: '알림 받기',
-            desc: '돌아가고 있는 세탁기에도 완료 알림을 신청할 수 있습니다.',
+            desc: '이미 사용 중인 세탁기에도 완료 알림을 신청할 수 있습니다.',
           },
           {
             file: `${WCW}/mobile/08-vacancy-alert-on`,
