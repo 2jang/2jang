@@ -68,11 +68,11 @@ export const mainProjects: Project[] = [
       { label: 'GitHub (백엔드)', url: 'https://github.com/2026-AIHwaseong-project/hwaseong-dashboard-backend' },
       { label: 'GitHub (프론트엔드)', url: 'https://github.com/2026-AIHwaseong-project/hwaseong-dashboard' },
     ],
-    // 2026-12-01: 홈서버로 옮기는 동안 서비스 링크를 모두 숨겼다. 호스팅을 마치면 up 을 true 로 되돌린다.
+    // 2026-12-01: 화면은 Cloudflare Pages, 서버는 홈서버(Cloudflare Tunnel)로 옮겨 다시 열었다.
     demo: {
-      url: 'https://hwaseong-dashboard.pages.dev',
-      up: false,
-      note: '대회 종료 후 서버를 내려, 녹화된 데이터로 동작하는 보관판입니다.',
+      url: 'https://hwaseong.2jang.dev',
+      up: true,
+      note: '대회가 끝난 뒤 개인 홈서버로 옮겨 운영하는 데모입니다. 서버가 꺼져 있으면 녹화된 데이터로 동작합니다.',
     },
     cover: {
       kind: 'browsers',
@@ -93,7 +93,7 @@ export const mainProjects: Project[] = [
     tech: ['Spring Boot 3', 'JPA', 'MySQL'],
     path: 'projects/donggurami/',
     repos: [{ label: 'GitHub', url: 'https://github.com/2jang/USW-Circle-Link-Server' }],
-    // 2026-12-01: 홈서버로 옮기는 동안 서비스 링크를 모두 숨겼다. 호스팅을 마치면 up 을 true 로 되돌린다.
+    // 2026-12-01: 홈서버에는 서버(API)만 올렸다(donggurami-api.2jang.dev). 화면을 올리기 전까지 링크를 숨겨 둔다.
     demo: { url: 'https://donggurami.net', up: false },
     cover: {
       kind: 'phones',
@@ -114,8 +114,8 @@ export const mainProjects: Project[] = [
     tech: ['FastAPI', 'PaddleOCR', 'asyncio'],
     path: 'projects/privacy-lens/',
     repos: [{ label: 'GitHub', url: 'https://github.com/2026-usw-project/privacy-lens' }],
-    // 2026-11-30 확인: 주소가 502 를 응답해 링크를 숨겼다. 서버를 다시 켜면 up 을 true 로 되돌린다.
-    demo: { url: 'https://privacy-lens.2jang.dev', up: false },
+    // 2026-12-01: 홈서버(Cloudflare Tunnel)에서 다시 열었다.
+    demo: { url: 'https://privacy-lens.2jang.dev', up: true },
     cover: {
       kind: 'window-phone',
       window: 'privacy-lens/pc/10-protected-parcel.webp',
@@ -141,8 +141,8 @@ export const subProjects: Project[] = [
       { label: 'GitHub (서버)', url: 'https://github.com/2jang/WashCall-Server' },
       { label: 'GitHub (웹)', url: 'https://github.com/2jang/WashCall-Web' },
     ],
-    // 2026-12-01 확인: 주소를 찾지 못해(DNS 기록 없음) 링크를 숨겼다. 홈서버에 다시 올리면 up 을 true 로 되돌린다.
-    demo: { url: 'https://washcall.2jang.dev', up: false },
+    // 2026-12-01: 화면은 Cloudflare Pages, 서버는 홈서버(Cloudflare Tunnel)로 다시 열었다.
+    demo: { url: 'https://washcall.2jang.dev', up: true },
     cover: {
       kind: 'browser-phone',
       browser: 'washcall/pc/04-realtime-status.webp',
@@ -162,6 +162,8 @@ export const subProjects: Project[] = [
     tech: ['Python', 'PyTorch', 'FastAPI'],
     path: 'projects/deepfake-voice/',
     repos: [{ label: 'GitHub', url: 'https://github.com/2jang/DeepFake-Voice' }],
+    // 2026-12-01: 홈서버(Cloudflare Tunnel)에 웹 데모를 올렸다.
+    demo: { url: 'https://deepfake.2jang.dev', up: true },
     cover: {
       kind: 'browsers',
       back: 'deepfake-voice/pc/04-result-fake.webp',
@@ -181,8 +183,8 @@ export const subProjects: Project[] = [
     tech: ['Spring Boot 3', 'MyBatis', 'JSP'],
     path: 'projects/easygym/',
     repos: [{ label: 'GitHub', url: 'https://github.com/2jang/easyGym' }],
-    // 2026-12-01 확인: 주소를 찾지 못해(DNS 기록 없음) 링크를 숨겼다. 홈서버에 다시 올리면 up 을 true 로 되돌린다.
-    demo: { url: 'https://easygym.2jang.dev', up: false },
+    // 2026-12-01: 홈서버(Cloudflare Tunnel)로 다시 열었다.
+    demo: { url: 'https://easygym.2jang.dev', up: true },
     cover: {
       kind: 'browser-phone',
       browser: 'easygym/pc/05-list.webp',
@@ -203,6 +205,8 @@ export const subProjects: Project[] = [
     path: 'projects/timetable/',
     award: '우수상',
     repos: [{ label: 'GitHub', url: 'https://github.com/USW-Scytale/timetable-backend' }],
+    // 2026-12-01: 화면은 Cloudflare Pages, 서버는 홈서버(Cloudflare Tunnel)에 올렸다.
+    demo: { url: 'https://timetable.2jang.dev', up: true },
     cover: {
       kind: 'browser-phone',
       browser: 'timetable/pc/08-result-compare.webp',
@@ -223,8 +227,8 @@ export const subProjects: Project[] = [
     path: 'projects/suwon-ai/',
     award: '대상',
     repos: [{ label: 'GitHub', url: 'https://github.com/2jang/sw-hackathon-react' }],
-    // 2026-12-01 확인: 주소를 찾지 못해(DNS 기록 없음) 링크를 숨겼다. 홈서버에 다시 올리면 up 을 true 로 되돌린다.
-    demo: { url: 'https://suwonai.2jang.dev', up: false },
+    // 2026-12-01: 화면은 Cloudflare Pages, 서버는 홈서버(Cloudflare Tunnel)로 다시 열었다.
+    demo: { url: 'https://suwonai.2jang.dev', up: true },
     cover: {
       kind: 'browser-phone',
       browser: 'suwon-ai/pc/01-home.webp',
@@ -244,6 +248,8 @@ export const subProjects: Project[] = [
     tech: ['Flask', '카카오 i 오픈빌더', 'JavaScript'],
     path: 'projects/dbti/',
     repos: [{ label: 'GitHub', url: 'https://github.com/2jang/DBTI' }],
+    // 2026-12-01: 홈서버(Cloudflare Tunnel)에 웹 성향 검사를 올렸다.
+    demo: { url: 'https://dbti.2jang.dev', up: true },
     cover: {
       kind: 'phones',
       left: 'dbti/mobile/03-web-start.webp',
