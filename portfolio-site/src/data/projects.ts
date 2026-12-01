@@ -65,8 +65,8 @@ export const mainProjects: Project[] = [
     tech: ['FastAPI', 'Docker Compose', 'GitHub Actions'],
     path: 'projects/hwaseong-dashboard/',
     repos: [
-      { label: 'GitHub (백엔드)', url: 'https://github.com/2026-AIHwaseong-project/hwaseong-dashboard-backend' },
-      { label: 'GitHub (프론트엔드)', url: 'https://github.com/2026-AIHwaseong-project/hwaseong-dashboard' },
+      { label: 'GitHub (백엔드)', url: 'https://github.com/2jang/hwaseong-dashboard-backend' },
+      { label: 'GitHub (프론트엔드)', url: 'https://github.com/2jang/hwaseong-dashboard' },
     ],
     // 2026-12-01: 화면은 Cloudflare Pages, 서버는 홈서버(Cloudflare Tunnel)로 옮겨 다시 열었다.
     demo: {
@@ -93,8 +93,12 @@ export const mainProjects: Project[] = [
     tech: ['Spring Boot 3', 'JPA', 'MySQL'],
     path: 'projects/donggurami/',
     repos: [{ label: 'GitHub', url: 'https://github.com/2jang/USW-Circle-Link-Server' }],
-    // 2026-12-01: 홈서버에는 서버(API)만 올렸다(donggurami-api.2jang.dev). 화면을 올리기 전까지 링크를 숨겨 둔다.
-    demo: { url: 'https://donggurami.net', up: false },
+    // 2026-12-01: 학생 화면은 Cloudflare Pages(2jang/USW-Circle-Link-APP), 서버는 홈서버(Cloudflare Tunnel)에 올렸다.
+    demo: {
+      url: 'https://donggurami.2jang.dev',
+      up: true,
+      note: '개인 저장소의 서버와 개인정보를 가짜 값으로 바꾼 데이터로 운영하는 데모입니다.',
+    },
     cover: {
       kind: 'phones',
       left: 'donggurami/mobile/app-01-list.webp',
@@ -113,7 +117,7 @@ export const mainProjects: Project[] = [
     role: '백엔드 · 배포',
     tech: ['FastAPI', 'PaddleOCR', 'asyncio'],
     path: 'projects/privacy-lens/',
-    repos: [{ label: 'GitHub', url: 'https://github.com/2026-usw-project/privacy-lens' }],
+    repos: [{ label: 'GitHub', url: 'https://github.com/2jang/privacy-lens' }],
     // 2026-12-01: 홈서버(Cloudflare Tunnel)에서 다시 열었다.
     demo: { url: 'https://privacy-lens.2jang.dev', up: true },
     cover: {
@@ -204,7 +208,7 @@ export const subProjects: Project[] = [
     tech: ['FastAPI', 'SQLAlchemy', 'MySQL'],
     path: 'projects/timetable/',
     award: '우수상',
-    repos: [{ label: 'GitHub', url: 'https://github.com/USW-Scytale/timetable-backend' }],
+    repos: [{ label: 'GitHub', url: 'https://github.com/2jang/timetable-backend' }],
     // 2026-12-01: 화면은 Cloudflare Pages, 서버는 홈서버(Cloudflare Tunnel)에 올렸다.
     demo: { url: 'https://timetable.2jang.dev', up: true },
     cover: {
