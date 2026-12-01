@@ -93,8 +93,12 @@ export const mainProjects: Project[] = [
     tech: ['Spring Boot 3', 'JPA', 'MySQL'],
     path: 'projects/donggurami/',
     repos: [{ label: 'GitHub', url: 'https://github.com/2jang/USW-Circle-Link-Server' }],
-    // 2026-12-01: 홈서버에는 서버(API)만 올렸다(donggurami-api.2jang.dev). 화면을 올리기 전까지 링크를 숨겨 둔다.
-    demo: { url: 'https://donggurami.net', up: false },
+    // 2026-12-01: 학생 화면은 Cloudflare Pages(2jang/USW-Circle-Link-APP), 서버는 홈서버(Cloudflare Tunnel)에 올렸다.
+    demo: {
+      url: 'https://donggurami.2jang.dev',
+      up: true,
+      note: '개인 저장소의 서버와 개인정보를 가짜 값으로 바꾼 데이터로 운영하는 데모입니다.',
+    },
     cover: {
       kind: 'phones',
       left: 'donggurami/mobile/app-01-list.webp',
