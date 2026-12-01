@@ -86,6 +86,12 @@ npm run build
 node scripts/make-site-images.mjs
 ```
 
+GitHub 프로필 README 맨 위의 배너(저장소 루트의 `assets/banner.png`)도 같은 스크립트로 만듭니다. 첫 화면의 제목 부분만 찍습니다.
+
+```bash
+node scripts/make-site-images.mjs --banner=../assets/banner.png
+```
+
 ## 배포
 
 배포 주소는 `astro.config.mjs` 의 `site`(`https://2jang.dev`)입니다. 링크 미리보기와 대표 주소(canonical)에 쓰이므로, 주소가 바뀌면 함께 고칩니다.

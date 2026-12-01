@@ -8,6 +8,10 @@
 //   컴퓨터에 설치된 Edge 나 Chrome 을 화면 없이 실행한다. 다른 브라우저를 쓰려면
 //   BROWSER_PATH 환경 변수에 실행 파일 경로를 적는다.
 // - 첫 화면 문구나 그림을 바꿨으면 다시 실행하고, 만들어진 그림을 다시 빌드에 넣는다.
+//
+// GitHub 프로필 README 맨 위에 넣는 배너도 같은 방법으로 만든다. 저장할 경로를 함께 적는다.
+//
+//   node scripts/make-site-images.mjs --banner=../assets/banner.png
 import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
@@ -57,22 +61,24 @@ async function makeFavicon() {
   console.log(`favicon.ico  ${images.map((image) => image.size).join(', ')}px  ${fs.statSync(file).size}B`);
 }
 
-// ---- 링크 미리보기 그림 ----------------------------------------------------
-
-const WIDTH = 1200;
-const HEIGHT = 630;
-// 화면을 1000x525 로 놓고 두 배로 찍은 뒤 1200x630 으로 줄인다. 글자가 사이트보다 조금 크게 나온다.
-const VIEW_WIDTH = 1000;
-const VIEW_HEIGHT = 525;
+// ---- 첫 화면을 찍어서 만드는 그림 --------------------------------------------
 
 // 첫 화면만 남기고 나머지는 숨긴다.
-const captureStyle = `<style>
+const heroOnly = `
   .topbar, .skip-link, .hero-actions, main > section:not(.hero), .footer { display: none !important; }
   html, body, main, .hero { height: 100%; }
   html, body { overflow: hidden; }
   .hero-inner { height: 100%; min-height: 0; grid-template-columns: 1.08fr 0.92fr; }
   .hero-copy { padding: 0; }
-</style>`;
+`;
+
+// 화면을 작게 놓고 두 배로 찍은 뒤 줄인다. 글자가 사이트보다 조금 크게 나온다.
+const shots = {
+  // 링크 미리보기 그림. 1000x525 화면 → 1200x630
+  share: { view: [1000, 525], size: [1200, 630], style: heroOnly },
+  // 프로필 README 배너. 소개 글은 README 본문에 적으므로 제목만 남긴다. 1000x300 화면 → 1200x360
+  banner: { view: [1000, 300], size: [1200, 360], style: `${heroOnly} .hero-intro { display: none !important; }` },
+};
 
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -113,39 +119,42 @@ function run(command, args) {
   });
 }
 
-async function makeShareImage() {
+/** 빌드된 메인 페이지의 첫 화면을 찍어 file 에 저장한다. */
+async function captureHero(name, file) {
+  const shotSpec = shots[name];
+  const label = path.basename(file);
   const indexFile = path.join(distDir, 'index.html');
   if (!fs.existsSync(indexFile)) {
-    console.log('og-image.png  건너뜀: dist/index.html 이 없습니다. 먼저 npm run build 를 실행하세요.');
+    console.log(`${label}  건너뜀: dist/index.html 이 없습니다. 먼저 npm run build 를 실행하세요.`);
     return;
   }
   const browser = findBrowser();
   if (!browser) {
-    console.log('og-image.png  건너뜀: Edge 나 Chrome 을 찾지 못했습니다. BROWSER_PATH 로 경로를 알려 주세요.');
+    console.log(`${label}  건너뜀: Edge 나 Chrome 을 찾지 못했습니다. BROWSER_PATH 로 경로를 알려 주세요.`);
     return;
   }
 
-  const page = fs.readFileSync(indexFile, 'utf8').replace('</head>', `${captureStyle}</head>`);
+  const page = fs.readFileSync(indexFile, 'utf8').replace('</head>', `<style>${shotSpec.style}</style></head>`);
 
-  // 빌드 결과를 잠깐 서버로 띄운다. /__share 는 첫 화면만 남긴 메인 페이지다.
+  // 빌드 결과를 잠깐 서버로 띄운다. /__hero 는 첫 화면만 남긴 메인 페이지다.
   const server = http.createServer((request, response) => {
     const { pathname } = new URL(request.url, 'http://localhost');
-    if (pathname === '/__share') {
+    if (pathname === '/__hero') {
       response.writeHead(200, { 'content-type': types['.html'] }).end(page);
       return;
     }
-    let file = path.join(distDir, decodeURIComponent(pathname));
-    if (!file.startsWith(distDir)) {
+    let target = path.join(distDir, decodeURIComponent(pathname));
+    if (!target.startsWith(distDir)) {
       response.writeHead(403).end();
       return;
     }
-    if (pathname.endsWith('/')) file = path.join(file, 'index.html');
-    fs.readFile(file, (error, data) => {
+    if (pathname.endsWith('/')) target = path.join(target, 'index.html');
+    fs.readFile(target, (error, data) => {
       if (error) {
         response.writeHead(404).end();
         return;
       }
-      response.writeHead(200, { 'content-type': types[path.extname(file)] ?? 'application/octet-stream' }).end(data);
+      response.writeHead(200, { 'content-type': types[path.extname(target)] ?? 'application/octet-stream' }).end(data);
     });
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -154,6 +163,8 @@ async function makeShareImage() {
   // 평소 쓰는 브라우저 설정을 건드리지 않게 임시 폴더를 프로필로 쓴다.
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'site-images-'));
   const shot = path.join(work, 'shot.png');
+  const [viewWidth, viewHeight] = shotSpec.view;
+  const [width, height] = shotSpec.size;
   try {
     await run(browser, [
       '--headless=new',
@@ -162,22 +173,22 @@ async function makeShareImage() {
       '--no-first-run',
       '--no-default-browser-check',
       '--force-device-scale-factor=2',
-      `--window-size=${VIEW_WIDTH},${VIEW_HEIGHT}`,
+      `--window-size=${viewWidth},${viewHeight}`,
       `--user-data-dir=${path.join(work, 'profile')}`,
       '--virtual-time-budget=6000',
       `--screenshot=${shot}`,
-      `http://127.0.0.1:${port}/__share`,
+      `http://127.0.0.1:${port}/__hero`,
     ]);
     if (!fs.existsSync(shot)) throw new Error('브라우저가 화면을 찍지 못했습니다.');
 
-    const file = path.join(publicDir, 'og-image.png');
+    fs.mkdirSync(path.dirname(file), { recursive: true });
     const meta = await sharp(shot).metadata();
     await sharp(shot)
-      .resize(WIDTH, HEIGHT, { fit: 'cover', position: 'left top' })
+      .resize(width, height, { fit: 'cover', position: 'left top' })
       .png({ compressionLevel: 9, palette: false })
       .toFile(file);
     console.log(
-      `og-image.png  ${WIDTH}x${HEIGHT}  ${Math.round(fs.statSync(file).size / 1024)}KB  (찍은 크기 ${meta.width}x${meta.height})`,
+      `${label}  ${width}x${height}  ${Math.round(fs.statSync(file).size / 1024)}KB  (찍은 크기 ${meta.width}x${meta.height})`,
     );
   } finally {
     server.close();
@@ -185,5 +196,12 @@ async function makeShareImage() {
   }
 }
 
-await makeFavicon();
-await makeShareImage();
+const bannerArg = process.argv.find((arg) => arg.startsWith('--banner='));
+
+if (bannerArg) {
+  // 배너만 만든다. 경로는 명령을 실행한 폴더 기준이다.
+  await captureHero('banner', path.resolve(bannerArg.slice('--banner='.length)));
+} else {
+  await makeFavicon();
+  await captureHero('share', path.join(publicDir, 'og-image.png'));
+}
