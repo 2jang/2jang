@@ -30,6 +30,6 @@ const year = project.period.slice(0, 4);
     <ul class="tech-list" aria-label="사용 기술">
       {project.tech.map((item) => <li>{item}</li>)}
     </ul>
-    <LinkButtons repos={project.repos} demo={project.demo} plain />
+    <LinkButtons repos={project.repos} demo={project.demo} apiDocs={project.apiDocs} plain />
   </div>
 </article>

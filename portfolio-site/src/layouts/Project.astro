@@ -80,7 +80,7 @@ const next = allProjects[(index + 1) % allProjects.length];
             ))
           }
         </dl>
-        <LinkButtons repos={project.repos} demo={project.demo} />
+        <LinkButtons repos={project.repos} demo={project.demo} apiDocs={project.apiDocs} />
         {project.demo?.up && project.demo.note && <p class="detail-note">{project.demo.note}</p>}
       </div>
     </header>

@@ -47,6 +47,8 @@ export interface Project {
   award?: string;
   repos?: RepoLink[];
   demo?: DemoLink;
+  /** 백엔드 API 문서(Scalar) 주소. 서버의 /docs 다. 서버를 내리면 지운다. */
+  apiDocs?: string;
   cover: Cover;
   /** 상세 페이지 사진 칸의 바탕색. 없으면 기본색을 쓴다. */
   heroTint?: string;
@@ -74,6 +76,7 @@ export const mainProjects: Project[] = [
       up: true,
       note: '대회가 끝난 뒤 개인 홈서버로 옮겨 운영하는 데모입니다. 서버가 꺼져 있으면 녹화된 데이터로 동작합니다.',
     },
+    apiDocs: 'https://hwaseong-api.2jang.dev/docs',
     cover: {
       kind: 'browsers',
       back: 'hwaseong-dashboard/pc/24-simulation.webp',
@@ -99,6 +102,7 @@ export const mainProjects: Project[] = [
       up: true,
       note: '개인 저장소의 서버와 개인정보를 가짜 값으로 바꾼 데이터로 운영하는 데모입니다.',
     },
+    apiDocs: 'https://donggurami-api.2jang.dev/docs',
     cover: {
       kind: 'phones',
       left: 'donggurami/mobile/app-01-list.webp',
@@ -120,6 +124,7 @@ export const mainProjects: Project[] = [
     repos: [{ label: 'GitHub', url: 'https://github.com/2jang/privacy-lens' }],
     // 2026-12-01: 홈서버(Cloudflare Tunnel)에서 다시 열었다.
     demo: { url: 'https://privacy-lens.2jang.dev', up: true },
+    apiDocs: 'https://privacy-lens.2jang.dev/docs',
     cover: {
       kind: 'window-phone',
       window: 'privacy-lens/pc/10-protected-parcel.webp',
@@ -147,6 +152,7 @@ export const subProjects: Project[] = [
     ],
     // 2026-12-01: 화면은 Cloudflare Pages, 서버는 홈서버(Cloudflare Tunnel)로 다시 열었다.
     demo: { url: 'https://washcall.2jang.dev', up: true },
+    apiDocs: 'https://washcall-api.2jang.dev/docs',
     cover: {
       kind: 'browser-phone',
       browser: 'washcall/pc/04-realtime-status.webp',
@@ -168,6 +174,7 @@ export const subProjects: Project[] = [
     repos: [{ label: 'GitHub', url: 'https://github.com/2jang/DeepFake-Voice' }],
     // 2026-12-01: 홈서버(Cloudflare Tunnel)에 웹 데모를 올렸다.
     demo: { url: 'https://deepfake.2jang.dev', up: true },
+    apiDocs: 'https://deepfake.2jang.dev/docs',
     cover: {
       kind: 'browsers',
       back: 'deepfake-voice/pc/04-result-fake.webp',
@@ -189,6 +196,7 @@ export const subProjects: Project[] = [
     repos: [{ label: 'GitHub', url: 'https://github.com/2jang/easyGym' }],
     // 2026-12-01: 홈서버(Cloudflare Tunnel)로 다시 열었다.
     demo: { url: 'https://easygym.2jang.dev', up: true },
+    apiDocs: 'https://easygym.2jang.dev/docs',
     cover: {
       kind: 'browser-phone',
       browser: 'easygym/pc/05-list.webp',
@@ -211,6 +219,7 @@ export const subProjects: Project[] = [
     repos: [{ label: 'GitHub', url: 'https://github.com/2jang/timetable-backend' }],
     // 2026-12-01: 화면은 Cloudflare Pages, 서버는 홈서버(Cloudflare Tunnel)에 올렸다.
     demo: { url: 'https://timetable.2jang.dev', up: true },
+    apiDocs: 'https://timetable-backend.2jang.dev/docs',
     cover: {
       kind: 'browser-phone',
       browser: 'timetable/pc/08-result-compare.webp',
@@ -233,6 +242,7 @@ export const subProjects: Project[] = [
     repos: [{ label: 'GitHub', url: 'https://github.com/2jang/sw-hackathon-react' }],
     // 2026-12-01: 화면은 Cloudflare Pages, 서버는 홈서버(Cloudflare Tunnel)로 다시 열었다.
     demo: { url: 'https://suwonai.2jang.dev', up: true },
+    apiDocs: 'https://suwonai-backend.2jang.dev/docs',
     cover: {
       kind: 'browser-phone',
       browser: 'suwon-ai/pc/01-home.webp',
@@ -255,6 +265,7 @@ export const subProjects: Project[] = [
     // 2026-12-01: 홈서버(Cloudflare Tunnel)에 웹 성향 검사를 올렸다.
     // 2026-12-05: 카카오톡 챗봇을 지우고 웹 페이지 안의 챗봇(OpenRouter)으로 바꿨다.
     demo: { url: 'https://dbti.2jang.dev', up: true },
+    apiDocs: 'https://dbti.2jang.dev/docs',
     cover: {
       kind: 'phones',
       left: 'dbti/mobile/03-web-start.webp',
