@@ -930,8 +930,8 @@ export const shotSets: Record<string, ShotSet> = {
   },
 
   dbti: {
-    note: '챗봇 대화 화면(MBTI 견종 추천, 결과와 양육 방법)은 카카오톡 캡처가 아니라, 로컬에서 실행한 서버의 실제 응답을 그린 미리보기입니다. 실제 카카오톡 화면은 아래 프로젝트 소개 그림에 들어 있는 2024년 캡처 한 장입니다. 웹 검사 화면은 로컬에서 실행해 촬영했고, 화면 디자인의 원형은 팀원 작업입니다.',
-    extras: [{ file: `${DB}/pc/00-overview`, id: 'overview', device: 'pc' }],
+    note: '2026년 12월에 실제 사이트(dbti.2jang.dev)를 찍은 화면입니다. 챗봇의 답은 찍을 때 LLM이 만든 것이라 같은 질문에도 문장이 조금씩 다릅니다. 검사 화면 디자인의 원형은 팀원 작업입니다.',
+    extras: [{ file: `${DB}/kakao-2024/pc/00-overview`, id: 'overview-2024', device: 'pc' }],
     tabs: [
       {
         label: 'PC',
@@ -939,13 +939,13 @@ export const shotSets: Record<string, ShotSet> = {
         shots: [
           {
             file: `${DB}/pc/02-chatbot-mbti-dog`,
-            title: 'MBTI 견종 추천',
-            desc: 'MBTI를 보내면 유형 설명과 어울리는 견종 카드로 답합니다. 왼쪽은 서버 응답을 그린 미리보기이고, 오른쪽은 실제 요청과 응답입니다.',
+            title: 'MBTI 강아지 추천',
+            desc: '챗봇에 MBTI를 보내면 유형 설명과 어울리는 견종으로 답하고, 답 아래에 견종 사진과 특징 카드를 붙입니다. 카드의 사진과 글은 LLM이 아니라 CSV에서 가져옵니다.',
           },
           {
             file: `${DB}/pc/03-web-start`,
             title: '웹 검사 시작',
-            desc: '웹 검사의 첫 화면입니다. 시작하기를 누르면 1번 문항으로 넘어갑니다.',
+            desc: '검사 첫 화면입니다. 시작하기를 누르면 1번 문항으로 넘어갑니다. 아래 단추나 오른쪽 아래 단추를 누르면 챗봇 창이 열립니다.',
           },
           {
             file: `${DB}/pc/04-web-first-question`,
@@ -965,12 +965,12 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${DB}/pc/07-web-result`,
             title: '검사 결과',
-            desc: '반려견의 성격 유형 코드가 나옵니다. 같은 결과를 서버로 보냅니다.',
+            desc: '반려견의 성격 유형과 이름, 특징, 키우는 방법이 나옵니다. 아래 단추를 누르면 이 결과를 챗봇에게 이어서 물어봅니다.',
           },
           {
             file: `${DB}/pc/08-chatbot-dbti-result`,
-            title: '결과와 양육 방법',
-            desc: '검사 뒤 챗봇에서 결과를 요청하면 유형 설명 카드와 양육 방법으로 답합니다. 왼쪽은 서버 응답을 그린 미리보기이고, 오른쪽은 실제 요청과 응답입니다.',
+            title: '결과 이어서 묻기',
+            desc: '결과 창의 단추를 누르면 결과를 챗봇에게 보내고, 챗봇이 유형의 특징과 양육 방법을 설명합니다.',
           },
           {
             file: `${DB}/pc/09-dbti-types`,
@@ -989,6 +989,11 @@ export const shotSets: Record<string, ShotSet> = {
         device: 'mobile',
         shots: [
           {
+            file: `${DB}/mobile/02-chatbot-mbti-dog`,
+            title: 'MBTI 강아지 추천',
+            desc: '휴대폰에서는 챗봇 창이 화면 전체를 씁니다.',
+          },
+          {
             file: `${DB}/mobile/03-web-start`,
             title: '웹 검사 시작',
             desc: '휴대폰 폭에서 본 검사 첫 화면입니다.',
@@ -1006,7 +1011,12 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${DB}/mobile/07-web-result`,
             title: '검사 결과',
-            desc: '휴대폰 폭에서 본 검사 결과 창입니다.',
+            desc: '휴대폰 폭에서 본 검사 결과 창입니다. 결과 창 안을 스크롤하면 양육 방법과 챗봇 단추가 이어집니다.',
+          },
+          {
+            file: `${DB}/mobile/08-chatbot-dbti-result`,
+            title: '결과 이어서 묻기',
+            desc: '결과 창에서 넘어온 질문과 챗봇의 답입니다.',
           },
         ],
       },
