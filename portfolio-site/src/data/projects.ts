@@ -132,9 +132,6 @@ export const mainProjects: Project[] = [
     },
     heroTint: '#1d292b',
   },
-];
-
-export const subProjects: Project[] = [
   {
     key: 'washcall',
     title: 'WashCall',
@@ -160,6 +157,9 @@ export const subProjects: Project[] = [
       tint: '#b3d9c2',
     },
   },
+];
+
+export const subProjects: Project[] = [
   {
     key: 'deepfake-voice',
     title: 'DeepFake-Voice',
