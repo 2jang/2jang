@@ -11,7 +11,7 @@ const pad = (count: number) => String(count).padStart(2, '0');
 
 <Base
   title={`${profile.name} · 백엔드 개발자 포트폴리오`}
-  description="백엔드 개발자 조현우의 포트폴리오입니다. 화성시 교통 대시보드, 동구라미, Privacy Lens에서 맡은 서버 개발과 배포·운영 경험을 소개합니다."
+  description="백엔드 개발자 조현우의 포트폴리오입니다. 화성시 교통 대시보드, 동구라미, Privacy Lens, WashCall에서 맡은 서버 개발과 배포·운영 경험을 소개합니다."
 >
   <section class="hero" aria-labelledby="intro-title">
     <div class="wrap hero-inner">
@@ -123,7 +123,7 @@ const pad = (count: number) => String(count).padStart(2, '0');
           그 밖의 프로젝트<span class="count">{pad(subProjects.length)}</span><Icon name="grid" size={14} />
         </a>
       </div>
-      <div class="project-grid">
+      <div class="project-grid featured">
         {mainProjects.map((project) => <ProjectCard project={project} />)}
       </div>
     </div>
