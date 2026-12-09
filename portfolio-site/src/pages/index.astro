@@ -123,7 +123,7 @@ const pad = (count: number) => String(count).padStart(2, '0');
           그 밖의 프로젝트<span class="count">{pad(subProjects.length)}</span><Icon name="grid" size={14} />
         </a>
       </div>
-      <div class="project-grid featured">
+      <div class="project-grid">
         {mainProjects.map((project) => <ProjectCard project={project} />)}
       </div>
     </div>

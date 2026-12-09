@@ -523,36 +523,3 @@ export const deepfakeArch: DiagramData = {
     { x: 682, y: 260, text: '불러오기' },
   ],
 };
-
-export const dbtiArch: DiagramData = {
-  id: 'dbti-arch',
-  label: 'DBTI 시스템 구조',
-  viewBox: '0 48 760 344',
-  containers: [{ x: 236, y: 60, w: 300, h: 216, name: 'Flask 서버 · 홈서버 Docker' }],
-  boxes: [
-    { x: 24, y: 92, w: 140, h: 112, name: '브라우저', lines: ['검사 12문항', '결과 창', '챗봇 창 · 강아지 카드'] },
-    { x: 252, y: 92, w: 268, h: 52, name: '검사 화면', lines: ['GET / · 결과 창과 카드 자료 포함'], main: true },
-    { x: 252, y: 152, w: 268, h: 52, name: '챗봇 API', lines: ['POST /api/chat · 사용량 제한'], main: true },
-    { x: 252, y: 212, w: 268, h: 52, name: '시스템 프롬프트', lines: ['안내문 + CSV 3종 · 캐시 표시'], main: true },
-    { x: 600, y: 150, w: 136, h: 56, name: 'OpenRouter', lines: ['Claude Haiku 5.5'] },
-    { x: 24, y: 320, w: 120, h: 56, name: '16Personalities', lines: ['MBTI 유형 16개'] },
-    { x: 168, y: 320, w: 120, h: 56, name: '크롤러', lines: ['팀원 원형'] },
-    { x: 316, y: 320, w: 140, h: 56, name: 'CSV 3종', lines: ['시작할 때 읽음'] },
-    { x: 600, y: 320, w: 136, h: 56, name: 'CSV 정리', lines: ['유형 · 견종 데이터'], main: true },
-  ],
-  arrows: [
-    'M164 118H236',
-    'M164 178H236',
-    'M536 178H600',
-    'M144 348H168',
-    'M288 348H316',
-    'M600 348H456',
-    'M386 320V276',
-  ],
-  labels: [
-    { x: 200, y: 110, anchor: 'middle', text: '화면' },
-    { x: 200, y: 170, anchor: 'middle', text: '질문' },
-    { x: 568, y: 170, anchor: 'middle', text: '답 받기' },
-    { x: 24, y: 310, text: '데이터 준비', bold: true },
-  ],
-};

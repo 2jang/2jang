@@ -55,7 +55,6 @@ const DF = 'DeepFake-Voice';
 const EG = 'easyGym';
 const TT = 'timetable-backend';
 const SW = 'sw-hackathon-react';
-const DB = 'DBTI';
 
 export const shotSets: Record<string, ShotSet> = {
   'hwaseong-dashboard': {
@@ -923,100 +922,6 @@ export const shotSets: Record<string, ShotSet> = {
             file: `${SW}/mobile/32-clickbattle-fever`,
             title: '피버 타임',
             desc: '피버 게이지가 찬 화면입니다.',
-          },
-        ],
-      },
-    ],
-  },
-
-  dbti: {
-    note: '2026년 12월에 실제 사이트(dbti.2jang.dev)를 찍은 화면입니다. 챗봇의 답은 찍을 때 LLM이 만든 것이라 같은 질문에도 문장이 조금씩 다릅니다. 검사 화면 디자인의 원형은 팀원 작업입니다.',
-    extras: [{ file: `${DB}/kakao-2024/pc/00-overview`, id: 'overview-2024', device: 'pc' }],
-    tabs: [
-      {
-        label: 'PC',
-        device: 'pc',
-        shots: [
-          {
-            file: `${DB}/pc/02-chatbot-mbti-dog`,
-            title: 'MBTI 강아지 추천',
-            desc: '챗봇에 MBTI를 보내면 유형 설명과 어울리는 견종으로 답하고, 답 아래에 견종 사진과 특징 카드를 붙입니다. 카드의 사진과 글은 LLM이 아니라 CSV에서 가져옵니다.',
-          },
-          {
-            file: `${DB}/pc/03-web-start`,
-            title: '웹 검사 시작',
-            desc: '검사 첫 화면입니다. 시작하기를 누르면 1번 문항으로 넘어갑니다. 아래 단추나 오른쪽 아래 단추를 누르면 챗봇 창이 열립니다.',
-          },
-          {
-            file: `${DB}/pc/04-web-first-question`,
-            title: '1번 문항',
-            desc: '문항마다 두 보기 중 하나를 고릅니다.',
-          },
-          {
-            file: `${DB}/pc/05-web-progress`,
-            title: '검사 진행',
-            desc: '문항을 따라 내려갈수록 위쪽 그림의 사람과 강아지가 가까워집니다. 이 애니메이션은 팀원이 만들었습니다.',
-          },
-          {
-            file: `${DB}/pc/06-web-last-question`,
-            title: '마지막 문항',
-            desc: '마지막 12번 문항입니다. 답을 고른 뒤 결과 확인 버튼을 누릅니다.',
-          },
-          {
-            file: `${DB}/pc/07-web-result`,
-            title: '검사 결과',
-            desc: '반려견의 성격 유형과 이름, 특징, 키우는 방법이 나옵니다. 아래 단추를 누르면 이 결과를 챗봇에게 이어서 물어봅니다.',
-          },
-          {
-            file: `${DB}/pc/08-chatbot-dbti-result`,
-            title: '결과 이어서 묻기',
-            desc: '결과 창의 단추를 누르면 결과를 챗봇에게 보내고, 챗봇이 유형의 특징과 양육 방법을 설명합니다.',
-          },
-          {
-            file: `${DB}/pc/09-dbti-types`,
-            title: 'DBTI 유형 데이터',
-            desc: '서버가 읽는 유형 데이터 16개의 코드와 이름입니다.',
-          },
-          {
-            file: `${DB}/pc/10-mbti-dog-list`,
-            title: 'MBTI별 추천 견종',
-            desc: 'MBTI 16유형마다 추천하는 견종 목록입니다.',
-          },
-        ],
-      },
-      {
-        label: '모바일',
-        device: 'mobile',
-        shots: [
-          {
-            file: `${DB}/mobile/02-chatbot-mbti-dog`,
-            title: 'MBTI 강아지 추천',
-            desc: '휴대폰에서는 챗봇 창이 화면 전체를 씁니다.',
-          },
-          {
-            file: `${DB}/mobile/03-web-start`,
-            title: '웹 검사 시작',
-            desc: '휴대폰 폭에서 본 검사 첫 화면입니다.',
-          },
-          {
-            file: `${DB}/mobile/05-web-progress`,
-            title: '검사 진행',
-            desc: '7번 문항 화면입니다. 문항이 진행된 만큼 사람과 강아지가 가까워져 있습니다.',
-          },
-          {
-            file: `${DB}/mobile/06-web-last-question`,
-            title: '마지막 문항',
-            desc: '12번 문항과 결과 확인 버튼입니다.',
-          },
-          {
-            file: `${DB}/mobile/07-web-result`,
-            title: '검사 결과',
-            desc: '휴대폰 폭에서 본 검사 결과 창입니다. 결과 창 안을 스크롤하면 양육 방법과 챗봇 단추가 이어집니다.',
-          },
-          {
-            file: `${DB}/mobile/08-chatbot-dbti-result`,
-            title: '결과 이어서 묻기',
-            desc: '결과 창에서 넘어온 질문과 챗봇의 답입니다.',
           },
         ],
       },
