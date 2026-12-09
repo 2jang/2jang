@@ -250,29 +250,6 @@ export const subProjects: Project[] = [
       tint: '#bdd0a6',
     },
   },
-  {
-    key: 'dbti',
-    title: 'DBTI',
-    domain: 'CHATBOT',
-    service: '반려견 성향 검사와 강아지 추천 챗봇',
-    summary:
-      '반려견 보호자를 위한 웹 성향 검사와 챗봇입니다. 챗봇에 MBTI를 보내면 어울리는 견종을 사진 카드로 추천하고, 12문항 검사로 반려견의 성격 유형과 키우는 방법을 알려 줍니다.',
-    period: '2024.07 ~ 2024.08',
-    role: '팀장 · 백엔드',
-    tech: ['Flask', 'OpenRouter', 'JavaScript'],
-    path: 'projects/dbti/',
-    repos: [{ label: 'GitHub', url: 'https://github.com/2jang/DBTI' }],
-    // 2026-12-01: 홈서버(Cloudflare Tunnel)에 웹 성향 검사를 올렸다.
-    // 2026-12-05: 카카오톡 챗봇을 지우고 웹 페이지 안의 챗봇(OpenRouter)으로 바꿨다.
-    demo: { url: 'https://dbti.2jang.dev', up: true },
-    apiDocs: 'https://dbti.2jang.dev/docs',
-    cover: {
-      kind: 'phones',
-      left: 'dbti/mobile/03-web-start.webp',
-      right: 'dbti/mobile/02-chatbot-mbti-dog.webp',
-      tint: '#bccbd3',
-    },
-  },
 ];
 
 export const allProjects: Project[] = [...mainProjects, ...subProjects];

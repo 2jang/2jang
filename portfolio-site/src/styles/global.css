@@ -683,17 +683,11 @@ a.profile-link:hover {
 
 /* 프로젝트 카드 */
 
+/* 대표 프로젝트와 그 밖의 프로젝트가 모두 네 개라서 두 칸씩 두 줄로 놓는다. 좁은 화면은 아래의 화면 폭 규칙(한 칸)을 따른다. */
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 21px;
-}
-
-/* 대표 프로젝트는 네 개라서 넓은 화면에서 두 칸씩 두 줄로 놓는다. 좁은 화면은 아래의 화면 폭 규칙을 그대로 따른다. */
-@media (min-width: 901px) {
-  .project-grid.featured {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 .project-card {
@@ -1917,13 +1911,6 @@ body:has(.lightbox[open]) {
 
   .about-grid {
     gap: 5%;
-  }
-}
-
-/* 카드 글이 길어서, 세 칸이 좁아지는 폭부터는 두 칸으로 놓는다. */
-@media (max-width: 900px) {
-  .project-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
