@@ -1,0 +1,19 @@
+---
+// 이력서를 받는 단추 두 개(사이트의 PDF, Google Drive). 이력서 페이지의 위와 아래에 놓는다.
+import Icon from './Icon.astro';
+import { imageUrl } from '../lib/paths';
+import { profile } from '../data/projects';
+import resume from '../data/resume.json';
+
+// 내려받을 때 저장되는 파일 이름
+const fileName = `${profile.name}_이력서.pdf`;
+---
+
+<div class="resume-actions">
+  <a class="button primary" href={imageUrl('/resume.pdf')} download={fileName}>
+    <Icon name="download" size={17} />PDF 다운로드
+  </a>
+  <a class="button secondary" href={resume.drive} target="_blank" rel="noopener">
+    <Icon name="external" size={17} />Google Drive에서 받기
+  </a>
+</div>

@@ -1,0 +1,87 @@
+---
+// 이력서 페이지(/resume). PDF 를 쪽마다 그림(SVG)으로 보여 주고, 사이트와 Google Drive 에서 받는 단추를 둔다.
+// 쪽 그림을 누르면 프로젝트 사진처럼 크게 보인다(Lightbox.astro).
+// public/resume.pdf, public/resume-pages 의 쪽 그림, src/data/resume.json 의 PDF 크기와 쪽 크기는
+// scripts/make-resume-pages.py 가 만든다. Google Drive 주소(drive)만 resume.json 에 직접 적는다.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Lightbox from '../components/Lightbox.astro';
+import ResumeActions from '../components/ResumeActions.astro';
+import { imageUrl } from '../lib/paths';
+import { profile } from '../data/projects';
+import resume from '../data/resume.json';
+
+const home = import.meta.env.BASE_URL;
+
+// 쪽 크기는 pt 단위다. 좁은 화면에서 문서를 눌러 실제 크기(1pt = 96/72px)로 볼 수 있게 그 폭을 함께 넘긴다.
+const pages = resume.pages.map((page, index) => ({
+  ...page,
+  url: imageUrl(`/resume-pages/page-${index + 1}.svg`),
+  actualWidth: Math.round((page.width * 96) / 72),
+}));
+
+const megabyte = 1024 * 1024;
+const fileSize =
+  resume.bytes >= megabyte ? `${(resume.bytes / megabyte).toFixed(1)}MB` : `${Math.round(resume.bytes / 1024)}KB`;
+---
+
+<Base
+  title={`이력서 · ${profile.name} 포트폴리오`}
+  description={`${profile.role} ${profile.name}의 이력서입니다. PDF로 받을 수 있습니다.`}
+  noindex
+>
+  <div class="wrap resume-main">
+    <nav class="detail-trail" aria-label="현재 위치">
+      <a href={home}>포트폴리오</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">이력서</span>
+    </nav>
+
+    <header class="resume-heading">
+      <div>
+        <p class="eyebrow"><span class="slash" aria-hidden="true">//</span> RESUME</p>
+        <h1>이력서</h1>
+        <p class="detail-deck">{profile.role} {profile.name}의 이력서입니다.</p>
+      </div>
+      <div class="resume-heading-side">
+        <ResumeActions />
+        <p class="resume-file">PDF · {resume.pages.length}쪽 · {fileSize}</p>
+      </div>
+    </header>
+
+    <ol class="resume-pages" data-zoom-group>
+      {
+        pages.map((page, index) => (
+          <li>
+            <a
+              class="zoomable"
+              href={page.url}
+              data-zoom="page"
+              data-zoom-actual-width={page.actualWidth}
+              aria-label={`이력서 ${index + 1}쪽 크게 보기`}
+            >
+              <img
+                src={page.url}
+                width={page.width}
+                height={page.height}
+                alt={`이력서 ${index + 1}쪽`}
+                loading={index === 0 ? 'eager' : 'lazy'}
+                fetchpriority={index === 0 ? 'high' : undefined}
+                decoding="async"
+              />
+              <span class="detail-expand" aria-hidden="true">
+                <Icon name="expand" size={17} />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="resume-bottom">
+      <ResumeActions />
+    </div>
+    <div class="detail-bottom"><a href={home}>포트폴리오 보기</a></div>
+  </div>
+  <Lightbox />
+</Base>

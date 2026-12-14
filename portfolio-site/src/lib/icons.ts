@@ -18,6 +18,7 @@ export const iconPaths = {
   'check-square': '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7.5 12 3 3 6-6"/>',
   award: '<circle cx="12" cy="8" r="5.5"/><path d="m8.5 12.5-2 9 5.5-3 5.5 3-2-9"/>',
   external: '<path d="M7 17 17 7M7 7h10v10"/>',
+  download: '<path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/>',
   'arrow-left': '<path d="M20 12H4m7 7-7-7 7-7"/>',
   'chevron-left': '<path d="m14 6-6 6 6 6"/>',

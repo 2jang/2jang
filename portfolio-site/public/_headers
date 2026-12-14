@@ -1,0 +1,7 @@
+# Cloudflare Pages 가 응답에 붙이는 머리글.
+# 이력서에는 연락처가 들어 있어 검색 결과에 나오지 않게 한다.
+# 이력서 페이지(/resume)는 Base.astro 의 noindex 로 막고, PDF 와 쪽 그림은 여기서 막는다.
+/resume.pdf
+  X-Robots-Tag: noindex
+/resume-pages/*
+  X-Robots-Tag: noindex
