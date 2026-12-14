@@ -21,24 +21,30 @@ npm run dev
 | `src/pages/index.astro` | 메인 페이지 (첫 화면, 소개와 수상, 기술 스택, 대표 프로젝트, 그 밖의 프로젝트) |
 | `src/pages/projects/*.mdx` | 프로젝트 상세 페이지 8개. 본문은 Markdown 으로 씁니다. |
 | `src/pages/404.astro` | 없는 주소로 들어왔을 때 보여 주는 페이지. 3초 뒤 메인 페이지로 옮깁니다. |
+| `src/pages/resume.astro` | 이력서 페이지(`/resume`). 이력서 PDF 를 쪽마다 그림으로 보여 주고, 받는 단추를 둡니다. |
 | `src/data/projects.ts` | 프로젝트 목록(제목, 분야, 한 줄 소개, 기간, 역할, 대표 기술, 링크, 표지)과 수상, 기술 스택, 머리글 이름, 메일 주소 |
 | `src/data/shots.ts` | 프로젝트별 화면 캡처 목록과 사진 설명 |
 | `src/data/diagrams.ts` | 구조도의 박스와 화살표 좌표 |
 | `src/data/schemas.ts` | DB 구조 그림의 표, 컬럼, 관계 |
+| `src/data/resume.json` | 이력서의 Google Drive 주소, PDF 크기, 쪽 크기 |
 | `src/components/ProjectCard.astro` | 메인 페이지의 프로젝트 카드 |
 | `src/components/ProjectCover.astro` | 카드 표지 그림(브라우저 창, 휴대폰 틀) |
 | `src/components/Slider.astro` | 화면 캡처를 옆으로 넘겨 보는 슬라이더. 화살표 단추를 누르거나 마우스로 끌어서 넘깁니다. 상세 페이지 위쪽에 놓입니다. |
-| `src/components/Lightbox.astro` | 사진을 누르면 한 장을 크게 보여 주고 아래에 설명을 적는 창 |
+| `src/components/Lightbox.astro` | 사진을 누르면 한 장을 크게 보여 주고 아래에 설명을 적는 창. 이력서의 쪽 그림도 이 창으로 크게 봅니다. |
 | `src/components/Shot.astro` | 그림 한 장(소개 그림, 동작 흐름 그림) |
 | `src/components/Diagram.astro` | 구조도를 SVG 로 그리는 컴포넌트 |
 | `src/components/Schema.astro` | DB 표와 관계를 SVG 로 그리는 컴포넌트. 본문에서는 `구조` 아래 `### 데이터 모델` 에 놓습니다. |
 | `src/components/Icon.astro`, `src/lib/icons.ts` | 아이콘 |
 | `src/components/Todo.astro` | 배포 전에 채워야 하는 값 표시 |
+| `src/components/ResumeActions.astro` | 이력서를 받는 단추 두 개(사이트의 PDF, Google Drive) |
 | `src/layouts/` | 공통 레이아웃(`Base.astro`)과 프로젝트 상세 레이아웃(`Project.astro`) |
 | `src/styles/global.css` | 색상, 글꼴, 화면 폭별 배치, 인쇄용 스타일 |
 | `public/art/` | 첫 화면 사진(`profile.webp`)처럼 디자인에 쓰는 그림. 사진 가져오기 스크립트가 건드리지 않습니다. |
 | `scripts/import-images.mjs` | 원본 화면 캡처를 사이트용 WebP 로 바꿔 `public/images` 에 넣는 스크립트 |
 | `scripts/make-site-images.mjs` | 파비콘(`favicon.ico`)과 링크 미리보기 그림(`og-image.png`)을 만드는 스크립트 |
+| `public/resume.pdf`, `public/resume-pages/` | 이력서 PDF 와 쪽 그림(SVG). 스크립트로 넣습니다. |
+| `scripts/make-resume-pages.py` | 이력서 PDF 를 사이트에 넣고 쪽 그림을 만드는 스크립트 |
+| `public/_headers` | Cloudflare Pages 가 응답에 붙이는 머리글. 이력서 PDF 와 쪽 그림이 검색 결과에 나오지 않게 합니다. |
 
 ## 디자인
 
@@ -67,6 +73,23 @@ node scripts/import-images.mjs "<원본 사진 폴더>"
 
 3. `shots.ts` 의 key 가 `projects.ts` 의 `key` 와 같으면 그 프로젝트 상세 페이지 위쪽에 슬라이더가 자동으로 놓입니다. 탭이 두 개 이상이면 PC·모바일처럼 탭으로 나뉩니다.
 4. 카드 표지(`projects.ts` 의 `cover`)도 이 사진을 씁니다. 표지에 쓴 사진을 `shots.ts` 에서 빼면 표지 경로도 함께 바꿉니다.
+
+## 이력서
+
+`/resume` 에서 이력서를 쪽마다 그림으로 보여 주고, PDF 를 사이트와 Google Drive 에서 받게 합니다.
+쪽 그림은 SVG 입니다. 글자를 선으로 옮긴 그림이라 휴대폰에서 확대해도 흐려지지 않습니다.
+쪽 그림을 누르면 프로젝트 사진처럼 창이 열려 크게 보입니다. 창 폭에 맞춰 보여 주고, 넘치는 부분은 창 안에서 스크롤합니다. 누른 자리가 창 가운데에 오고, 넘기는 단추는 글을 가리지 않게 닫기 단추 옆에 둡니다.
+휴대폰처럼 창이 문서의 실제 크기(100%)보다 좁을 때는 화면 폭에 맞춰 열리고, 문서를 누르면 그 자리가 실제 크기로 커집니다(다시 누르면 돌아옵니다). 두 손가락으로 확대·축소하는 것은 브라우저의 기능을 그대로 씁니다.
+이력서를 바꿀 때는 아래 명령에 새 PDF 경로를 적습니다. Python 과 PyMuPDF 가 필요합니다(`pip install pymupdf`).
+
+```bash
+python scripts/make-resume-pages.py "<이력서 PDF 경로>"
+```
+
+- PDF 를 `public/resume.pdf` 로 복사하고, 쪽 그림을 `public/resume-pages` 에 다시 만들고, PDF 크기와 쪽 크기를 `src/data/resume.json` 에 적습니다.
+- Google Drive 의 파일은 따로 바꿉니다. Drive 에서 새 버전으로 올리면 주소가 바뀌지 않습니다. 주소가 바뀌었으면 `src/data/resume.json` 의 `drive` 를 고칩니다.
+- 이력서에는 연락처가 들어 있어 검색 결과에 나오지 않게 했습니다. 페이지는 `noindex` 로, PDF 와 쪽 그림은 `public/_headers` 로 막습니다.
+- 메인 페이지에는 이력서 페이지로 가는 링크가 없습니다.
 
 ## 저장소와 서비스 링크
 

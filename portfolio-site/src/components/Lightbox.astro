@@ -1,6 +1,10 @@
 ---
 // 사진을 누르면 그 사진 한 장을 크게 보여 주고 아래에 제목과 설명을 적는다.
 // data-zoom 이 붙은 링크를 모두 처리한다. 스크립트가 동작하지 않으면 링크가 사진을 그대로 연다.
+//
+// data-zoom="page" 는 문서 한 쪽(이력서)이다. 창 폭에 맞춰 보여 주고, 넘치는 부분은 창 안에서 스크롤한다.
+// data-zoom-actual-width 에 실제 크기(px)를 적으면, 창이 그보다 좁을 때(휴대폰) 문서를 눌러
+// 화면에 맞춘 크기와 실제 크기를 오갈 수 있다. 두 손가락 확대는 브라우저의 기능을 그대로 쓴다.
 import Icon from './Icon.astro';
 ---
 
@@ -11,16 +15,18 @@ import Icon from './Icon.astro';
       <button class="lightbox-close" type="submit" aria-label="닫기" autofocus><Icon name="x" size={20} /></button>
     </form>
   </div>
-  <div class="lightbox-view">
+  <div class="lightbox-view" data-view>
     <button class="lightbox-arrow prev" type="button" data-prev aria-label="이전 사진">
       <Icon name="chevron-left" size={24} />
     </button>
-    <img data-large alt="" draggable="false" />
+    <div class="lightbox-scroll" data-scroll>
+      <img data-large alt="" draggable="false" />
+    </div>
     <button class="lightbox-arrow next" type="button" data-next aria-label="다음 사진">
       <Icon name="chevron-right" size={24} />
     </button>
   </div>
-  <div class="lightbox-text">
+  <div class="lightbox-text" data-text>
     <p class="lightbox-title" data-title-text></p>
     <p class="lightbox-caption" data-caption-text></p>
   </div>
@@ -32,6 +38,9 @@ import Icon from './Icon.astro';
 
   if (dialog && all.length > 0 && typeof dialog.showModal === 'function') {
     const large = dialog.querySelector<HTMLImageElement>('[data-large]')!;
+    const view = dialog.querySelector<HTMLElement>('[data-view]')!;
+    const scroll = dialog.querySelector<HTMLElement>('[data-scroll]')!;
+    const text = dialog.querySelector<HTMLElement>('[data-text]')!;
     const title = dialog.querySelector<HTMLElement>('[data-title-text]')!;
     const caption = dialog.querySelector<HTMLElement>('[data-caption-text]')!;
     const count = dialog.querySelector<HTMLElement>('[data-count]')!;
@@ -41,19 +50,67 @@ import Icon from './Icon.astro';
     // 이전·다음은 같은 묶음(슬라이더의 한 탭) 안에서만 넘긴다.
     let group: HTMLAnchorElement[] = [];
     let index = 0;
+    // 문서의 실제 크기(px)와, 크기를 마지막으로 바꾼 때
+    let actual = 0;
+    let zoomedAt = 0;
+
+    const isPage = () => dialog.classList.contains('is-page');
 
     const show = (to: number) => {
       index = (to + group.length) % group.length;
       const link = group[index];
+      const small = link.querySelector('img');
+      const page = link.dataset.zoom === 'page';
+      dialog.classList.toggle('is-page', page);
+      if (page) {
+        // 그림을 다 받기 전에도 자리를 잡도록 작은 그림의 비율을 그대로 준다.
+        large.setAttribute('width', small?.getAttribute('width') ?? '');
+        large.setAttribute('height', small?.getAttribute('height') ?? '');
+        actual = Number(link.dataset.zoomActualWidth) || 0;
+        dialog.style.setProperty('--page-actual-width', `${actual}px`);
+        // 키보드로도 스크롤할 수 있게 한다.
+        scroll.tabIndex = 0;
+      } else {
+        large.removeAttribute('width');
+        large.removeAttribute('height');
+        actual = 0;
+        scroll.removeAttribute('tabindex');
+      }
       large.src = link.href;
-      large.alt = link.querySelector('img')?.alt ?? '';
+      large.alt = small?.alt ?? '';
       title.textContent = link.dataset.title ?? '';
       title.hidden = !link.dataset.title;
       caption.textContent = link.dataset.caption ?? '';
+      text.hidden = !link.dataset.title && !link.dataset.caption;
       count.textContent = group.length > 1 ? `${index + 1} / ${group.length}` : '';
       prev.hidden = next.hidden = group.length < 2;
       // 단추를 빠르게 두 번 누르면 사진이 선택돼 색이 덮이므로, 넘길 때마다 선택을 지운다.
       window.getSelection()?.removeAllRanges();
+    };
+
+    // 실제 크기가 창보다 넉넉히 넓을 때만 문서를 눌러 크기를 바꿀 수 있다. 창이 열려 있을 때 잰다.
+    const refresh = () => {
+      const can = isPage() && actual > view.clientWidth * 1.1;
+      dialog.classList.toggle('can-zoom', can);
+      if (!can) dialog.classList.remove('is-actual');
+    };
+
+    // 문서는 누른 자리가 창 가운데에 오게 맞춘다. 자리를 모르면 맨 위에서 시작한다.
+    const place = (at?: { x: number; y: number }) => {
+      if (!isPage()) return;
+      scroll.scrollLeft = at ? at.x * scroll.scrollWidth - scroll.clientWidth / 2 : 0;
+      scroll.scrollTop = at ? at.y * scroll.scrollHeight - scroll.clientHeight / 2 : 0;
+    };
+
+    // 화면에 맞춘 크기와 실제 크기를 오간다. 누른 자리의 내용이 그 자리에 그대로 있게 맞춘다.
+    const zoomAt = (clientX: number, clientY: number) => {
+      const before = large.getBoundingClientRect();
+      const x = (clientX - before.left) / before.width;
+      const y = (clientY - before.top) / before.height;
+      dialog.classList.toggle('is-actual');
+      const box = scroll.getBoundingClientRect();
+      scroll.scrollLeft = x * large.offsetWidth - (clientX - box.left);
+      scroll.scrollTop = y * large.offsetHeight - (clientY - box.top);
     };
 
     for (const link of all) {
@@ -62,17 +119,54 @@ import Icon from './Icon.astro';
         event.preventDefault();
         const box = link.closest('[data-zoom-group]');
         group = box ? Array.from(box.querySelectorAll<HTMLAnchorElement>('a[data-zoom]')) : [link];
+        // 열 때는 늘 화면에 맞춘 크기로 시작한다.
+        dialog.classList.remove('is-actual');
         show(group.indexOf(link));
         dialog.showModal();
+        refresh();
+        // 키보드로 열면(detail 이 0) 누른 자리가 없다.
+        const rect = link.getBoundingClientRect();
+        const pointed = event.detail > 0 && rect.width > 0 && rect.height > 0;
+        place(
+          pointed
+            ? { x: (event.clientX - rect.left) / rect.width, y: (event.clientY - rect.top) / rect.height }
+            : undefined,
+        );
+        if (isPage()) scroll.focus({ preventScroll: true });
       });
     }
 
-    prev.addEventListener('click', () => show(index - 1));
-    next.addEventListener('click', () => show(index + 1));
+    const turn = (to: number) => {
+      show(to);
+      refresh();
+      place();
+    };
+
+    prev.addEventListener('click', () => turn(index - 1));
+    next.addEventListener('click', () => turn(index + 1));
+    scroll.addEventListener('click', (event) => {
+      if (event.target !== large || !dialog.classList.contains('can-zoom')) return;
+      // 연달아 두 번 누르면(더블 탭) 한 번만 바꾼다.
+      if (event.timeStamp - zoomedAt < 400) return;
+      zoomedAt = event.timeStamp;
+      zoomAt(event.clientX, event.clientY);
+    });
     dialog.addEventListener('keydown', (event) => {
+      // 문서에 초점이 있을 때 Enter 는 가운데를 기준으로 크기를 바꾼다.
+      if (event.key === 'Enter' && event.target === scroll && dialog.classList.contains('can-zoom')) {
+        const box = scroll.getBoundingClientRect();
+        zoomAt(box.left + box.width / 2, box.top + box.height / 2);
+        return;
+      }
       if (group.length < 2) return;
-      if (event.key === 'ArrowLeft') show(index - 1);
-      if (event.key === 'ArrowRight') show(index + 1);
+      // 문서가 옆으로 넘칠 때는 좌우 화살표로 문서를 옆으로 움직인다.
+      if (isPage() && scroll.scrollWidth > scroll.clientWidth + 1) return;
+      if (event.key === 'ArrowLeft') turn(index - 1);
+      if (event.key === 'ArrowRight') turn(index + 1);
+    });
+    // 화면을 돌리거나 창 크기를 바꾸면 크기를 바꿀 수 있는지 다시 잰다.
+    window.addEventListener('resize', () => {
+      if (dialog.open) refresh();
     });
     // 사진 바깥을 누르면 닫는다.
     dialog.addEventListener('click', (event) => {
