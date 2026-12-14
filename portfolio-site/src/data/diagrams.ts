@@ -349,7 +349,7 @@ export const easygymArch: DiagramData = {
   id: 'easygym-arch',
   label: 'easyGym 시스템 구조',
   viewBox: '0 48 760 372',
-  containers: [{ x: 176, y: 60, w: 408, h: 156, name: '라즈베리파이 · Spring Boot 3 (MVC + JSP)' }],
+  containers: [{ x: 176, y: 60, w: 408, h: 156, name: '라즈베리파이 · 홈서버 Docker — Spring Boot 3 (JSP)' }],
   boxes: [
     { x: 24, y: 104, w: 120, h: 56, name: '브라우저', lines: ['JSP 화면'] },
     { x: 192, y: 92, w: 184, h: 52, name: '결제 · 환불', lines: ['화면 → 서비스 → 매퍼'], main: true },
@@ -357,7 +357,7 @@ export const easygymArch: DiagramData = {
     { x: 192, y: 152, w: 184, h: 52, name: '로그인 봇 방지', lines: ['캡차 서버 검증'], main: true },
     { x: 392, y: 152, w: 176, h: 52, name: '회원 · 게시판 · 시설', lines: ['팀원 작업'] },
     { x: 616, y: 104, w: 120, h: 56, name: 'MySQL', lines: ['MyBatis 매퍼'] },
-    { x: 24, y: 268, w: 160, h: 56, name: '토스페이먼츠', lines: ['결제위젯 (테스트)'] },
+    { x: 24, y: 268, w: 160, h: 56, name: '토스페이먼츠', lines: ['결제창 (테스트)'] },
     { x: 208, y: 268, w: 160, h: 56, name: 'Cloudflare Turnstile', lines: ['캡차'] },
     { x: 392, y: 268, w: 160, h: 56, name: 'OpenRouter', lines: ['LLM'] },
     { x: 576, y: 268, w: 160, h: 56, name: '카카오맵 · 메일', lines: ['지도 · 가입 인증'] },
@@ -378,7 +378,7 @@ export const easygymArch: DiagramData = {
   ],
   labels: [
     { x: 390, y: 236, text: '외부 서비스' },
-    { x: 24, y: 356, text: '빌드 · GitHub Actions', bold: true },
+    { x: 24, y: 356, text: '초기 빌드 자동화 · GitHub Actions (현재는 Docker WAR 배포)', bold: true },
   ],
 };
 
@@ -391,7 +391,7 @@ export const timetableArch: DiagramData = {
     { x: 24, y: 72, w: 150, h: 72, name: '브라우저', lines: ['HTML 한 장', 'GitHub Pages · 팀원 작업'] },
     { x: 206, y: 80, w: 120, h: 56, name: 'cloudflared', lines: ['터널로 공개'], main: true },
     { x: 374, y: 92, w: 190, h: 52, name: 'FastAPI 서버', lines: ['라우터 → 서비스 → SQLAlchemy'] },
-    { x: 588, y: 92, w: 132, h: 52, name: 'MySQL', lines: ['강좌 스키마 재설계'], main: true },
+    { x: 588, y: 92, w: 132, h: 52, name: 'MySQL · MariaDB', lines: ['강좌 스키마 재설계'], main: true },
     { x: 24, y: 204, w: 190, h: 56, name: 'JSON 시드', lines: ['강좌 · 건물 · 강의실 · 졸업요건'], main: true },
     { x: 250, y: 204, w: 170, h: 56, name: '시드 스크립트', lines: ['851과목 · 1,617분반 적재'], main: true },
     { x: 566, y: 204, w: 170, h: 56, name: 'Alembic 마이그레이션', lines: ['스키마 버전 관리'], main: true },
@@ -416,7 +416,7 @@ export const timetableArch: DiagramData = {
   labels: [
     { x: 24, y: 316, text: '팀 서버 배포 스크립트', bold: true },
     { x: 380, y: 386, anchor: 'middle', text: '강좌가 비어 있을 때만' },
-    { x: 526, y: 386, anchor: 'middle', text: '/health 응답 확인' },
+    { x: 526, y: 386, anchor: 'middle', text: '/docs 응답 확인' },
     { x: 672, y: 386, anchor: 'middle', text: '바뀐 주소를 파일에 기록' },
   ],
 };
@@ -517,7 +517,7 @@ export const deepfakeArch: DiagramData = {
   ],
   labels: [
     { x: 24, y: 64, text: '연구 파이프라인 · Python 스크립트', bold: true },
-    { x: 24, y: 270, text: '웹 데모 · FastAPI (로컬 실행)', bold: true },
+    { x: 24, y: 270, text: '웹 데모 · FastAPI (홈서버 Docker 배포)', bold: true },
     { x: 247, y: 298, anchor: 'middle', text: 'REST · WS' },
     { x: 247, y: 342, anchor: 'middle', text: '판정 · 점수' },
     { x: 682, y: 260, text: '불러오기' },

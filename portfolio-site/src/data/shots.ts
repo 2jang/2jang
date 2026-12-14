@@ -461,7 +461,7 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${WCW}/mobile/14-mock-mode-fallback`,
             title: '목업 모드',
-            desc: '서버에 연결하지 못하면 데모 데이터로 화면을 보여 줍니다. 개발 브랜치에만 있는 기능이고 직접 만들었습니다.',
+            desc: '서버에 연결하지 못하면 데모 데이터로 화면을 보여 주고, 연결이 복구되면 실제 서버로 돌아갑니다. 직접 만든 기능입니다.',
           },
           {
             file: `${WCW}/mobile/10-survey`,
@@ -594,7 +594,7 @@ export const shotSets: Record<string, ShotSet> = {
   },
 
   easygym: {
-    note: '서비스가 내려가 있어 로컬에서 실행해 촬영했습니다. 회원 정보는 가상 값으로 바꿨습니다. 결제·환불, 지역 검색, 챗봇, 캡차가 제 작업이고 나머지 화면은 팀원 작업입니다.',
+    note: '촬영 당시에는 서버가 내려가 있어 로컬에서 실행해 촬영했습니다(현재는 홈서버에 다시 배포했습니다). 회원 정보는 가상 값으로 바꿨습니다. 결제·환불, 지역 검색, 챗봇, 캡차가 제 작업이고 나머지 화면은 팀원 작업입니다.',
     tabs: [
       {
         label: 'PC',
@@ -647,7 +647,7 @@ export const shotSets: Record<string, ShotSet> = {
             file: `${EG}/pc/16_결제_환불신청`,
             id: '16-refund-form',
             title: '환불 신청',
-            desc: '결제 후 7일 이내에 환불할 수 있습니다.',
+            desc: '결제 후 7일 이내에는 전액, 8~15일 이내에는 남은 일수 기준으로 부분 환불할 수 있습니다.',
           },
           {
             file: `${EG}/pc/17_결제_환불완료`,
@@ -671,7 +671,7 @@ export const shotSets: Record<string, ShotSet> = {
             file: `${EG}/pc/29_일반회원_로그인`,
             id: '29-login',
             title: '로그인과 봇 방지',
-            desc: '로그인과 가입 화면에 캡차를 넣고 서버에서 검증합니다. 촬영에는 테스트 키를 썼습니다.',
+            desc: '로그인과 사업자·관리자 가입 화면에 캡차를 넣고 서버에서 검증합니다. 촬영에는 테스트 키를 썼습니다.',
           },
           {
             file: `${EG}/pc/23_자유게시판_목록`,
@@ -825,7 +825,7 @@ export const shotSets: Record<string, ShotSet> = {
   },
 
   'suwon-ai': {
-    note: '운영 서버가 내려가 있어 로컬 서버로 실행해 촬영했습니다.',
+    note: '촬영 당시에는 운영 서버가 내려가 있어 로컬 서버로 실행해 촬영했습니다(현재는 홈서버에 다시 배포했습니다).',
     tabs: [
       {
         label: 'PC',

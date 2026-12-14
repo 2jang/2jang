@@ -125,7 +125,7 @@ export const washcallSchema: SchemaData = {
       x: 264,
       y: 362,
       w: 232,
-      columns: [{ name: '(day, time)', key: 'UQ' }],
+      columns: [{ name: '(busy_day, busy_time)', key: 'UQ' }],
     },
     { id: 'standard', name: 'standard_table', note: '기기별 진동 기준값 이력', x: 544, y: 362, w: 196 },
     { id: 'tip', name: 'ai_tip_cache', note: 'AI 추천 문구 캐시', x: 20, y: 488, w: 196, main: true },
@@ -145,12 +145,15 @@ export const washcallSchema: SchemaData = {
     { x: 20, y: 350, text: '집계와 기준값' },
     { x: 20, y: 476, text: '캐시와 센서 측정값' },
   ],
+  notes: [
+    '그 밖의 테이블: survey_table (사용성 설문). standard_table 과 raw_sensor_data 도 각각 machine_table 을 참조합니다.',
+  ],
 };
 
 export const timetableSchema: SchemaData = {
   id: 'timetable-schema',
   label: '수원대 스마트 시간표 데이터 모델',
-  width: 820,
+  width: 856,
   tables: [
     {
       id: 'user',
@@ -185,11 +188,10 @@ export const timetableSchema: SchemaData = {
       note: '개설 강좌 · 분반마다 한 행',
       x: 638,
       y: 20,
-      w: 172,
+      w: 208,
       columns: [
         { name: 'course_id', key: 'PK' },
-        { name: 'subject_code', key: 'UQ' },
-        { name: 'division', key: 'UQ' },
+        { name: '(subject_code, division)', key: 'UQ' },
         { name: 'type' },
         { name: 'target_grade' },
         { name: 'grade_limits' },
@@ -203,7 +205,7 @@ export const timetableSchema: SchemaData = {
       x: 10,
       y: 176,
       w: 196,
-      columns: [{ name: 'rec_id', key: 'PK' }],
+      columns: [{ name: 'recommendation_id', key: 'PK' }, { name: 'student_id', key: 'FK' }],
     },
     {
       id: 'plan',
@@ -221,7 +223,7 @@ export const timetableSchema: SchemaData = {
       note: '요일 · 교시 · 강의실',
       x: 638,
       y: 228,
-      w: 172,
+      w: 208,
       columns: [
         { name: 'day' },
         { name: 'start_period' },
@@ -236,6 +238,7 @@ export const timetableSchema: SchemaData = {
   ],
   links: [
     { from: ['user', 'right'], to: ['student', 'left'], ends: ['1', '1'] },
+    { from: ['student', 'bottom'], to: ['rec', 'top'], ends: ['1', 'N'] },
     { from: ['student', 'right'], to: ['history', 'left'], ends: ['1', 'N'] },
     { from: ['history', 'right'], to: ['course', 'left'], ends: ['N', '1'] },
     { from: ['rec', 'right'], to: ['plan', 'left'], ends: ['1', 'N'] },
@@ -246,8 +249,8 @@ export const timetableSchema: SchemaData = {
     { from: ['room', 'right'], to: ['schedule', 'left'], ends: ['1', 'N'], via: 616 },
   ],
   notes: [
-    '그 밖의 테이블: StudentCredits, SavedTimetable, College · Department · Major, GraduationRequirement,',
-    'RequiredCourse, Review, WalkEdge',
+    '그 밖의 테이블(13개): StudentCredits, SavedTimetable, College · Department · Major, GraduationRequirement,',
+    'RequiredCourse, Prerequisite, Review, WalkEdge, CompletedCourseEntry, GradeHistorySemester · GradeHistoryItem',
   ],
 };
 

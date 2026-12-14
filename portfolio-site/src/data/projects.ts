@@ -117,7 +117,7 @@ export const mainProjects: Project[] = [
     service: '사진 속 개인정보 탐지·가림',
     summary:
       '사진을 올리기 전에 배경에 작게 찍힌 개인정보(택배 송장, 신분증, 모니터 화면)를 찾아 위치와 이유를 보여 주고, 고른 영역을 가려 주는 웹 서비스입니다.',
-    period: '2026.09 ~ 진행 중',
+    period: '2026.09 ~ 2026.12',
     role: '백엔드 · 배포',
     tech: ['FastAPI', 'PaddleOCR', 'asyncio'],
     path: 'projects/privacy-lens/',
@@ -148,7 +148,11 @@ export const mainProjects: Project[] = [
       { label: 'GitHub (웹)', url: 'https://github.com/2jang/WashCall-Web' },
     ],
     // 2026-12-01: 화면은 Cloudflare Pages, 서버는 홈서버(Cloudflare Tunnel)로 다시 열었다.
-    demo: { url: 'https://washcall.2jang.dev', up: true },
+    demo: {
+      url: 'https://washcall.2jang.dev',
+      up: true,
+      note: '개인 홈서버로 옮겨 운영하는 데모입니다. 서버가 꺼져 있으면 예시 데이터로 동작합니다.',
+    },
     apiDocs: 'https://washcall-api.2jang.dev/docs',
     cover: {
       kind: 'browser-phone',
@@ -167,7 +171,7 @@ export const subProjects: Project[] = [
     service: '한국어 딥페이크 음성 탐지',
     summary:
       '음성이 실제 사람의 목소리인지 AI로 합성한 것인지 판정하는 프로젝트입니다. 탐지 모델을 학습하는 연구 파이프라인과, 파일이나 마이크 소리를 판정해 보는 웹 데모를 만들었습니다.',
-    period: '2026.05 ~ 2026.06',
+    period: '2026.05 ~ 2026.10',
     role: '단독 개발',
     tech: ['Python', 'PyTorch', 'FastAPI'],
     path: 'projects/deepfake-voice/',
@@ -301,7 +305,7 @@ export const skills: Skill[] = [
     icon: 'server',
     items: ['Python', 'FastAPI', 'asyncio', 'Java 17', 'Spring Boot 3', 'Spring Security', 'JPA', 'MyBatis'],
   },
-  { area: '데이터', icon: 'database', items: ['MySQL', 'PostgreSQL', 'PostGIS', 'Redis'] },
+  { area: '데이터', icon: 'database', items: ['MySQL', 'PostgreSQL', 'Redis'] },
   { area: '실시간 통신', icon: 'radio', items: ['WebSocket', 'SSE', 'Firebase Cloud Messaging'] },
   { area: '프론트엔드', icon: 'code', items: ['JavaScript', 'React', 'JSP'] },
   { area: '배포와 운영', icon: 'box', items: ['Docker Compose', 'GitHub Actions', 'AWS EC2', 'Caddy', 'Linux'] },
