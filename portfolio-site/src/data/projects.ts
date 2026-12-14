@@ -139,7 +139,7 @@ export const mainProjects: Project[] = [
     service: '기숙사 세탁실 실시간 알림',
     summary:
       '세탁기에 붙인 진동 센서로 빈 세탁기와 남은 시간을 실시간으로 보여 주고, 세탁이 끝나면 휴대폰으로 알려 주는 기숙사 세탁실 서비스입니다.',
-    period: '2025.09 ~ 2026.01',
+    period: '2025.09 ~ 2025.12',
     role: '팀장 · 백엔드',
     tech: ['FastAPI', 'WebSocket', 'FCM'],
     path: 'projects/washcall/',
