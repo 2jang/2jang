@@ -325,7 +325,7 @@ export const privacyLensEngine: DiagramData = {
       lines: ['판단 모델을 고르면', '규칙 대신 판단'],
       main: true,
     },
-    { x: 580, y: 316, w: 156, h: 68, name: '외부 판단 API', lines: ['외부 LLM 6종', 'Gemini Decision'] },
+    { x: 580, y: 316, w: 156, h: 68, name: '외부 판단 API', lines: ['연동 LLM 6종', 'Gemini Decision'] },
   ],
   arrows: [
     'M180 126H209',
@@ -460,7 +460,7 @@ export const washcallArch: DiagramData = {
     { x: 24, y: 82, w: 160, h: 72, name: '세탁기 + 진동 센서', lines: ['팀원 펌웨어', '상태가 바뀌면 서버로 전송'] },
     { x: 36, y: 212, w: 136, h: 72, name: '화면', lines: ['세탁기 카드 갱신', '팀원 작업'] },
     { x: 36, y: 300, w: 136, h: 72, name: '서비스 워커', lines: ['백그라운드에서', '알림 표시'], main: true },
-    { x: 272, y: 92, w: 248, h: 52, name: '센서 수신 API', lines: ['세탁기 상태 판단 · 혼잡도 집계'] },
+    { x: 272, y: 92, w: 248, h: 52, name: '센서 수신 API', lines: ['상태 전환 처리 · 혼잡도 집계'] },
     { x: 272, y: 152, w: 248, h: 52, name: '사용자 API', lines: ['첫 화면 · 알림 신청 · 통계'], main: true },
     { x: 272, y: 212, w: 248, h: 52, name: 'WebSocket 관리자', lines: ['상태 전송 · 남은 시간 전송'], main: true },
     { x: 272, y: 272, w: 248, h: 52, name: 'AI 추천 · 날씨 갱신', lines: ['상태가 바뀔 때 미리 받아 저장'], main: true },
