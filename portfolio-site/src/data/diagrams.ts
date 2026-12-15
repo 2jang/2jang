@@ -153,7 +153,7 @@ export const dongguramiDeploy: DiagramData = {
     { x: 168, y: 88, w: 116, h: 56, name: '빌드 · 전송', lines: ['GitHub Actions'] },
     { x: 304, y: 88, w: 144, h: 56, name: '새 WAS 기동', lines: ['미사용 포트에서 실행'] },
     { x: 608, y: 88, w: 128, h: 56, name: '트래픽 전환', lines: ['이전 버전 종료'] },
-    { x: 444, y: 208, w: 168, h: 56, name: '자가복구', lines: ['전체 종료 후 재시작'], main: true },
+    { x: 444, y: 208, w: 168, h: 56, name: '자동 재시작 복구', lines: ['전체 종료 후 재시작'], main: true },
   ],
   diamonds: [{ cx: 528, cy: 116, rx: 60, ry: 40, lines: ['헬스체크', '통과?'] }],
   arrows: [
