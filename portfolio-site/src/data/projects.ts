@@ -71,7 +71,7 @@ export const mainProjects: Project[] = [
     demo: {
       url: 'https://donggurami.2jang.dev',
       up: true,
-      note: '개인 저장소 서버에 개인정보를 가상 값으로 바꾼 데이터를 넣어 운영하는 데모입니다.',
+      note: '개인 홈서버에 개인정보를 가상 값으로 바꾼 데이터를 넣어 운영하는 데모입니다.',
     },
     apiDocs: 'https://donggurami-api.2jang.dev/docs',
     cover: {

@@ -660,5 +660,5 @@ export const easygymSchema: SchemaData = {
     { from: ['payform', 'right'], to: ['detail', 'left'], ends: ['N', '1'] },
     { from: ['detail', 'right'], to: ['review', 'left'], ends: ['1', 'N'] },
   ],
-  notes: ['그 밖의 테이블: 사업자 회원, 찜, 신고, 자유게시판, 공지, 문의, 관리자'],
+  notes: ['그 밖의 테이블: 사업자 회원, 찜, 신고, 자유게시판(댓글·사진), 공지, 관리자'],
 };
