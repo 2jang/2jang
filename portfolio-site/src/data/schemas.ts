@@ -303,7 +303,7 @@ export const dongguramiSchema: SchemaData = {
   notes: [
     'uk_aplict_active = UNIQUE(club_id, profile_id, active_flag). active_flag 는 처리 전이면 1, 처리된 뒤에는 NULL이 되는 생성 컬럼입니다.',
     'EventVerification 은 외래 키 없이 UUID 값으로 사용자와 동아리를 가리킵니다.',
-    '나머지 표 15개는 자세히 보기에 있습니다.',
+    '나머지 테이블 15개는 자세히 보기에 있습니다.',
   ],
 };
 
@@ -616,7 +616,7 @@ export const dongguramiSchemaFull: SchemaData = {
     'uk_aplict_active = UNIQUE(club_id, profile_id, active_flag). active_flag 는 처리 전이면 1, 처리된 뒤에는 NULL이 되는 생성 컬럼입니다.',
     'EventVerification 은 외래 키 없이 UUID 값으로 사용자와 동아리를 가리킵니다.',
     'AuthToken 과 WithdrawalToken 의 user_uuid 는 User 의 uuid 를 참조합니다.',
-    '표마다 자동 증가 숫자 기본 키가 있고, 그림에는 다른 표가 참조하는 기본 키만 적었습니다.',
+    '모든 테이블에 자동 증가 숫자 기본 키가 있으며, 그림에는 다른 테이블이 참조하는 기본 키만 적었습니다.',
   ],
 };
 

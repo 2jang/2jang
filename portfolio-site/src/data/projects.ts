@@ -71,7 +71,7 @@ export const mainProjects: Project[] = [
     demo: {
       url: 'https://donggurami.2jang.dev',
       up: true,
-      note: '개인 저장소의 서버와 개인정보를 가짜 값으로 바꾼 데이터로 운영하는 데모입니다.',
+      note: '개인 저장소 서버에 개인정보를 가상 값으로 바꾼 데이터를 넣어 운영하는 데모입니다.',
     },
     apiDocs: 'https://donggurami-api.2jang.dev/docs',
     cover: {
@@ -100,7 +100,7 @@ export const mainProjects: Project[] = [
     demo: {
       url: 'https://hwaseong.2jang.dev',
       up: true,
-      note: '대회가 끝난 뒤 개인 홈서버로 옮겨 운영하는 데모입니다. 서버가 꺼져 있으면 녹화된 데이터로 동작합니다.',
+      note: '대회 종료 후 개인 홈서버로 옮겨 운영하는 데모입니다. 서버가 꺼져 있을 때는 미리 저장된 응답 데이터로 동작합니다.',
     },
     apiDocs: 'https://hwaseong-api.2jang.dev/docs',
     cover: {
@@ -116,7 +116,7 @@ export const mainProjects: Project[] = [
     domain: 'COMPUTER VISION',
     service: '사진 속 개인정보 탐지·가림',
     summary:
-      '사진 속 택배 송장이나 신분증 같은 개인정보를 찾아 가려 주는 웹 서비스입니다. 요청 대기열·분산 게이트웨이와 전용 스레드 분석 엔진을 개발했고, 미니PC에서 1분 넘게 걸리던 처리 시간을 GPU와 판단 모델 교체로 3~5초까지 줄였습니다.',
+      '사진 속 택배 송장이나 신분증 같은 개인정보를 찾아 가려 주는 웹 서비스입니다. 작업 대기열·요청 분산 게이트웨이와 전용 스레드 분석 엔진을 개발했고, 미니PC에서 1분 넘게 걸리던 처리 시간을 GPU와 판단 모델 교체로 3~5초까지 줄였습니다.',
     period: '2026.09 ~ 2026.12',
     role: '백엔드 · 배포',
     tech: ['FastAPI', 'PaddleOCR', 'asyncio'],
