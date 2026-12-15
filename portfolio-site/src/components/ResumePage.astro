@@ -1,0 +1,39 @@
+---
+// 문서의 한 쪽. 쪽 그림을 누르면 크게 보인다(Lightbox.astro 의 문서 보기).
+// 이력서 페이지(resume.astro)와 문서 보기 화면의 틀(resume-doc.astro)이 함께 쓴다.
+import Icon from './Icon.astro';
+
+interface Props {
+  /** 쪽 그림의 주소 */
+  url: string;
+  /** 쪽 크기(pt) */
+  width: number | string;
+  height: number | string;
+  /** 좁은 화면에서 문서를 눌러 실제 크기로 볼 때의 폭(px). 1pt = 96/72px */
+  actualWidth: number | string;
+  /** 그림 설명에 쓰는 말. 예: "이력서 1쪽" */
+  label: string;
+  /** 첫 쪽만 바로 받는다(eager, high). 나머지는 화면에 가까워질 때 받는다. */
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'low' | 'auto';
+}
+
+const { url, width, height, actualWidth, label, loading = 'lazy', fetchpriority } = Astro.props;
+---
+
+<li>
+  <a class="zoomable" href={url} data-zoom="page" data-zoom-actual-width={actualWidth} aria-label={`${label} 크게 보기`}>
+    <img
+      src={url}
+      width={width}
+      height={height}
+      alt={label}
+      loading={loading}
+      fetchpriority={fetchpriority}
+      decoding="async"
+    />
+    <span class="detail-expand" aria-hidden="true">
+      <Icon name="expand" size={17} />
+    </span>
+  </a>
+</li>

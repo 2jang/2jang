@@ -2006,6 +2006,26 @@ body:has(.lightbox[open]) {
   letter-spacing: -0.065em;
 }
 
+/* 미니 PC 의 문서를 보여 주는 화면(/resume/<이름>)은 제목이 파일 이름이다.
+   길 수 있어 작게 쓰고, 띄어쓰기가 없는 이름도 줄이 바뀌게 한다. */
+.doc-heading > div:first-child {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.doc-heading h1 {
+  font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+  line-height: 1.22;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+
+/* 현재 위치에도 파일 이름이 들어간다. 좁은 화면에서 옆으로 넘치지 않게 한다. */
+.resume-main .detail-trail [aria-current='page'] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .resume-heading-side {
   display: grid;
   justify-items: end;

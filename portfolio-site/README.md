@@ -1,6 +1,6 @@
 # 포트폴리오 사이트
 
-백엔드 개발자 조현우의 포트폴리오입니다. Astro로 만든 정적 사이트입니다.
+백엔드 개발자 조현우의 포트폴리오입니다. Astro로 만든 정적 사이트입니다. `/resume/<이름>` 만 요청이 올 때 Cloudflare Pages 함수가 만듭니다.
 
 ## 실행
 
@@ -22,6 +22,8 @@ npm run dev
 | `src/pages/projects/*.mdx` | 프로젝트 상세 페이지 8개. 본문은 Markdown 으로 씁니다. |
 | `src/pages/404.astro` | 없는 주소로 들어왔을 때 보여 주는 페이지. 3초 뒤 메인 페이지로 옮깁니다. |
 | `src/pages/resume.astro` | 이력서 페이지(`/resume`). 이력서 PDF 를 쪽마다 그림으로 보여 주고, 받는 단추를 둡니다. |
+| `src/pages/resume-doc.astro` | 미니 PC 에 둔 문서를 보여 주는 화면(`/resume/<이름>`)의 틀. 함수가 이 틀에 문서 정보를 채웁니다. |
+| `functions/resume/[[path]].js` | Cloudflare Pages 함수. `/resume/<이름>` 의 화면을 만들고, PDF 와 쪽 그림을 미니 PC 에서 가져와 전합니다. |
 | `src/data/projects.ts` | 프로젝트 목록(제목, 분야, 한 줄 소개, 기간, 역할, 대표 기술, 링크, 표지)과 수상, 기술 스택, 머리글 이름, 메일 주소 |
 | `src/data/shots.ts` | 프로젝트별 화면 캡처 목록과 사진 설명 |
 | `src/data/diagrams.ts` | 구조도의 박스와 화살표 좌표 |
@@ -36,7 +38,8 @@ npm run dev
 | `src/components/Schema.astro` | DB 표와 관계를 SVG 로 그리는 컴포넌트. 본문에서는 `구조` 아래 `### 데이터 모델` 에 놓습니다. |
 | `src/components/Icon.astro`, `src/lib/icons.ts` | 아이콘 |
 | `src/components/Todo.astro` | 배포 전에 채워야 하는 값 표시 |
-| `src/components/ResumeActions.astro` | 이력서를 받는 단추 두 개(사이트의 PDF, Google Drive) |
+| `src/components/ResumeActions.astro` | 문서를 받는 단추. 이력서 페이지에는 두 개(사이트의 PDF, Google Drive), 미니 PC 의 문서에는 PDF 하나를 둡니다. |
+| `src/components/ResumePage.astro` | 문서의 한 쪽(쪽 그림과 크게 보기 링크). 이력서 페이지와 문서 보기 화면의 틀이 함께 씁니다. |
 | `src/layouts/` | 공통 레이아웃(`Base.astro`)과 프로젝트 상세 레이아웃(`Project.astro`) |
 | `src/styles/global.css` | 색상, 글꼴, 화면 폭별 배치, 인쇄용 스타일 |
 | `public/art/` | 첫 화면 사진(`profile.webp`)처럼 디자인에 쓰는 그림. 사진 가져오기 스크립트가 건드리지 않습니다. |
@@ -45,6 +48,7 @@ npm run dev
 | `public/resume.pdf`, `public/resume-pages/` | 이력서 PDF 와 쪽 그림(SVG). 스크립트로 넣습니다. |
 | `scripts/make-resume-pages.py` | 이력서 PDF 를 사이트에 넣고 쪽 그림을 만드는 스크립트 |
 | `public/_headers` | Cloudflare Pages 가 응답에 붙이는 머리글. 이력서 PDF 와 쪽 그림이 검색 결과에 나오지 않게 합니다. |
+| `public/_routes.json` | 함수를 거치는 주소. `/resume/` 아래만 함수로 보내고, 이력서 페이지(`/resume/`) 자체는 뺍니다. |
 
 ## 디자인
 
@@ -91,6 +95,24 @@ python scripts/make-resume-pages.py "<이력서 PDF 경로>"
 - 이력서에는 연락처가 들어 있어 검색 결과에 나오지 않게 했습니다. 페이지는 `noindex` 로, PDF 와 쪽 그림은 `public/_headers` 로 막습니다.
 - 메인 페이지에는 이력서 페이지로 가는 링크가 없습니다.
 
+## 미니 PC 의 문서 보기
+
+미니 PC(홈서버)의 문서 폴더에 `<이름>.pdf` 를 넣으면 `/resume/<이름>` 에서 이력서 페이지와 같은 화면으로 보입니다.
+문서는 이 저장소에 들어가지 않고, 사이트를 다시 배포하지 않아도 됩니다. 폴더의 파일을 바꾸면 화면도 바뀌고, 지우면 없는 페이지(404)가 됩니다.
+
+| 주소 | 내용 |
+| --- | --- |
+| `/resume/<이름>` | 문서 보기 화면. 쪽 그림을 누르면 크게 보입니다. |
+| `/resume/<이름>.pdf` | PDF 파일. "PDF 다운로드" 단추가 이 주소를 받습니다. |
+| `/resume/<이름>/page-<쪽>.svg` | 쪽 그림 |
+
+- 요청이 오면 `functions/resume/[[path]].js` 가 미니 PC 의 문서 서비스(`https://files.2jang.dev`)에서 문서 정보(쪽 수, 쪽 크기, 파일 크기)를 받아, 틀(`src/pages/resume-doc.astro`)의 자리 표시(`__DOC_...__`, `__PAGE_...__`)에 채워 내보냅니다. PDF 와 쪽 그림도 같은 서비스에서 가져와 전합니다. 문서 서비스의 코드는 이 저장소에 없습니다.
+- 틀은 `/resume-doc/` 로 빌드됩니다. 틀의 조각(`<template data-doc-part>`) 이름이나 자리 표시를 바꾸면 함수도 함께 고칩니다.
+- 받는 단추는 "PDF 다운로드" 하나입니다. Google Drive 단추는 사이트에 넣어 둔 이력서(`/resume`)에만 있습니다.
+- 검색 결과에 나오지 않게 화면에는 `noindex` 를, 모든 응답에는 `X-Robots-Tag` 를 붙입니다. 문서 목록을 보여 주는 주소는 없습니다. 다만 이름을 아는 사람은 누구나 볼 수 있으므로, 폴더에는 공개해도 되는 문서만 둡니다.
+- 미니 PC 가 꺼져 있거나 연결되지 않으면 "문서를 불러올 수 없습니다" 화면(503)이 나옵니다. 사이트에 넣어 둔 이력서(`/resume`)는 미니 PC 와 상관없이 열립니다.
+- 함수는 Cloudflare Pages 에서만 돕니다. 로컬 개발 서버(`npm run dev`)에서는 `/resume/<이름>` 이 열리지 않으므로, PR 의 미리보기 배포에서 확인합니다.
+
 ## 저장소와 서비스 링크
 
 `src/data/projects.ts` 의 `repos` 와 `demo` 가 메인 페이지 카드와 상세 페이지의 링크가 됩니다.
@@ -129,6 +151,7 @@ Cloudflare Pages 설정값입니다.
 | Node 버전 | `.node-version` 파일의 버전. 적용되지 않으면 환경 변수 `NODE_VERSION` 에 같은 값을 넣습니다. |
 
 Astro 7 은 Node 22.23.4 이상이 필요합니다. 없는 주소는 `dist/404.html` 이 처리합니다.
+`functions` 폴더의 함수는 Cloudflare Pages 가 배포할 때 함께 올립니다. 따로 설정할 것은 없습니다.
 
 ## 배포 전 점검
 
