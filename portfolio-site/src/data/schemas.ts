@@ -20,7 +20,6 @@ export interface SchemaTable {
   y: number;
   w: number;
   columns?: SchemaColumn[];
-  /** 직접 만들거나 고친 표면 강조한다. */
   main?: boolean;
 }
 
@@ -72,7 +71,6 @@ export const washcallSchema: SchemaData = {
         { name: 'user_token' },
         { name: 'fcm_token' },
       ],
-      main: true,
     },
     {
       id: 'reservation',
@@ -82,7 +80,6 @@ export const washcallSchema: SchemaData = {
       y: 20,
       w: 232,
       columns: [{ name: '(user_id, room_id)', key: 'UQ' }],
-      main: true,
     },
     {
       id: 'roomSub',
@@ -92,7 +89,6 @@ export const washcallSchema: SchemaData = {
       y: 122,
       w: 232,
       columns: [{ name: '(user_id, room_id)', key: 'UQ' }],
-      main: true,
     },
     {
       id: 'notifySub',
@@ -102,9 +98,8 @@ export const washcallSchema: SchemaData = {
       y: 224,
       w: 232,
       columns: [{ name: '(user_id, machine_uuid)', key: 'UQ' }],
-      main: true,
     },
-    { id: 'room', name: 'room_table', note: '세탁실', x: 544, y: 60, w: 196, main: true },
+    { id: 'room', name: 'room_table', note: '세탁실', x: 544, y: 60, w: 196 },
     {
       id: 'machine',
       name: 'machine_table',
@@ -128,9 +123,9 @@ export const washcallSchema: SchemaData = {
       columns: [{ name: '(busy_day, busy_time)', key: 'UQ' }],
     },
     { id: 'standard', name: 'standard_table', note: '기기별 진동 기준값 이력', x: 544, y: 362, w: 196 },
-    { id: 'tip', name: 'ai_tip_cache', note: 'AI 추천 문구 캐시', x: 20, y: 488, w: 196, main: true },
-    { id: 'weather', name: 'weather_cache', note: '기상청 예보 캐시', x: 264, y: 488, w: 232, main: true },
-    { id: 'raw', name: 'raw_sensor_data', note: '센서 측정값', x: 544, y: 488, w: 196, main: true },
+    { id: 'tip', name: 'ai_tip_cache', note: 'AI 추천 문구 캐시', x: 20, y: 488, w: 196 },
+    { id: 'weather', name: 'weather_cache', note: '기상청 예보 캐시', x: 264, y: 488, w: 232 },
+    { id: 'raw', name: 'raw_sensor_data', note: '센서 측정값', x: 544, y: 488, w: 196 },
   ],
   links: [
     { from: ['user', 'right'], to: ['reservation', 'left'], ends: ['1', 'N'] },
@@ -196,7 +191,6 @@ export const timetableSchema: SchemaData = {
         { name: 'target_grade' },
         { name: 'grade_limits' },
       ],
-      main: true,
     },
     {
       id: 'rec',
@@ -231,9 +225,8 @@ export const timetableSchema: SchemaData = {
         { name: 'room_id', key: 'FK' },
         { name: 'room_name' },
       ],
-      main: true,
     },
-    { id: 'building', name: 'Building', note: '건물', x: 234, y: 300, w: 172, main: true },
+    { id: 'building', name: 'Building', note: '건물', x: 234, y: 300, w: 172 },
     { id: 'room', name: 'Room', note: '강의실', x: 434, y: 300, w: 172 },
   ],
   links: [
@@ -272,7 +265,6 @@ export const dongguramiSchema: SchemaData = {
       y: 116,
       w: 172,
       columns: [{ name: 'user_uuid', key: 'UQ' }, { name: 'club_uuid' }],
-      main: true,
     },
     {
       id: 'aplict',
@@ -288,7 +280,6 @@ export const dongguramiSchema: SchemaData = {
         { name: 'active_flag' },
         { name: 'uk_aplict_active', key: 'UQ' },
       ],
-      main: true,
     },
     { id: 'leader', name: 'Leader', note: '동아리 회장 계정', x: 620, y: 116, w: 172 },
   ],
@@ -411,7 +402,6 @@ export const dongguramiSchemaFull: SchemaData = {
         { name: 'profile_id' },
         { name: 'verified_at' },
       ],
-      main: true,
     },
     {
       id: 'memberTemp',
@@ -483,7 +473,6 @@ export const dongguramiSchemaFull: SchemaData = {
         { name: 'active_flag' },
         { name: 'uk_aplict_active', key: 'UQ' },
       ],
-      main: true,
     },
     {
       id: 'accountStatus',
@@ -642,7 +631,6 @@ export const easygymSchema: SchemaData = {
       y: 20,
       w: 172,
       columns: [{ name: 'payformNo' }, { name: 'memberNo' }, { name: 'detailNo' }, { name: 'payformSub' }],
-      main: true,
     },
     {
       id: 'detail',
@@ -660,5 +648,5 @@ export const easygymSchema: SchemaData = {
     { from: ['payform', 'right'], to: ['detail', 'left'], ends: ['N', '1'] },
     { from: ['detail', 'right'], to: ['review', 'left'], ends: ['1', 'N'] },
   ],
-  notes: ['그 밖의 테이블: 사업자 회원, 찜, 신고, 자유게시판, 공지, 문의, 관리자'],
+  notes: ['그 밖의 테이블: 사업자 회원, 찜, 신고, 자유게시판(댓글·사진), 공지, 관리자'],
 };

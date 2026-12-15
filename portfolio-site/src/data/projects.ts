@@ -71,7 +71,7 @@ export const mainProjects: Project[] = [
     demo: {
       url: 'https://donggurami.2jang.dev',
       up: true,
-      note: '개인 저장소 서버에 개인정보를 가상 값으로 바꾼 데이터를 넣어 운영하는 데모입니다.',
+      note: '개인 홈서버에 개인정보를 가상 값으로 바꾼 데이터를 넣어 운영하는 데모입니다.',
     },
     apiDocs: 'https://donggurami-api.2jang.dev/docs',
     cover: {
@@ -87,7 +87,7 @@ export const mainProjects: Project[] = [
     domain: 'CIVIC TECH',
     service: '2026 AI화성챌린지 · 교통 분야',
     summary:
-      '화성시를 1km 격자 786칸으로 나눠 버스가 부족한 지역을 찾고 정류장 신설·증편 효과를 미리 계산해 보는 대시보드입니다. 비동기 처리와 동시 실행 제한, AI 보고서 수치 검증, 운영 중 데이터 교체 기능을 개발했습니다.',
+      '화성시를 1km 격자 786칸으로 나눠 버스가 부족한 지역을 찾고 정류장 신설·똑버스·증편 효과를 미리 계산해 보는 대시보드입니다. 비동기 처리와 동시 실행 제한, AI 보고서 수치 검증, 운영 중 데이터 교체 기능을 개발했습니다.',
     period: '2026.08',
     role: '팀장 · 백엔드',
     tech: ['FastAPI', 'Docker Compose', 'GitHub Actions'],
@@ -138,7 +138,7 @@ export const mainProjects: Project[] = [
     domain: 'IoT SERVICE',
     service: '기숙사 세탁실 실시간 알림',
     summary:
-      '세탁기에 붙인 진동 센서로 사용 현황과 남은 시간을 실시간(WebSocket)으로 보여 주고, 완료 시 휴대폰 알림(FCM)을 보내는 서비스입니다. 웹 푸시 연동과 DB 연결 오류를 해결하며 기숙사 세탁실에서 시범 운영했습니다.',
+      '세탁기에 붙인 진동 센서로 사용 현황과 예상·진행 시간을 실시간(WebSocket)으로 보여 주고, 완료 시 휴대폰 알림(FCM)을 보내는 서비스입니다. 웹 푸시 연동과 DB 연결 오류를 해결하며 기숙사 세탁실에서 시범 운영했습니다.',
     period: '2025.09 ~ 2025.12',
     role: '팀장 · 백엔드',
     tech: ['FastAPI', 'WebSocket', 'FCM'],
@@ -193,7 +193,7 @@ export const subProjects: Project[] = [
     domain: 'CAMPUS WEB',
     service: '단과대학 소개와 학생 편의 기능',
     summary:
-      '수원대학교 지능형SW융합대학을 소개하고 길찾기·학부 대항 실시간 클릭 게임·AI 챗봇을 제공하는 웹사이트입니다. 해커톤 대상 수상 후 개인 도메인에 배포했고, 이후 Spring Boot 서버도 넘겨받아 챗봇 SSE 스트리밍과 클릭 요청 제한을 추가했습니다.',
+      '수원대학교 지능형SW융합대학을 소개하고 졸업요건 확인·길찾기·학부 대항 실시간 클릭 게임·AI 챗봇을 제공하는 웹사이트입니다. 해커톤 대상 수상 후 개인 도메인에 배포했고, 이후 Spring Boot 서버도 넘겨받아 챗봇 SSE 스트리밍과 클릭 요청 제한을 추가했습니다.',
     period: '2025.05',
     role: '프론트엔드',
     tech: ['React', 'Spring Boot 3', 'STOMP WebSocket'],
@@ -238,7 +238,7 @@ export const subProjects: Project[] = [
     domain: 'AUDIO RESEARCH',
     service: '한국어 딥페이크 음성 탐지',
     summary:
-      '한국어 음성이 실제 목소리인지 AI 합성 음성인지 판정하는 모델 학습 프로젝트와 웹 데모입니다. 음성 데이터 79만 건에서 학습·검증 데이터가 64.6% 겹치던 문제를 찾아 화자 단위로 다시 나누고, FastAPI·WebSocket 웹 데모를 만들었습니다.',
+      '한국어 음성이 실제 목소리인지 AI 합성 음성인지 판정하는 모델 학습 프로젝트와 웹 데모입니다. 음성 데이터 79만 건에서 학습·검증 데이터가 64.6% 겹치던 문제를 찾아 화자·합성 시스템 그룹 단위로 다시 나누고, FastAPI·WebSocket 웹 데모를 만들었습니다.',
     period: '2026.05 ~ 2026.10',
     role: '단독 개발',
     tech: ['Python', 'PyTorch', 'FastAPI'],

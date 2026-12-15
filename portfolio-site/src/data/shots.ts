@@ -647,7 +647,7 @@ export const shotSets: Record<string, ShotSet> = {
             file: `${EG}/pc/16_결제_환불신청`,
             id: '16-refund-form',
             title: '환불 신청',
-            desc: '결제 후 7일 이내에는 전액, 8~15일 이내에는 남은 일수 기준으로 부분 환불할 수 있습니다.',
+            desc: '결제 후 7일 이내에는 전액, 8~15일 이내에는 경과 일수 기준으로 부분 환불할 수 있습니다.',
           },
           {
             file: `${EG}/pc/17_결제_환불완료`,
