@@ -1,19 +1,36 @@
 ---
-// 이력서를 받는 단추 두 개(사이트의 PDF, Google Drive). 이력서 페이지의 위와 아래에 놓는다.
+// 문서를 받는 단추. 이력서 페이지에서는 사이트의 PDF 와 Google Drive 두 개를, 위와 아래에 놓는다.
+// 문서 보기 화면(resume-doc.astro)은 받을 주소를 넘기고 Google Drive 단추는 두지 않는다.
 import Icon from './Icon.astro';
 import { imageUrl } from '../lib/paths';
 import { profile } from '../data/projects';
 import resume from '../data/resume.json';
 
-// 내려받을 때 저장되는 파일 이름
-const fileName = `${profile.name}_이력서.pdf`;
+interface Props {
+  /** 받을 PDF 의 주소. 적지 않으면 사이트에 넣어 둔 이력서다. */
+  href?: string;
+  /** 내려받을 때 저장되는 파일 이름 */
+  fileName?: string;
+  /** Google Drive 주소. null 이면 단추를 두지 않는다. */
+  drive?: string | null;
+}
+
+const {
+  href = imageUrl('/resume.pdf'),
+  fileName = `${profile.name}_이력서.pdf`,
+  drive = resume.drive,
+} = Astro.props;
 ---
 
 <div class="resume-actions">
-  <a class="button primary" href={imageUrl('/resume.pdf')} download={fileName}>
+  <a class="button primary" href={href} download={fileName}>
     <Icon name="download" size={17} />PDF 다운로드
   </a>
-  <a class="button secondary" href={resume.drive} target="_blank" rel="noopener">
-    <Icon name="external" size={17} />Google Drive에서 받기
-  </a>
+  {
+    drive && (
+      <a class="button secondary" href={drive} target="_blank" rel="noopener">
+        <Icon name="external" size={17} />Google Drive에서 받기
+      </a>
+    )
+  }
 </div>
