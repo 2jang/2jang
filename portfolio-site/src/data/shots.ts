@@ -82,7 +82,7 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${HW}/pc/09-cell-zoom-kakao`,
             title: '격자 확대',
-            desc: '격자를 누르면 확대되고 카카오 지도 배경이 그 격자에 겹쳐 보입니다. 배경과 격자의 위치를 맞추는 작업을 담당했습니다.',
+            desc: '격자를 누르면 확대되면서 카카오 지도 배경이 함께 표시됩니다. 배경 지도와 격자 위치를 맞추는 작업을 맡았습니다.',
           },
           {
             file: `${HW}/pc/11-map-all-routes`,
@@ -102,7 +102,7 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${HW}/pc/22-assistant-panel`,
             title: 'AI 도우미',
-            desc: '지표와 사용법을 묻거나 "심야로 바꿔 줘"처럼 말로 화면을 조작합니다. 답변 스트리밍과 화면 조작 지시 부분을 담당했습니다.',
+            desc: '지표와 사용법을 묻거나 "심야로 바꿔 줘"처럼 채팅으로 화면을 조작합니다. 실시간 답변 스트리밍과 복합 화면 조작 처리를 맡았습니다.',
           },
           {
             file: `${HW}/pc/24-simulation`,
@@ -142,7 +142,7 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${HW}/pc/46-archive-mode`,
             title: '보관판',
-            desc: '서버 없이 녹화된 응답으로 동작하는 보관판입니다. 대회가 끝난 뒤 팀원이 추가했습니다.',
+            desc: '서버가 꺼져 있어도 미리 저장해 둔 응답으로 둘러볼 수 있는 보관판입니다. 대회가 끝난 뒤 팀원이 추가했습니다.',
           },
         ],
       },
@@ -186,7 +186,7 @@ export const shotSets: Record<string, ShotSet> = {
   },
 
   donggurami: {
-    note: '2026년 11월 운영 중인 사이트에서 촬영했습니다. 화면(프론트엔드)은 팀원 작업이고, 현재 운영 버전에는 제가 참여한 뒤에 팀원이 바꾼 기능도 들어 있습니다. 이름과 연락처는 가렸습니다. 지금은 사진 저장소 문제로 동아리 사진이 표시되지 않아, 백업해 둔 사진을 채워서 촬영했습니다.',
+    note: '2026년 11월 실제 운영 사이트에서 촬영한 화면입니다. 프론트엔드는 팀원이 개발했고, 제가 활동을 마친 뒤 후배 기수가 수정한 화면도 일부 포함돼 있습니다. 이름과 연락처는 가렸으며, 촬영 당시 이미지 저장소 문제로 보이지 않던 동아리 사진만 백업본을 채워 촬영했습니다.',
     tabs: [
       {
         label: '학생용 화면',
@@ -280,7 +280,7 @@ export const shotSets: Record<string, ShotSet> = {
             file: `${USW}/pc/admin-03_데모대시보드`,
             id: 'admin-03-dashboard',
             title: '회장 대시보드',
-            desc: '동아리 정보와 부원 명단을 관리합니다. 사이트에 들어 있는 데모 데이터 화면이라 실제 정보가 아닙니다.',
+            desc: '동아리 소개와 부원 명단을 관리하는 화면입니다. 데모 데이터 화면이라 실제 개인정보는 포함되어 있지 않습니다.',
           },
         ],
       },
@@ -307,7 +307,7 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${PL}/pc/08-scanning`,
             title: '분석 진행 표시',
-            desc: '처리 단계와 남은 시간을 실시간으로 보여 줍니다. 대기열과 진행 표시를 담당했습니다.',
+            desc: '현재 분석 단계와 예상 남은 시간을 실시간(SSE)으로 보여 줍니다. 대기열과 진행 상태 전달 기능을 맡았습니다.',
           },
           {
             file: `${PL}/pc/09-review-parcel`,
@@ -317,7 +317,7 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${PL}/pc/10-protected-parcel`,
             title: '가림 결과',
-            desc: '고른 영역을 흐리게 하거나 검은색으로 가립니다.',
+            desc: '선택한 영역을 블러 처리하거나 검은색으로 마스킹합니다.',
           },
           {
             file: `${PL}/pc/11-compare-parcel`,
@@ -347,12 +347,12 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${PL}/pc/05-judge-model`,
             title: '판단 모델 선택',
-            desc: '기본은 규칙 판단이고, LLM이나 Gemini Decision으로 바꿀 수 있습니다. 판단 모델 연동을 담당했습니다.',
+            desc: '기본 규칙 판정 외에 외부 LLM이나 Gemini Decision 모델을 고를 수 있습니다. 판단 모델 연동을 맡았습니다.',
           },
           {
             file: `${PL}/pc/07-engine-list`,
             title: '분석 엔진 관리',
-            desc: '게이트웨이에 연결된 분석 엔진을 추가·제거하고 순서를 바꿉니다. 게이트웨이를 설계하고 개발했습니다.',
+            desc: '게이트웨이에 연결된 분석 엔진을 추가·제거하거나 우선순위를 바꿉니다. 게이트웨이와 관리 기능을 개발했습니다.',
           },
           {
             file: `${PL}/pc/14-raw-ocr`,
@@ -361,8 +361,8 @@ export const shotSets: Record<string, ShotSet> = {
           },
           {
             file: `${PL}/pc/21-review-dark`,
-            title: '어두운 화면',
-            desc: '어두운 화면에서 본 위험 확인 화면입니다.',
+            title: '다크 모드',
+            desc: '다크 모드에서 본 위험 확인 화면입니다.',
           },
         ],
       },
@@ -411,7 +411,7 @@ export const shotSets: Record<string, ShotSet> = {
   },
 
   washcall: {
-    note: '화면은 서버 없이 예시 데이터로 동작하는 데모 모드에서 촬영했습니다. 혼잡도 그래프만 운영 중에 쌓인 실제 값입니다. 화면 디자인과 화면 동작 대부분은 팀원 작업입니다.',
+    note: '서버 없이 예시 데이터로 동작하는 데모 모드에서 촬영한 화면이며, 혼잡도 그래프만 시범 운영 때 쌓인 실제 데이터입니다. 프론트엔드 디자인과 기본 화면은 팀원이 개발했습니다.',
     extras: [{ file: `${WCW}/pc/00-overview`, id: 'overview', device: 'pc' }],
     tabs: [
       {
@@ -451,7 +451,7 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${WCW}/mobile/13-pwa-install-ios`,
             title: '설치 안내(iOS)',
-            desc: 'iOS는 홈 화면에 추가해야 푸시를 받을 수 있어 설치 방법을 안내합니다. 이 기능을 담당했습니다.',
+            desc: 'iOS에서는 홈 화면에 앱으로 추가(PWA)해야 푸시 알림을 받을 수 있어 설치 순서를 안내합니다. 직접 구현한 화면입니다.',
           },
           {
             file: `${WCW}/mobile/13-pwa-install-android`,
@@ -460,8 +460,8 @@ export const shotSets: Record<string, ShotSet> = {
           },
           {
             file: `${WCW}/mobile/14-mock-mode-fallback`,
-            title: '목업 모드',
-            desc: '서버에 연결하지 못하면 데모 데이터로 화면을 보여 주고, 연결이 복구되면 실제 서버로 돌아갑니다. 직접 만든 기능입니다.',
+            title: '오프라인 데모 모드',
+            desc: '서버에 연결되지 않을 때는 예시 데이터로 화면을 보여 주고, 서버가 복구되면 자동으로 다시 연결됩니다. 직접 추가한 기능입니다.',
           },
           {
             file: `${WCW}/mobile/10-survey`,
@@ -470,8 +470,8 @@ export const shotSets: Record<string, ShotSet> = {
           },
           {
             file: `${WCW}/mobile/11-dark-mode-status`,
-            title: '어두운 화면',
-            desc: '어두운 화면에서 본 실시간 현황입니다.',
+            title: '다크 모드',
+            desc: '다크 모드에서 본 실시간 현황 화면입니다.',
           },
         ],
       },
@@ -518,7 +518,7 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${WCS}/pc/04-scalar-load-detail`,
             title: '메인 화면 API',
-            desc: '메인 화면이 부르는 POST /load의 응답 형식입니다. 로그인한 사용자만 부를 수 있습니다.',
+            desc: '메인 화면에서 호출하는 POST /load의 응답 형식입니다. 로그인한 사용자만 호출할 수 있습니다.',
           },
         ],
       },
@@ -586,7 +586,7 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${DF}/pc/14-scalar-api-docs`,
             title: 'API 문서',
-            desc: '데모 서버의 API 문서(Scalar)입니다. FastAPI가 만든 문서를 보여 줍니다.',
+            desc: '데모 서버의 API 문서(Scalar) 화면입니다.',
           },
         ],
       },
@@ -594,7 +594,7 @@ export const shotSets: Record<string, ShotSet> = {
   },
 
   easygym: {
-    note: '촬영 당시에는 서버가 내려가 있어 로컬에서 실행해 촬영했습니다(현재는 홈서버에 다시 배포했습니다). 회원 정보는 가상 값으로 바꿨습니다. 결제·환불, 지역 검색, 챗봇, 캡차가 제 작업이고 나머지 화면은 팀원 작업입니다.',
+    note: '로컬 환경에서 가상 회원 데이터로 촬영한 화면이며, 현재는 개인 홈서버에 다시 배포해 운영 중입니다. 결제·환불, 지역 검색, 챗봇, 캡차 검증을 제가 맡았고 나머지 화면은 팀원이 개발했습니다.',
     tabs: [
       {
         label: 'PC',

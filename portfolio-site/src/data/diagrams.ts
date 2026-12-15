@@ -77,7 +77,7 @@ export const hwaseongArch: DiagramData = {
       lines: ['조회 · 시뮬레이션 · AI · 관리자'],
       main: true,
     },
-    { x: 600, y: 182, w: 136, h: 56, name: 'AI 프로바이더', lines: ['4종 · 장애 시 대체 호출'] },
+    { x: 600, y: 182, w: 136, h: 56, name: '외부 AI API', lines: ['4종 · 장애 시 대체 호출'] },
     { x: 24, y: 278, w: 150, h: 56, name: 'Cloudflare Pages', lines: ['정적 프론트엔드'] },
     { x: 24, y: 374, w: 124, h: 40, name: 'main에 push' },
     { x: 171, y: 374, w: 124, h: 40, name: '테스트 통과', main: true },
@@ -153,7 +153,7 @@ export const dongguramiDeploy: DiagramData = {
     { x: 168, y: 88, w: 116, h: 56, name: '빌드 · 전송', lines: ['GitHub Actions'] },
     { x: 304, y: 88, w: 144, h: 56, name: '새 WAS 기동', lines: ['미사용 포트에서 실행'] },
     { x: 608, y: 88, w: 128, h: 56, name: '트래픽 전환', lines: ['이전 버전 종료'] },
-    { x: 444, y: 208, w: 168, h: 56, name: '자가복구', lines: ['전체 종료 후 재시작'], main: true },
+    { x: 444, y: 208, w: 168, h: 56, name: '자동 재시작 복구', lines: ['전체 종료 후 재시작'], main: true },
   ],
   diamonds: [{ cx: 528, cy: 116, rx: 60, ry: 40, lines: ['헬스체크', '통과?'] }],
   arrows: [
@@ -206,7 +206,7 @@ export const privacyLensArch: DiagramData = {
       y: 180,
       w: 204,
       h: 68,
-      name: '단일 대기열',
+      name: '작업 대기열',
       lines: ['앞에 몇 건인지 안내', '가득 차면 503 응답'],
       main: true,
     },
@@ -325,7 +325,7 @@ export const privacyLensEngine: DiagramData = {
       lines: ['판단 모델을 고르면', '규칙 대신 판단'],
       main: true,
     },
-    { x: 580, y: 316, w: 156, h: 68, name: '외부 판단 API', lines: ['LLM 공급자', 'Gemini Decision'] },
+    { x: 580, y: 316, w: 156, h: 68, name: '외부 판단 API', lines: ['외부 LLM 6종', 'Gemini Decision'] },
   ],
   arrows: [
     'M180 126H209',
@@ -435,7 +435,7 @@ export const suwonArch: DiagramData = {
     { x: 40, y: 212, w: 268, h: 52, name: '챗봇', lines: ['화면 · 서버 연결 · 재시도'], main: true },
     { x: 40, y: 272, w: 268, h: 52, name: '졸업요건 확인', lines: ['학과별 체크리스트'], main: true },
     { x: 452, y: 92, w: 268, h: 52, name: '도보 시간 조회', lines: ['건물 쌍별 시간 표'] },
-    { x: 452, y: 152, w: 268, h: 52, name: '클릭 집계 · 방송', lines: ['점수를 올리고 모두에게 전송'] },
+    { x: 452, y: 152, w: 268, h: 52, name: '클릭 집계 · 실시간 전파', lines: ['점수를 올리고 모두에게 전송'] },
     { x: 452, y: 212, w: 268, h: 52, name: 'LLM 연결', lines: ['OpenRouter로 교체'], main: true },
     { x: 516, y: 304, w: 140, h: 56, name: 'OpenRouter', lines: ['LLM'] },
   ],
@@ -443,7 +443,7 @@ export const suwonArch: DiagramData = {
   labels: [
     { x: 380, y: 110, anchor: 'middle', text: 'REST' },
     { x: 380, y: 162, anchor: 'middle', text: '클릭 (STOMP)' },
-    { x: 380, y: 202, anchor: 'middle', text: '점수 방송' },
+    { x: 380, y: 202, anchor: 'middle', text: '점수 실시간 전달' },
     { x: 380, y: 230, anchor: 'middle', text: '질문' },
   ],
 };

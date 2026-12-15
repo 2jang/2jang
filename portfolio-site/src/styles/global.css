@@ -1655,6 +1655,53 @@ a.profile-link:hover {
   color: #dbe2d8;
 }
 
+/* 부가 작업 접기(details) */
+
+.case-prose details.more-work {
+  margin-top: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  background: var(--surface);
+}
+
+.case-prose details.more-work > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.05rem;
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.case-prose details.more-work > summary::-webkit-details-marker {
+  display: none;
+}
+
+.case-prose details.more-work > summary::after {
+  content: '+ 펼쳐 보기';
+  color: var(--lime);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.case-prose details.more-work[open] > summary {
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.case-prose details.more-work[open] > summary::after {
+  content: '− 접기';
+  color: var(--muted);
+}
+
+.case-prose details.more-work > ul {
+  margin-top: 0;
+  padding: 0.85rem 1.05rem 1rem 2.15rem;
+}
+
 /* 그림과 구조도 */
 
 .case-prose figure {
