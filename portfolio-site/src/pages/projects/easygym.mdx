@@ -17,6 +17,7 @@ stack:
   - MySQL
 ---
 
+import CaseSummary from '../../components/CaseSummary.astro';
 import Diagram from '../../components/Diagram.astro';
 import Schema from '../../components/Schema.astro';
 import { easygymArch } from '../../data/diagrams';
@@ -72,6 +73,11 @@ import { easygymSchema } from '../../data/schemas';
 />
 
 ## 사례 · Linux 서버에서 화면이 깨진 문제
+
+<CaseSummary
+  summary="임시 우회 리졸버(244줄) 대신 근본 원인인 정적 리소스 파일 확장자 대소문자를 스크립트로 일괄 정규화"
+  metrics={['우회 코드 당일 롤백 후 근본 해결', '이미지 파일 161개 확장자 정규화']}
+/>
 
 - **문제** Windows에서 정상이던 화면이 Linux 서버에 배포하자 깨졌습니다.
 - **원인** 경로와 확장자의 대소문자가 실제 파일 이름과 달랐습니다. Windows는 대소문자를 구분하지 않아 개발 중에는 드러나지 않았습니다.

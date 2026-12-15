@@ -17,6 +17,7 @@ stack:
   - JavaScript
 ---
 
+import CaseSummary from '../../components/CaseSummary.astro';
 import Diagram from '../../components/Diagram.astro';
 import Shot from '../../components/Shot.astro';
 import { deepfakeArch } from '../../data/diagrams';
@@ -67,6 +68,11 @@ import { deepfakeArch } from '../../data/diagrams';
 - **웹 데모** 서버가 올라온 음성을 16kHz로 바꾼 뒤 4초 구간(50% 겹침)마다 판정하고, 구간 평균으로 최종 판정을 냅니다.
 
 ## 사례 · 학습·검증 데이터 누수
+
+<CaseSummary
+  summary="병합 데이터셋의 학습·검증 파일 중복을 적발해 화자·합성 그룹 단위로 재분할하고 누수 차단 검증 스크립트 도입"
+  metrics={['검증 데이터 누수 64.6%(112,956건) → 0건', '고유 음성 796,714건 그룹 재분할', '평가셋 혼입 시 종료 코드 1 차단']}
+/>
 
 - **문제** 결과를 다시 검토하다가 검증 데이터의 64.6%(112,956개 파일)가 학습 데이터에도 포함된 것을 발견했습니다. 검증 점수로 모델을 고르므로 선택 근거가 없어지는 문제였습니다.
 - **원인** 따로 분할한 세 데이터 조합을 단순 병합했고, 조합끼리 같은 파일을 공유하고 있었습니다.

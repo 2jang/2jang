@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { imageUrl } from '../lib/paths';
-import { mainProjects, subProjects, awards, skills, profile, findProject } from '../data/projects';
+import { mainProjects, subProjects, awards, skills, heroHighlights, profile, findProject } from '../data/projects';
 
 const base = import.meta.env.BASE_URL;
 const pad = (count: number) => String(count).padStart(2, '0');
@@ -16,29 +16,53 @@ const pad = (count: number) => String(count).padStart(2, '0');
   <section class="hero" aria-labelledby="intro-title">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow"><span class="intro-line" aria-hidden="true"></span>ENGINEERING PORTFOLIO</p>
+        <p class="eyebrow hero-eyebrow"><span class="intro-line" aria-hidden="true"></span>BACKEND ENGINEERING PORTFOLIO</p>
         <h1 id="intro-title" lang="en">Backend<br />Developer<span aria-hidden="true">.</span></h1>
+        <p class="hero-lead">
+          운영 중인 서버 인수부터 설계·배포·실서비스 검증까지 맡는 백엔드 개발자 <strong>{profile.name}</strong>입니다.
+        </p>
         <p class="hero-intro">
-          안녕하세요, {profile.role} <strong>{profile.name}</strong>입니다.<br />
-          서버 개발을 주로 하고, 프론트엔드 구현과 <span class="nowrap">배포·운영도</span> 직접 해 왔습니다.
+          Java(Spring Boot)와 Python(FastAPI)으로 API 서버·DB를 개발하고, 로그와 수치 측정으로 원인을 찾은 뒤 자동화
+          테스트와 배포 파이프라인으로 재발을 막습니다.
         </p>
         <div class="hero-actions">
-          <a class="button primary" href="#projects"><Icon name="layers" size={17} />프로젝트 보기</a>
-          <a class="button secondary" href="#about"><Icon name="user" size={17} />개발자 소개</a>
+          <a class="button primary" href="#projects"><Icon name="layers" size={17} />대표 프로젝트</a>
+          <a class="button secondary" href={`${base}resume/`}><Icon name="file-text" size={17} />이력서 보기</a>
+          <a class="button ghost" href="#about"><Icon name="user" size={17} />개발자 소개</a>
         </div>
       </div>
-      <div class="system-art">
-        <div class="drawing-field" aria-hidden="true"></div>
-        <div class="portrait">
-          <img
-            class="portrait-photo"
-            src={imageUrl('/art/profile.webp')}
-            width="720"
-            height="900"
-            alt={`${profile.name} 사진`}
-            fetchpriority="high"
-          />
-        </div>
+      <div class="hero-panel">
+        <aside class="hero-card" aria-label="백엔드 핵심 역량 요약">
+          <div class="hero-card-head">
+            <img
+              class="hero-avatar"
+              src={imageUrl('/art/profile.webp')}
+              width="112"
+              height="140"
+              alt={`${profile.name} 사진`}
+              fetchpriority="high"
+            />
+            <div class="hero-card-id">
+              <div class="hero-card-name">
+                <strong>{profile.name}</strong>
+                <span>@{profile.handle}</span>
+              </div>
+              <p>수원대학교 정보보호 전공 · Java / Python Backend</p>
+            </div>
+            <span class="hero-status"><i aria-hidden="true"></i>8개 데모 운영 중</span>
+          </div>
+          <ul class="hero-metrics">
+            {
+              heroHighlights.map((item) => (
+                <li>
+                  <span class="hero-metric-tag">{item.label}</span>
+                  <strong>{item.title}</strong>
+                  <p>{item.detail}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </aside>
       </div>
     </div>
   </section>
@@ -58,6 +82,9 @@ const pad = (count: number) => String(count).padStart(2, '0');
           </a>
           <a class="profile-link" href={`mailto:${profile.email}`}>
             <Icon name="mail" />{profile.email}
+          </a>
+          <a class="profile-link" href={`${base}resume/`}>
+            <Icon name="file-text" />이력서 PDF
           </a>
         </div>
       </div>
@@ -94,15 +121,24 @@ const pad = (count: number) => String(count).padStart(2, '0');
       </div>
       <div class="stack-grid">
         {
-          skills.map((skill) => (
-            <article class="stack-item">
-              <Icon name={skill.icon} size={20} />
-              <div>
-                <h3>{skill.area}</h3>
-                <p>{skill.items.join(' · ')}</p>
-              </div>
-            </article>
-          ))
+          skills.map((skill) => {
+            const primarySet = new Set(skill.primary ?? []);
+            return (
+              <article class="stack-item">
+                <div class="stack-head">
+                  <span class="stack-icon" aria-hidden="true">
+                    <Icon name={skill.icon} size={18} />
+                  </span>
+                  <h3>{skill.area}</h3>
+                </div>
+                <ul class="skill-chips">
+                  {skill.items.map((item) => (
+                    <li class={primarySet.has(item) ? 'is-primary' : undefined}>{item}</li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })
         }
       </div>
       <p class="tool-note">

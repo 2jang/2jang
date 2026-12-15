@@ -25,8 +25,27 @@ const shareImage = Astro.site ? new URL(`${home}og-image.png`, Astro.site).href 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#101311" />
+    <meta name="theme-color" content="#f8faf8" />
     <meta name="description" content={description} />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          const theme = saved === 'dark' ? 'dark' : 'light';
+          document.documentElement.dataset.theme = theme;
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0d100e' : '#f8faf8');
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
     {noindex && <meta name="robots" content="noindex" />}
     {pageUrl && !noindex && <link rel="canonical" href={pageUrl} />}
     <meta property="og:type" content="website" />
@@ -64,10 +83,23 @@ const shareImage = Astro.site ? new URL(`${home}og-image.png`, Astro.site).href 
           <a href={`${home}#about`}>소개</a>
           <a href={`${home}#stack`}>기술 스택</a>
           <a href={`${home}#projects`}>프로젝트</a>
+          <a href={`${home}resume/`}>이력서</a>
         </nav>
-        <a class="github-link" href={profile.github} target="_blank" rel="noopener">
-          <Icon name="github" size={16} />GitHub
-        </a>
+        <div class="topbar-actions">
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="다크 모드로 전환"
+            title="테마 전환 (라이트 / 다크)"
+          >
+            <span class="when-light"><Icon name="moon" size={16} /><span class="theme-label">다크</span></span>
+            <span class="when-dark"><Icon name="sun" size={16} /><span class="theme-label">라이트</span></span>
+          </button>
+          <a class="github-link" href={profile.github} target="_blank" rel="noopener">
+            <Icon name="github" size={16} />GitHub
+          </a>
+        </div>
         <button
           class="menu-toggle"
           id="menu-toggle"
@@ -116,6 +148,31 @@ const shareImage = Astro.site ? new URL(`${home}og-image.png`, Astro.site).href 
         });
         matchMedia('(max-width: 620px)').addEventListener('change', () => setMenu(false));
       }
+
+      const themeButton = document.getElementById('theme-toggle');
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      const syncThemeUi = () => {
+        const isDark = document.documentElement.dataset.theme === 'dark';
+        if (themeButton) {
+          themeButton.setAttribute('aria-pressed', String(isDark));
+          themeButton.setAttribute('aria-label', isDark ? '라이트 모드로 전환' : '다크 모드로 전환');
+        }
+        if (themeMeta) {
+          themeMeta.setAttribute('content', isDark ? '#0d100e' : '#f8faf8');
+        }
+      };
+      syncThemeUi();
+
+      themeButton?.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch {
+          // 저장소가 막혀 있어도 현재 탭에서는 테마를 바꾼다.
+        }
+        syncThemeUi();
+      });
     </script>
   </body>
 </html>

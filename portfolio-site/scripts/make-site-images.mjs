@@ -63,12 +63,12 @@ async function makeFavicon() {
 
 // ---- 첫 화면을 찍어서 만드는 그림 --------------------------------------------
 
-// 첫 화면만 남기고 나머지는 숨긴다.
+// 첫 화면만 남기고 나머지는 숨긴다. (1000px 폭에서도 좌우 2단 배치가 유지되게 고정한다.)
 const heroOnly = `
   .topbar, .skip-link, .hero-actions, main > section:not(.hero), .footer { display: none !important; }
   html, body, main, .hero { height: 100%; }
   html, body { overflow: hidden; }
-  .hero-inner { height: 100%; min-height: 0; grid-template-columns: 1.08fr 0.92fr; }
+  .hero-inner { height: 100%; min-height: 0; padding-block: 0 !important; grid-template-columns: 0.96fr 1.04fr !important; gap: 28px !important; }
   .hero-copy { padding: 0; }
 `;
 
@@ -76,8 +76,23 @@ const heroOnly = `
 const shots = {
   // 링크 미리보기 그림. 1000x525 화면 → 1200x630
   share: { view: [1000, 525], size: [1200, 630], style: heroOnly },
-  // 프로필 README 배너. 소개 글은 README 본문에 적으므로 제목만 남긴다. 1000x300 화면 → 1200x360
-  banner: { view: [1000, 300], size: [1200, 360], style: `${heroOnly} .hero-intro { display: none !important; }` },
+  // 프로필 README 배너. 1000x300 화면 → 1200x360
+  banner: {
+    view: [1000, 300],
+    size: [1200, 360],
+    style: `
+      ${heroOnly}
+      .hero-intro { display: none !important; }
+      .hero h1 { font-size: 3.35rem !important; }
+      .hero-lead { margin-top: 12px !important; font-size: 1.02rem !important; }
+      .hero-card-head { padding: 11px 15px !important; }
+      .hero-avatar { width: 40px !important; height: 40px !important; }
+      .hero-metrics { grid-template-columns: 1fr 1fr !important; gap: 0 14px !important; padding: 2px 15px 6px !important; }
+      .hero-metrics li { padding: 8px 0 !important; border-top: 0 !important; }
+      .hero-metrics li:nth-child(n+3) { border-top: 1px solid var(--line-soft) !important; }
+      .hero-metrics p { display: none !important; }
+    `,
+  },
 };
 
 const types = {

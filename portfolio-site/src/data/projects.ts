@@ -37,6 +37,8 @@ export interface Project {
   service: string;
   /** 무엇을 하는 프로젝트인지. 메인 페이지 카드에 쓴다. */
   summary: string;
+  /** 카드에서 한눈에 보이게 강조할 핵심 성과·수치 배지 */
+  highlights?: string[];
   period: string;
   role: string;
   /** 카드에 보여 줄 대표 기술 세 개 */
@@ -62,6 +64,7 @@ export const mainProjects: Project[] = [
     service: '수원대 동아리 모집 플랫폼',
     summary:
       '수원대학교 중앙동아리의 탐색·지원·선발을 한곳에 모은 서비스입니다. 1기 Spring Boot 서버(API 81개·테이블 22개)를 넘겨받아 웹 전환과 배포를 맡았고, 행사 당일 210명 현장 인증(누적 가입자 508명)을 처리했습니다.',
+    highlights: ['API 81개·테이블 22개 인수', '당일 210명 현장 인증', 'PR 50건 · 테스트 18개'],
     period: '2025.05 ~ 2025.12',
     role: '2기 백엔드 팀장',
     tech: ['Spring Boot 3', 'JPA', 'MySQL'],
@@ -88,6 +91,7 @@ export const mainProjects: Project[] = [
     service: '2026 AI화성챌린지 · 교통 분야',
     summary:
       '화성시를 1km 격자 786개로 나눠 버스 부족 지역을 찾고 정류장·똑버스·증편 효과를 시뮬레이션하는 대시보드입니다. 비동기 동시 실행 제한, AI 보고서 수치 검증, 무중단 데이터 교체 파이프라인을 구축했습니다.',
+    highlights: ['1km 격자 786개 시뮬레이션', '비동기 동시 실행 제어', 'AI 수치 검증 · 자동 롤백'],
     period: '2026.08',
     role: '팀장 · 백엔드',
     tech: ['FastAPI', 'Docker Compose', 'GitHub Actions'],
@@ -117,6 +121,7 @@ export const mainProjects: Project[] = [
     service: '사진 속 개인정보 탐지·가림',
     summary:
       '사진 속 택배 송장·신분증 같은 개인정보를 찾아 가려 주는 무저장 웹 서비스입니다. 전용 스레드 OCR 엔진과 분산 게이트웨이를 설계하고, GPU·판단 모델 최적화로 처리 시간을 1분 이상에서 3~5초로 줄였습니다.',
+    highlights: ['처리 1분+ → 3~5초 단축', '전용 스레드 OCR · 무저장', 'pytest 435건 통과'],
     period: '2026.09 ~ 2026.12',
     role: '백엔드 · 배포',
     tech: ['FastAPI', 'PaddleOCR', 'asyncio'],
@@ -139,6 +144,7 @@ export const mainProjects: Project[] = [
     service: '기숙사 세탁실 실시간 알림',
     summary:
       '진동 센서로 기숙사 세탁기 현황과 남은 시간을 실시간(WebSocket)으로 보여 주고 완료 시 푸시(FCM)로 알리는 서비스입니다. 기숙사 시범 운영 중 웹 푸시 규격 불일치와 DB 커넥션 풀 고갈 문제를 해결했습니다.',
+    highlights: ['WebSocket 실시간 현황', 'FCM 푸시 · PWA 대응', '기숙사 약 20명 시범 운영'],
     period: '2025.09 ~ 2025.12',
     role: '팀장 · 백엔드',
     tech: ['FastAPI', 'WebSocket', 'FCM'],
@@ -171,6 +177,7 @@ export const subProjects: Project[] = [
     service: '졸업요건 계산·시간표 자동 추천',
     summary:
       '이수 과목과 공강·이동 조건에 맞춰 졸업 학점을 계산하고 시간표 3안을 추천하는 서비스입니다. 개설강좌(851과목·1,617분반) 스키마를 재설계하고, 추천 API의 반복 조회(N+1) 쿼리를 868회에서 19회로 줄였습니다.',
+    highlights: ['N+1 쿼리 868 → 19회', '851과목·1,617분반 설계', '94개 학과명 정적 검증'],
     period: '2026.05',
     role: '백엔드',
     tech: ['FastAPI', 'SQLAlchemy', 'MySQL'],
@@ -194,6 +201,7 @@ export const subProjects: Project[] = [
     service: '단과대학 소개와 학생 편의 기능',
     summary:
       '수원대학교 지능형SW융합대학 소개와 길찾기·실시간 클릭 게임·AI 챗봇을 제공하는 웹사이트입니다. 해커톤 대상 수상 후 개인 도메인에 배포하고, Spring Boot 서버의 챗봇 SSE 스트리밍과 클릭 속도 제한을 보강했습니다.',
+    highlights: ['ICT 해커톤 대상', 'Spring Boot SSE 챗봇', 'STOMP 실시간 클릭 게임'],
     period: '2025.05',
     role: '프론트엔드',
     tech: ['React', 'Spring Boot 3', 'STOMP WebSocket'],
@@ -217,6 +225,7 @@ export const subProjects: Project[] = [
     service: '운동시설 검색·회원권 결제',
     summary:
       '헬스장·필라테스·복싱장을 지역·종목별로 비교하고 회원권을 결제·환불하는 웹 서비스입니다. 첫 팀 프로젝트에서 결제·환불과 지역 검색을 맡았고, 종료 후 Linux 대소문자 장애 해결과 Docker 배포·챗봇 연동을 진행했습니다.',
+    highlights: ['토스페이먼츠 결제·환불', 'Linux 대소문자 장애 해결', 'Docker 배포 · 챗봇 연동'],
     period: '2024.07 ~ 2024.08',
     role: '팀원 · 결제 담당',
     tech: ['Spring Boot 3', 'MyBatis', 'MySQL'],
@@ -239,6 +248,7 @@ export const subProjects: Project[] = [
     service: '한국어 딥페이크 음성 탐지',
     summary:
       '한국어 음성의 AI 합성 여부를 판정하는 탐지 모델 학습 파이프라인과 웹 데모입니다. 79만 건 음성 데이터의 학습·검증 누수(64.6%)를 찾아 그룹 단위로 재분할하고 FastAPI·WebSocket 추론 데모를 구축했습니다.',
+    highlights: ['79만 건 데이터 누수 해결', '화자·원본 그룹 재분할', 'FastAPI · WebSocket 추론'],
     period: '2026.05 ~ 2026.10',
     role: '단독 개발',
     tech: ['Python', 'PyTorch', 'FastAPI'],
@@ -297,6 +307,7 @@ export interface Skill {
   area: string;
   icon: IconName;
   items: string[];
+  primary?: string[];
 }
 
 export const skills: Skill[] = [
@@ -304,12 +315,67 @@ export const skills: Skill[] = [
     area: '백엔드',
     icon: 'server',
     items: ['Java 17', 'Spring Boot 3', 'Spring Security', 'JPA', 'MyBatis', 'Python', 'FastAPI', 'asyncio'],
+    primary: ['Java 17', 'Spring Boot 3', 'Spring Security', 'JPA', 'Python', 'FastAPI'],
   },
-  { area: '데이터', icon: 'database', items: ['MySQL', 'PostgreSQL', 'Redis'] },
-  { area: '실시간 통신', icon: 'radio', items: ['WebSocket', 'SSE', 'Firebase Cloud Messaging'] },
-  { area: '프론트엔드', icon: 'code', items: ['JavaScript', 'React', 'JSP'] },
-  { area: '배포와 운영', icon: 'box', items: ['Docker Compose', 'GitHub Actions', 'AWS EC2', 'Caddy', 'Linux'] },
-  { area: '테스트', icon: 'check-square', items: ['JUnit 5', 'Mockito', 'Testcontainers', 'pytest'] },
+  {
+    area: '데이터',
+    icon: 'database',
+    items: ['MySQL', 'PostgreSQL', 'Redis'],
+    primary: ['MySQL', 'PostgreSQL', 'Redis'],
+  },
+  {
+    area: '실시간 통신',
+    icon: 'radio',
+    items: ['WebSocket', 'SSE', 'Firebase Cloud Messaging'],
+    primary: ['WebSocket', 'SSE'],
+  },
+  {
+    area: '프론트엔드',
+    icon: 'code',
+    items: ['JavaScript', 'React', 'JSP'],
+    primary: ['React'],
+  },
+  {
+    area: '배포와 운영',
+    icon: 'box',
+    items: ['Docker Compose', 'GitHub Actions', 'AWS EC2', 'Caddy', 'Linux'],
+    primary: ['Docker Compose', 'GitHub Actions', 'Linux'],
+  },
+  {
+    area: '테스트',
+    icon: 'check-square',
+    items: ['JUnit 5', 'Mockito', 'Testcontainers', 'pytest'],
+    primary: ['JUnit 5', 'Testcontainers', 'pytest'],
+  },
+];
+
+export interface HeroHighlight {
+  label: string;
+  title: string;
+  detail: string;
+}
+
+export const heroHighlights: HeroHighlight[] = [
+  {
+    label: 'LEGACY & OPS',
+    title: '운영 서버 인수 · 현장 트래픽 처리',
+    detail: 'Spring Boot 서버(API 81개·테이블 22개) 인수 · PR 50건 · 당일 210명 인증',
+  },
+  {
+    label: 'PERFORMANCE',
+    title: '측정 기반 병목 · 쿼리 개선',
+    detail: '추천 API 반복 조회(N+1) 868 → 19회 · OCR 파이프라인 1분+ → 3~5초',
+  },
+  {
+    label: 'RELIABILITY',
+    title: '동시성 제어 · 자동화 검증',
+    detail: 'DB Unique 제약 · 전용 스레드 격리 · JUnit 5 / pytest / Locust 검증',
+  },
+  {
+    label: 'DELIVERY',
+    title: '자가복구 배포 · 실서비스 데모 운영',
+    detail: 'Docker Compose · GitHub Actions 헬스체크 · 8개 데모·API 문서 상시 운영',
+  },
 ];
 
 export const profile = {

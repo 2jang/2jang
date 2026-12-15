@@ -1,0 +1,25 @@
+---
+// 문제 해결 사례 시작 부분에 한 줄 결론과 핵심 수치를 요약해 보여 주는 상자.
+interface Props {
+  summary: string;
+  metrics?: string[];
+}
+
+const { summary, metrics = [] } = Astro.props;
+---
+
+<div class="case-callout" role="note">
+  <p class="case-callout-summary">
+    <span class="case-callout-badge">핵심 결과</span>
+    <strong>{summary}</strong>
+  </p>
+  {
+    metrics.length > 0 && (
+      <ul class="case-callout-metrics" aria-label="핵심 수치 및 검증 결과">
+        {metrics.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    )
+  }
+</div>

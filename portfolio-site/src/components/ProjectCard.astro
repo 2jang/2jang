@@ -26,6 +26,15 @@ const year = project.period.slice(0, 4);
     <h3>
       <a class="card-link" href={`${base}${project.path}`}>{project.title}</a>
     </h3>
+    {
+      project.highlights && project.highlights.length > 0 && (
+        <ul class="card-highlights" aria-label="핵심 성과">
+          {project.highlights.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      )
+    }
     <p>{project.summary}</p>
     <ul class="tech-list" aria-label="사용 기술">
       {project.tech.map((item) => <li>{item}</li>)}
