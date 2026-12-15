@@ -87,7 +87,7 @@ export const mainProjects: Project[] = [
     domain: 'CIVIC TECH',
     service: '2026 AI화성챌린지 · 교통 분야',
     summary:
-      '화성시를 1km 격자 786칸으로 나눠 버스가 부족한 지역을 찾고 정류장 신설·증편 효과를 미리 계산해 보는 대시보드입니다. 비동기 처리와 동시 실행 제한, AI 보고서 수치 검증, 운영 중 데이터 교체 기능을 개발했습니다.',
+      '화성시를 1km 격자 786칸으로 나눠 버스가 부족한 지역을 찾고 정류장 신설·똑버스·증편 효과를 미리 계산해 보는 대시보드입니다. 비동기 처리와 동시 실행 제한, AI 보고서 수치 검증, 운영 중 데이터 교체 기능을 개발했습니다.',
     period: '2026.08',
     role: '팀장 · 백엔드',
     tech: ['FastAPI', 'Docker Compose', 'GitHub Actions'],
@@ -193,7 +193,7 @@ export const subProjects: Project[] = [
     domain: 'CAMPUS WEB',
     service: '단과대학 소개와 학생 편의 기능',
     summary:
-      '수원대학교 지능형SW융합대학을 소개하고 길찾기·학부 대항 실시간 클릭 게임·AI 챗봇을 제공하는 웹사이트입니다. 해커톤 대상 수상 후 개인 도메인에 배포했고, 이후 Spring Boot 서버도 넘겨받아 챗봇 SSE 스트리밍과 클릭 요청 제한을 추가했습니다.',
+      '수원대학교 지능형SW융합대학을 소개하고 졸업요건 확인·길찾기·학부 대항 실시간 클릭 게임·AI 챗봇을 제공하는 웹사이트입니다. 해커톤 대상 수상 후 개인 도메인에 배포했고, 이후 Spring Boot 서버도 넘겨받아 챗봇 SSE 스트리밍과 클릭 요청 제한을 추가했습니다.',
     period: '2025.05',
     role: '프론트엔드',
     tech: ['React', 'Spring Boot 3', 'STOMP WebSocket'],
