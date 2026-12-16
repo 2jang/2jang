@@ -61,7 +61,7 @@ export const mainProjects: Project[] = [
     domain: 'CAMPUS PLATFORM',
     service: '수원대 동아리 모집 플랫폼',
     summary:
-      '수원대학교 중앙동아리의 모집과 지원을 한곳에 모은 웹 서비스입니다. 1기 팀이 운영하던 Spring Boot 서버(API 81개·테이블 22개)를 넘겨받아 웹 전환과 배포를 맡았고, 오프라인 행사 당일 210명의 현장 인증을 처리했습니다.',
+      '중앙동아리 31개와 학생 508명이 이용한 수원대학교 동아리 모집 웹 서비스입니다. 1기 팀이 운영하던 Spring Boot 서버(API 81개·테이블 22개)를 넘겨받아 웹 전환·중복 지원 방지 DB 제약·배포 자동 복구를 맡았고, 오프라인 행사 당일 210명의 현장 인증을 처리했습니다.',
     period: '2025.05 ~ 2025.12',
     role: '2기 백엔드 팀장',
     tech: ['Spring Boot 3', 'JPA', 'MySQL'],
@@ -87,7 +87,7 @@ export const mainProjects: Project[] = [
     domain: 'CIVIC TECH',
     service: '2026 AI화성챌린지 · 교통 분야',
     summary:
-      '화성시를 1km 격자 786칸으로 나눠 버스가 부족한 지역을 찾고 정류장 신설·똑버스·증편 효과를 미리 계산해 보는 대시보드입니다. 비동기 처리와 동시 실행 제한, AI 보고서 수치 검증, 운영 중 데이터 교체 기능을 개발했습니다.',
+      '화성시를 1km 격자 786칸으로 나눠 버스가 부족한 지역을 찾고 정류장 신설·똑버스·증편 효과를 미리 계산해 보는 지자체 교통 담당자용 대시보드입니다. 비동기 처리와 동시 실행 제한, AI 보고서 수치 검증, 운영 중 데이터 교체 기능을 개발했습니다.',
     period: '2026.08',
     role: '팀장 · 백엔드',
     tech: ['FastAPI', 'Docker Compose', 'GitHub Actions'],
@@ -116,7 +116,7 @@ export const mainProjects: Project[] = [
     domain: 'COMPUTER VISION',
     service: '사진 속 개인정보 탐지·가림',
     summary:
-      '사진 속 택배 송장이나 신분증 같은 개인정보를 찾아 가려 주는 웹 서비스입니다. 작업 대기열·요청 분산 게이트웨이와 전용 스레드 분석 엔진을 개발했고, 미니PC에서 1분 넘게 걸리던 처리 시간을 GPU와 판단 모델 교체로 3~5초까지 줄였습니다.',
+      '사진 속 택배 송장이나 신분증 같은 개인정보를 서버 저장 없이 찾아 비가역 마스킹해 주는 웹 서비스입니다. 작업 대기열·요청 분산 게이트웨이와 전용 스레드 분석 엔진을 개발했고, GPU와 판단 모델 교체로 처리 시간을 3~5초까지 줄여 교내 전시회에서 시연했습니다.',
     period: '2026.09 ~ 2026.12',
     role: '백엔드 · 배포',
     tech: ['FastAPI', 'PaddleOCR', 'asyncio'],
@@ -138,7 +138,7 @@ export const mainProjects: Project[] = [
     domain: 'IoT SERVICE',
     service: '기숙사 세탁실 실시간 알림',
     summary:
-      '세탁기에 붙인 진동 센서로 사용 현황과 예상·진행 시간을 실시간(WebSocket)으로 보여 주고, 완료 시 휴대폰 알림(FCM)을 보내는 서비스입니다. 웹 푸시 연동과 DB 연결 오류를 해결하며 기숙사 세탁실에서 시범 운영했습니다.',
+      '기숙사 세탁기에 부착한 진동 센서로 작동 상태와 예상·진행 시간을 실시간(WebSocket) 전달하고, 완료 시 모바일 웹 푸시(FCM)를 보내는 서비스입니다. iOS PWA 푸시 연동과 백그라운드 캐시 전환으로 외부 API·DB 병목을 해결해 실제 기숙사에서 시범 운영했습니다.',
     period: '2025.09 ~ 2025.12',
     role: '팀장 · 백엔드',
     tech: ['FastAPI', 'WebSocket', 'FCM'],
@@ -170,7 +170,7 @@ export const subProjects: Project[] = [
     domain: 'SCHEDULING',
     service: '졸업요건 계산·시간표 자동 추천',
     summary:
-      '들은 과목과 원하는 조건을 넣으면 졸업까지 부족한 학점을 계산하고 시간표를 최대 3안 짜 주는 웹 서비스입니다. 개설강좌(851과목·1,617분반)에 맞춰 DB 스키마를 다시 설계하고, 추천 API의 반복 조회(N+1) 쿼리를 868회에서 19회로 줄였습니다.',
+      '들은 과목과 원하는 조건을 넣으면 졸업까지 부족한 학점을 계산하고 시간표를 최대 3안 짜 주는 수원대 학생용 웹 서비스입니다. 실제 개설강좌(851과목·1,617분반)에 맞춰 DB 스키마를 재설계하고, 추천 API의 반복 조회(N+1) 쿼리를 868회에서 19회로 줄였습니다.',
     period: '2026.05',
     role: '백엔드',
     tech: ['FastAPI', 'SQLAlchemy', 'MySQL'],
@@ -195,11 +195,14 @@ export const subProjects: Project[] = [
     summary:
       '수원대학교 지능형SW융합대학을 소개하고 졸업요건 확인·길찾기·학부 대항 실시간 클릭 게임·AI 챗봇을 제공하는 웹사이트입니다. 해커톤 대상 수상 후 개인 도메인에 배포했고, 이후 Spring Boot 서버도 넘겨받아 챗봇 SSE 스트리밍과 클릭 요청 제한을 추가했습니다.',
     period: '2025.05',
-    role: '프론트엔드',
+    role: '프론트엔드 · 서버 보완',
     tech: ['React', 'Spring Boot 3', 'STOMP WebSocket'],
     path: 'projects/suwon-ai/',
     award: '대상',
-    repos: [{ label: 'GitHub', url: 'https://github.com/2jang/sw-hackathon-react' }],
+    repos: [
+      { label: 'GitHub (프론트엔드)', url: 'https://github.com/2jang/sw-hackathon-react' },
+      { label: 'GitHub (백엔드)', url: 'https://github.com/2jang/sw-hackathon-backend' },
+    ],
     // 2026-12-01: 화면은 Cloudflare Pages, 서버는 홈서버(Cloudflare Tunnel)로 다시 열었다.
     demo: { url: 'https://suwonai.2jang.dev', up: true },
     apiDocs: 'https://suwonai-backend.2jang.dev/docs',
@@ -238,7 +241,7 @@ export const subProjects: Project[] = [
     domain: 'AUDIO RESEARCH',
     service: '한국어 딥페이크 음성 탐지',
     summary:
-      '한국어 음성이 실제 목소리인지 AI 합성 음성인지 판정하는 모델 학습 프로젝트와 웹 데모입니다. 음성 데이터 79만 건에서 학습·검증 데이터가 64.6% 겹치던 문제를 찾아 화자·합성 시스템 그룹 단위로 다시 나누고, FastAPI·WebSocket 웹 데모를 만들었습니다.',
+      '한국어 음성이 실제 목소리인지 AI 합성 음성인지 판정하는 모델 학습 프로젝트와 웹 데모입니다. 고유 음성 79.6만 건을 정제하고 검증셋의 64.6%가 학습셋과 겹치던 데이터 누수를 찾아 그룹 단위로 재분할했으며, FastAPI·WebSocket 웹 데모를 구축했습니다.',
     period: '2026.05 ~ 2026.10',
     role: '단독 개발',
     tech: ['Python', 'PyTorch', 'FastAPI'],
@@ -278,18 +281,18 @@ export interface Award {
 
 export const awards: Award[] = [
   {
-    date: '2026.05',
-    name: '수원대학교 바이브코딩 교내 해커톤',
-    result: '우수상',
-    role: '백엔드',
-    project: 'timetable',
-  },
-  {
     date: '2025.05',
     name: '수원대학교 ICT 교내 해커톤',
     result: '대상',
     role: '프론트엔드',
     project: 'suwon-ai',
+  },
+  {
+    date: '2026.05',
+    name: '수원대학교 바이브코딩 교내 해커톤',
+    result: '우수상',
+    role: '백엔드',
+    project: 'timetable',
   },
 ];
 
@@ -303,13 +306,28 @@ export const skills: Skill[] = [
   {
     area: '백엔드',
     icon: 'server',
-    items: ['Java 17', 'Spring Boot 3', 'Spring Security', 'JPA', 'MyBatis', 'Python', 'FastAPI', 'asyncio'],
+    items: [
+      'Java 17',
+      'Spring Boot 3',
+      'Spring Security',
+      'Spring Data JPA',
+      'MyBatis',
+      'Python',
+      'FastAPI',
+      'SQLAlchemy',
+      'Alembic',
+      'asyncio',
+    ],
   },
   { area: '데이터', icon: 'database', items: ['MySQL', 'PostgreSQL', 'Redis'] },
   { area: '실시간 통신', icon: 'radio', items: ['WebSocket', 'SSE', 'Firebase Cloud Messaging'] },
-  { area: '프론트엔드', icon: 'code', items: ['JavaScript', 'React', 'JSP'] },
-  { area: '배포와 운영', icon: 'box', items: ['Docker Compose', 'GitHub Actions', 'AWS EC2', 'Caddy', 'Linux'] },
-  { area: '테스트', icon: 'check-square', items: ['JUnit 5', 'Mockito', 'Testcontainers', 'pytest'] },
+  { area: '프론트엔드', icon: 'code', items: ['JavaScript', 'React'] },
+  {
+    area: '배포와 운영',
+    icon: 'box',
+    items: ['Docker', 'Docker Compose', 'GitHub Actions', 'AWS (EC2 · Lightsail · S3)', 'Nginx · Caddy', 'Linux'],
+  },
+  { area: '테스트', icon: 'check-square', items: ['JUnit 5', 'Mockito', 'Testcontainers', 'pytest', 'Locust'] },
 ];
 
 export const profile = {
