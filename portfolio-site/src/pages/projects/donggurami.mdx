@@ -51,7 +51,7 @@ import { dongguramiSchema, dongguramiSchemaFull } from '../../data/schemas';
 
 <Diagram {...dongguramiArch} />
 
-Nginx 뒤에서 Spring Boot 서버가 세 역할의 요청을 처리하며, 웹 인스턴스 내부의 Redis에 리프레시 토큰과 요청 제한 상태를 두고 별도 Lightsail DB의 MySQL 8에 데이터를 저장합니다.
+Nginx 뒤에서 Spring Boot 서버가 세 역할의 요청을 처리하며, 웹 인스턴스 내부의 Redis에 리프레시 토큰과 요청 제한 상태를 두고 별도 Lightsail DB의 MySQL 8에 데이터를 저장합니다. 사진은 서버가 발급한 사전 서명(Presigned) URL로 클라이언트가 S3에 직접 올리고 조회합니다.
 
 ### 데이터 모델
 
