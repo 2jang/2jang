@@ -306,18 +306,7 @@ export const skills: Skill[] = [
   {
     area: '백엔드',
     icon: 'server',
-    items: [
-      'Java 17',
-      'Spring Boot 3',
-      'Spring Security',
-      'Spring Data JPA',
-      'MyBatis',
-      'Python',
-      'FastAPI',
-      'SQLAlchemy',
-      'Alembic',
-      'asyncio',
-    ],
+    items: ['Java 17', 'Spring Boot 3', 'Spring Security', 'Spring Data JPA', 'MyBatis', 'Python', 'FastAPI'],
   },
   { area: '데이터', icon: 'database', items: ['MySQL', 'PostgreSQL', 'Redis'] },
   { area: '실시간 통신', icon: 'radio', items: ['WebSocket', 'SSE', 'Firebase Cloud Messaging'] },
@@ -327,7 +316,7 @@ export const skills: Skill[] = [
     icon: 'box',
     items: ['Docker', 'Docker Compose', 'GitHub Actions', 'AWS (EC2 · Lightsail · S3)', 'Nginx · Caddy', 'Linux'],
   },
-  { area: '테스트', icon: 'check-square', items: ['JUnit 5', 'Mockito', 'Testcontainers', 'pytest', 'Locust'] },
+  { area: '테스트', icon: 'check-square', items: ['JUnit 5', 'pytest', 'Locust'] },
 ];
 
 export const profile = {
