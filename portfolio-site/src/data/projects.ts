@@ -66,7 +66,7 @@ export const mainProjects: Project[] = [
     role: '2기 백엔드 팀장',
     tech: ['Spring Boot 3', 'JPA', 'MySQL'],
     path: 'projects/donggurami/',
-    repos: [{ label: 'GitHub', url: 'https://github.com/2jang/USW-Circle-Link-Server' }],
+    repos: [{ label: 'GitHub (백엔드)', url: 'https://github.com/2jang/USW-Circle-Link-Server' }],
     // 2026-12-01: 학생 화면은 Cloudflare Pages(2jang/USW-Circle-Link-APP), 서버는 홈서버(Cloudflare Tunnel)에 올렸다.
     demo: {
       url: 'https://donggurami.2jang.dev',
@@ -94,7 +94,7 @@ export const mainProjects: Project[] = [
     path: 'projects/hwaseong-dashboard/',
     repos: [
       { label: 'GitHub (백엔드)', url: 'https://github.com/2jang/hwaseong-dashboard-backend' },
-      { label: 'GitHub (프론트엔드)', url: 'https://github.com/2jang/hwaseong-dashboard' },
+      { label: 'GitHub (프론트)', url: 'https://github.com/2jang/hwaseong-dashboard' },
     ],
     // 2026-12-01: 화면은 Cloudflare Pages, 서버는 홈서버(Cloudflare Tunnel)로 옮겨 다시 열었다.
     demo: {
@@ -144,8 +144,8 @@ export const mainProjects: Project[] = [
     tech: ['FastAPI', 'WebSocket', 'FCM'],
     path: 'projects/washcall/',
     repos: [
-      { label: 'GitHub (서버)', url: 'https://github.com/2jang/WashCall-Server' },
-      { label: 'GitHub (웹)', url: 'https://github.com/2jang/WashCall-Web' },
+      { label: 'GitHub (백엔드)', url: 'https://github.com/2jang/WashCall-Server' },
+      { label: 'GitHub (프론트)', url: 'https://github.com/2jang/WashCall-Web' },
     ],
     // 2026-12-01: 화면은 Cloudflare Pages, 서버는 홈서버(Cloudflare Tunnel)로 다시 열었다.
     demo: {
@@ -176,7 +176,10 @@ export const subProjects: Project[] = [
     tech: ['FastAPI', 'SQLAlchemy', 'MySQL'],
     path: 'projects/timetable/',
     award: '우수상',
-    repos: [{ label: 'GitHub', url: 'https://github.com/2jang/timetable-backend' }],
+    repos: [
+      { label: 'GitHub (백엔드)', url: 'https://github.com/2jang/timetable-backend' },
+      { label: 'GitHub (프론트)', url: 'https://github.com/2jang/timetable-frontend' },
+    ],
     // 2026-12-01: 화면은 Cloudflare Pages, 서버는 홈서버(Cloudflare Tunnel)에 올렸다.
     demo: { url: 'https://timetable.2jang.dev', up: true },
     apiDocs: 'https://timetable-backend.2jang.dev/docs',
@@ -200,8 +203,8 @@ export const subProjects: Project[] = [
     path: 'projects/suwon-ai/',
     award: '대상',
     repos: [
-      { label: 'GitHub (프론트엔드)', url: 'https://github.com/2jang/sw-hackathon-react' },
       { label: 'GitHub (백엔드)', url: 'https://github.com/2jang/sw-hackathon-backend' },
+      { label: 'GitHub (프론트)', url: 'https://github.com/2jang/sw-hackathon-react' },
     ],
     // 2026-12-01: 화면은 Cloudflare Pages, 서버는 홈서버(Cloudflare Tunnel)로 다시 열었다.
     demo: { url: 'https://suwonai.2jang.dev', up: true },
@@ -324,6 +327,8 @@ export const profile = {
   handle: '2jang',
   role: '백엔드 개발자',
   github: 'https://github.com/2jang',
+  /** 데모 서버 실시간 가동 상태 페이지 */
+  status: 'https://status.2jang.dev',
   /** 소개 구역의 메일 링크(mailto:)에 쓴다. */
   email: 'jakeecc@naver.com',
   /** 머리글 왼쪽 위 이름. 가운데 점은 강조색으로 찍는다. */

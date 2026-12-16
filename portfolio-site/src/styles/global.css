@@ -47,7 +47,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 26px;
+  scroll-padding-top: 94px;
   background: var(--bg);
 }
 
@@ -178,10 +178,13 @@ mark.todo {
 /* 머리글 */
 
 .topbar {
-  position: relative;
-  z-index: 10;
+  position: sticky;
+  top: 0;
+  z-index: 40;
   border-bottom: 1px solid var(--line-soft);
-  background: var(--bg);
+  background: rgba(16, 19, 17, 0.88);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
 .nav-wrap {
@@ -236,6 +239,20 @@ mark.todo {
 .nav-links a {
   color: #c4cbc4;
   transition: color 0.15s ease;
+}
+
+.status-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 8px rgba(184, 246, 106, 0.6);
 }
 
 .nav-links a:hover,
@@ -1041,9 +1058,19 @@ a.profile-link:hover {
 
 .footer-inner {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
+  gap: 10px 24px;
   padding-block: 22px;
   font-size: 0.84rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
 }
 
 /* 프로젝트 상세: 머리말 */
@@ -1425,9 +1452,9 @@ a.profile-link:hover {
 
 .detail-aside {
   position: sticky;
-  top: 2rem;
+  top: 6.2rem;
   align-self: start;
-  max-height: calc(100vh - 4rem);
+  max-height: calc(100vh - 7.5rem);
   overflow-y: auto;
   scrollbar-width: thin;
 }
@@ -2349,6 +2376,10 @@ body:has(.lightbox[open]) {
 }
 
 @media (max-width: 620px) {
+  html {
+    scroll-padding-top: 78px;
+  }
+
   .wrap {
     width: calc(100% - 40px);
   }
@@ -2625,6 +2656,11 @@ body:has(.lightbox[open]) {
     --dia-edge: #8a958b;
     --dia-main: #eaf3dc;
     --dia-key: #3f6b0c;
+  }
+
+  .topbar {
+    position: static;
+    backdrop-filter: none;
   }
 
   .nav-links,
