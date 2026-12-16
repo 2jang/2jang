@@ -42,7 +42,7 @@ import { hwaseongArch } from '../../data/diagrams';
 
 ## 구조
 
-오프라인 파이프라인이 공공데이터를 격자별 지표 JSON으로 미리 계산해 두면 FastAPI 서버가 시작할 때 핵심 지표(12개)를 메모리에 올려 즉시 응답합니다. 대회 당시에는 AWS EC2(Docker Compose·Caddy)와 Cloudflare Pages로 운영했고, 현재 데모는 개인 홈서버(Docker)에서 운영 중입니다.
+오프라인 파이프라인이 공공데이터를 격자별 지표 JSON으로 미리 계산해 두면 FastAPI 서버가 시작할 때 핵심 지표(12개)를 메모리에 올려 즉시 응답합니다(선택 구성인 PostgreSQL·PostGIS 조회 모드도 지원하며, 대회 당시에는 AWS EC2 기본 JSON 모드와 Cloudflare Pages로, 현재 데모는 개인 홈서버 Docker로 운영).
 
 <Diagram {...hwaseongArch} />
 

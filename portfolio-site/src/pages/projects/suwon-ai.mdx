@@ -13,6 +13,7 @@ stack:
   - React
   - Vite
   - Spring Boot 3
+  - JPA · MySQL
   - STOMP WebSocket
   - JUnit 5
 ---
@@ -45,6 +46,7 @@ import { suwonArch } from '../../data/diagrams';
 | --- | --- |
 | 화면 | React · Vite 기반 SPA (Cloudflare Pages 배포) |
 | 서버 | Spring Boot 3 (별도 저장소 · 개인 홈서버 Docker 운영) — 도보 시간 조회(REST), 클릭 점수 집계·전파(STOMP WebSocket), 챗봇 스트리밍(SSE) |
+| 데이터 | MySQL (로컬·테스트 H2), Spring Data JPA — 학부별 누적 클릭 점수 저장 (도보 시간은 인메모리 건물 그래프) |
 | 실시간 연결 | 초기 점수는 REST로 조회하고 이후 변동은 WebSocket으로 수신하며, 연결이 끊기면 5초 간격으로 자동 재연결합니다. |
 
 ## 담당 역할
