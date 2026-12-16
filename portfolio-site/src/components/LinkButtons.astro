@@ -14,10 +14,10 @@ interface Props {
 
 const { repos = [], demo, apiDocs, plain = false } = Astro.props;
 const showDemo = demo && demo.up;
-// 상세 페이지: 저장소가 하나뿐이면 'GitHub 저장소'라고 적는다.
-// 메인 카드: 자리가 좁아 'GitHub (백엔드)'를 아이콘 옆에 '백엔드'로만 적는다.
+// 상세 페이지: 저장소가 하나뿐이고 통합 저장소면 'GitHub 저장소'라고 적는다.
+// 메인 카드와 상세 페이지 모두 분리형 저장소는 'GitHub (백엔드)' · 'GitHub (프론트)'로 통일한다.
 const repoLabel = (label: string) => {
-  if (plain) return label.replace(/^GitHub \((.+)\)$/, '$1');
+  if (plain) return label;
   return label === 'GitHub' ? 'GitHub 저장소' : label;
 };
 ---

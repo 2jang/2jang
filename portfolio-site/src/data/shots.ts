@@ -102,7 +102,7 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${HW}/pc/22-assistant-panel`,
             title: 'AI 도우미',
-            desc: '지표와 사용법을 묻거나 "심야로 바꿔 줘"처럼 채팅으로 화면을 조작합니다. 실시간 답변 스트리밍과 복합 화면 조작 처리를 맡았습니다.',
+            desc: '지표와 사용법을 묻거나 "심야로 바꿔 줘"처럼 채팅으로 화면을 조작합니다. 실시간 답변 스트리밍과 채팅으로 여러 화면 설정을 바꾸는 처리를 맡았습니다.',
           },
           {
             file: `${HW}/pc/24-simulation`,

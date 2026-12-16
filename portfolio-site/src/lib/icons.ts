@@ -20,6 +20,7 @@ export const iconPaths = {
   external: '<path d="M7 17 17 7M7 7h10v10"/>',
   download: '<path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   'arrow-left': '<path d="M20 12H4m7 7-7-7 7-7"/>',
   'chevron-left': '<path d="m14 6-6 6 6 6"/>',
   'chevron-right': '<path d="m10 6 6 6-6 6"/>',

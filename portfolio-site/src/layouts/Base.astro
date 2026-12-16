@@ -64,6 +64,9 @@ const shareImage = Astro.site ? new URL(`${home}og-image.png`, Astro.site).href 
           <a href={`${home}#about`}>소개</a>
           <a href={`${home}#stack`}>기술 스택</a>
           <a href={`${home}#projects`}>프로젝트</a>
+          <a class="status-nav-link" href={profile.status} target="_blank" rel="noopener">
+            <span class="status-dot" aria-hidden="true"></span>서버 상태
+          </a>
         </nav>
         <a class="github-link" href={profile.github} target="_blank" rel="noopener">
           <Icon name="github" size={16} />GitHub
@@ -85,7 +88,12 @@ const shareImage = Astro.site ? new URL(`${home}og-image.png`, Astro.site).href 
     <footer class="footer">
       <div class="wrap footer-inner">
         <span>© {year} {profile.name}</span>
-        <a href="#top">맨 위로</a>
+        <div class="footer-links">
+          <a href={profile.github} target="_blank" rel="noopener">GitHub</a>
+          <a href={profile.status} target="_blank" rel="noopener">서버 상태</a>
+          <a href={`mailto:${profile.email}`}>이메일</a>
+          <a href="#top">맨 위로</a>
+        </div>
       </div>
     </footer>
 
