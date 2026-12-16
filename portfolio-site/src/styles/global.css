@@ -357,8 +357,12 @@ mark.todo {
   margin-top: 22px;
   color: #b9c1b9;
   font-size: clamp(1.06rem, 1.3vw, 1.2rem);
-  line-height: 1.8;
+  line-height: 1.75;
   letter-spacing: -0.025em;
+}
+
+.hero-intro p + p {
+  margin-top: 0.7em;
 }
 
 .hero-intro strong {
@@ -599,10 +603,14 @@ mark.todo {
 
 .about-intro > p:not(.eyebrow) {
   max-width: 520px;
-  margin: 16px 0 18px;
+  margin: 16px 0 0;
   color: var(--soft);
-  line-height: 1.85;
+  line-height: 1.8;
   letter-spacing: -0.022em;
+}
+
+.about-intro > p:not(.eyebrow) + p:not(.eyebrow) {
+  margin-top: 0.95em;
 }
 
 .profile-links {
@@ -610,6 +618,7 @@ mark.todo {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.55rem 1.5rem;
+  margin-top: 20px;
 }
 
 .profile-link,
@@ -970,11 +979,15 @@ a.profile-link:hover {
   letter-spacing: -0.048em;
 }
 
-.card-body > p {
+.card-summary {
   margin: 8px 0 19px;
   color: #b0baae;
   font-size: 0.95rem;
   line-height: 1.65;
+}
+
+.card-summary p + p {
+  margin-top: 0.8em;
 }
 
 .tech-list {
@@ -2469,7 +2482,7 @@ body:has(.lightbox[open]) {
     font-size: 1.3rem;
   }
 
-  .card-body > p {
+  .card-summary {
     margin-bottom: 13px;
   }
 
@@ -2651,7 +2664,7 @@ body:has(.lightbox[open]) {
   .hero-intro,
   .hero-intro strong,
   .card-year,
-  .card-body > p,
+  .card-summary,
   .tech-list li,
   .detail-deck,
   .detail-facts dd,
