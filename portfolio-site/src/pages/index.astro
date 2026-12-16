@@ -21,7 +21,7 @@ const pad = (count: number) => String(count).padStart(2, '0');
         <div class="hero-intro">
           <p>안녕하세요, {profile.role} <strong>{profile.name}</strong>입니다.</p>
           <p>
-            Spring Boot와 FastAPI로 API·DB를 개발하고, 배포 자동화부터 실서비스 <span class="nowrap">인수·운영까지</span> 직접 경험했습니다.
+            Java(Spring Boot)와 Python(FastAPI)으로 API 서버와 DB를 개발하고, 배포 자동화와 실서비스 <span class="nowrap">운영까지</span> 직접 해 봤습니다.
           </p>
         </div>
         <div class="hero-actions">
@@ -51,14 +51,14 @@ const pad = (count: number) => String(count).padStart(2, '0');
         <p class="eyebrow"><span class="slash" aria-hidden="true">//</span> ABOUT ME</p>
         <h2 id="about-title">개발자 {profile.name}</h2>
         <p>
-          Java(Spring Boot)와 Python(FastAPI)으로 API 서버와 데이터베이스를 개발하고, 운영 중인 서버를 넘겨받아
-          유지보수하거나 직접 배포해 운영해 봤습니다.
+          Java(Spring Boot)와 Python(FastAPI)으로 API 서버와 데이터베이스를 개발하고, 앞선 팀이 운영하던 서버를
+          넘겨받아 유지보수하거나 직접 서버에 배포해 운영해 봤습니다.
         </p>
         <p>
           정보보호 전공을 살려 인증 로직과 개인정보 노출 위험을 직접 점검하고, 문제가 생기면 로그와 측정으로 원인을
           찾은 뒤 같은 문제가 반복되지 않도록 테스트 코드를 작성합니다.
         </p>
-        <p>여러 팀 프로젝트에서 팀장과 백엔드 개발을 맡아 동료들과 의견을 맞추며 서비스를 끝까지 완성했습니다.</p>
+        <p>여러 팀 프로젝트에서 팀장과 백엔드 개발을 맡아 팀원들과 의견을 맞추며 서비스를 끝까지 완성했습니다.</p>
         <div class="profile-links">
           <a class="profile-link" href={profile.github} target="_blank" rel="noopener">
             <Icon name="github" />github.com/{profile.handle}
@@ -113,8 +113,8 @@ const pad = (count: number) => String(count).padStart(2, '0');
         }
       </div>
       <p class="tool-note">
-        개발 과정에서 AI 코딩 도구(Claude Code)를 활용하되, 구조 설계와 기술 선택은 직접 하고 AI가 만든 코드는 직접
-        읽고 테스트 코드와 측정으로 확인한 뒤 반영합니다.
+        AI 코딩 도구(Claude Code)를 쓸 때도 구조 설계와 기술 선택은 직접 하고, AI가 만든 코드는 직접 읽고 테스트와
+        측정으로 확인한 뒤 반영합니다.
       </p>
     </div>
   </section>
