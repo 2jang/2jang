@@ -25,8 +25,20 @@ const pad = (count: number) => String(count).padStart(2, '0');
           </p>
         </div>
         <div class="hero-actions">
-          <a class="button primary" href="#projects"><Icon name="layers" size={17} />프로젝트 보기</a>
-          <a class="button secondary" href="#about"><Icon name="user" size={17} />개발자 소개</a>
+          <a class="button primary" href="#projects"><Icon name="layers" size={17} />대표 프로젝트 보기</a>
+          <a class="button secondary" href={profile.github} target="_blank" rel="noopener">
+            <Icon name="github" size={17} />GitHub 프로필
+          </a>
+          <button
+            class="button secondary copy-email"
+            type="button"
+            data-copy-email={profile.email}
+            title={`${profile.email} 복사`}
+          >
+            <span class="when-idle"><Icon name="mail" size={17} /></span>
+            <span class="when-copied"><Icon name="check" size={17} /></span>
+            <span data-copy-label>이메일 복사</span>
+          </button>
         </div>
       </div>
       <div class="system-art">
@@ -150,3 +162,35 @@ const pad = (count: number) => String(count).padStart(2, '0');
     </div>
   </section>
 </Base>
+
+<script>
+  const copyButton = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+  if (copyButton) {
+    const email = copyButton.dataset.copyEmail ?? '';
+    const label = copyButton.querySelector<HTMLElement>('[data-copy-label]');
+    let resetTimer: ReturnType<typeof setTimeout> | undefined;
+
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch {
+        const temp = document.createElement('textarea');
+        temp.value = email;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        temp.remove();
+      }
+
+      copyButton.classList.add('is-copied');
+      if (label) label.textContent = '복사 완료';
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        copyButton.classList.remove('is-copied');
+        if (label) label.textContent = '이메일 복사';
+      }, 2000);
+    });
+  }
+</script>

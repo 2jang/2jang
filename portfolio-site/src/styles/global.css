@@ -429,6 +429,21 @@ mark.todo {
   color: #e1e7dc;
 }
 
+.copy-email {
+  min-width: 8.3rem;
+}
+
+.copy-email .when-copied,
+.copy-email.is-copied .when-idle {
+  display: none;
+}
+
+.copy-email.is-copied {
+  border-color: var(--lime-edge);
+  background: var(--lime-soft);
+  color: var(--lime);
+}
+
 .system-art {
   position: relative;
   isolation: isolate;
