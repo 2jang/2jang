@@ -321,7 +321,7 @@ export const skills: Skill[] = [
   },
   { area: '데이터', icon: 'database', items: ['MySQL', 'PostgreSQL', 'Redis'] },
   { area: '실시간 통신', icon: 'radio', items: ['WebSocket', 'SSE', 'Firebase Cloud Messaging'] },
-  { area: '프론트엔드', icon: 'code', items: ['JavaScript', 'React'] },
+  { area: '프론트엔드', icon: 'code', items: ['JavaScript', 'React', 'HTML/CSS'] },
   {
     area: '배포와 운영',
     icon: 'box',
