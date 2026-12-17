@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="120" height="28" viewBox="0 0 120 28" role="img" aria-label="WebSocket">
-  <rect x="0.5" y="0.5" width="119" height="27" rx="6" fill="#161b17" stroke="#303a30"/>
-  <image x="9" y="6" width="16" height="16" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQjhGNjZBIiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJtNyAxMC00IDQgNCA0Ii8+PHBhdGggZD0iTTMgMTRoMTMiLz48cGF0aCBkPSJtMTcgMTQgNC00LTQtNCIvPjxwYXRoIGQ9Ik0yMSAxMEg4Ii8+PC9zdmc+"/>
-  <text x="32" y="18.5" fill="#e7ede4" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif" font-size="12.2" font-weight="650">WebSocket</text>
+  <rect x="0.5" y="0.5" width="119" height="27" rx="6" fill="#f6f9f5" stroke="#d0dcd0"/>
+  <image x="9" y="6" width="16" height="16" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUY4QTNCIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJtNyAxMC00IDQgNCA0Ii8+PHBhdGggZD0iTTMgMTRoMTMiLz48cGF0aCBkPSJtMTcgMTQgNC00LTQtNCIvPjxwYXRoIGQ9Ik0yMSAxMEg4Ii8+PC9zdmc+"/>
+  <text x="32" y="18.5" fill="#1b251c" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif" font-size="12.2" font-weight="650">WebSocket</text>
 </svg>

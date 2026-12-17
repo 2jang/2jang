@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="90" height="28" viewBox="0 0 90 28" role="img" aria-label="pytest">
-  <rect x="0.5" y="0.5" width="89" height="27" rx="6" fill="#161b17" stroke="#303a30"/>
+  <rect x="0.5" y="0.5" width="89" height="27" rx="6" fill="#f6f9f5" stroke="#d0dcd0"/>
   <image x="9" y="6" width="16" height="16" href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMGE5ZWRjIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+UHl0ZXN0PC90aXRsZT48cGF0aCBkPSJNMi42MTUyIDB2Ljg4NjdoMy44Mzk5VjB6bTUuMDIxNSAwdi44ODY3aDMuODQxOFYwem00Ljk1NyAwdi44ODY3aDMuODQxOFYwem00LjkzNTYgMHYuODg2N2gzLjg0MThWMHpNMi40NDczIDEuODk0NWEuOTM1LjkzNSAwIDAgMC0uOTM1Ni45MzU2YzAgLjUxNy40MTg1LjkzNzUuOTM1Ni45Mzc1aDE5LjEwNTRjLjUxNzEgMCAuOTM1Ni0uNDIwNC45MzU2LS45Mzc1YS45MzUuOTM1IDAgMCAwLS45MzU2LS45MzU2em0uMTY4IDIuODQ3N1YyNEg2LjQ1NVY0Ljc0MjJ6bTUuMDIxNCAwVjIwLjU0M2gzLjg0MThWNC43NDIyem00Ljk1NyAwVjE1LjI5MWgzLjg0OTdWNC43NDIyem00LjkzNTYgMHY2LjQ5NDFoMy44NDE4VjQuNzQyMnoiLz48L3N2Zz4="/>
-  <text x="32" y="18.5" fill="#e7ede4" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif" font-size="12.2" font-weight="650">pytest</text>
+  <text x="32" y="18.5" fill="#1b251c" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif" font-size="12.2" font-weight="650">pytest</text>
 </svg>

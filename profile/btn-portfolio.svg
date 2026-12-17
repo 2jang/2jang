@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="192" height="36" viewBox="0 0 192 36" role="img" aria-label="포트폴리오 · 2jang.dev ↗">
-  <rect x="0.5" y="0.5" width="191" height="35" rx="7" fill="#b8f66a" stroke="#b8f66a"/>
+  <rect x="0.5" y="0.5" width="191" height="35" rx="7" fill="#b8f66a" stroke="#82c732"/>
   
-  <text x="96.0" y="22.5" fill="#131f0a" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif" font-size="13" font-weight="700" text-anchor="middle">포트폴리오 · 2jang.dev ↗</text>
+  <text x="96.0" y="22.5" fill="#13200a" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif" font-size="13" font-weight="750" text-anchor="middle">포트폴리오 · 2jang.dev ↗</text>
 </svg>

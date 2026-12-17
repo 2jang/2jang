@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="76" height="28" viewBox="0 0 76 28" role="img" aria-label="SSE">
-  <rect x="0.5" y="0.5" width="75" height="27" rx="6" fill="#161b17" stroke="#303a30"/>
-  <image x="9" y="6" width="16" height="16" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhCREY4IiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSI2IiBjeT0iMTIiIHI9IjIiIGZpbGw9IiMzOEJERjgiLz48cGF0aCBkPSJNMTAuNSA4LjVhNSA1IDAgMCAxIDAgNyIvPjxwYXRoIGQ9Ik0xNC41IDUuNWE5LjIgOS4yIDAgMCAxIDAgMTMiLz48cGF0aCBkPSJNMTguNSAzYTEzIDEzIDAgMCAxIDAgMTgiLz48L3N2Zz4="/>
-  <text x="32" y="18.5" fill="#e7ede4" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif" font-size="12.2" font-weight="650">SSE</text>
+  <rect x="0.5" y="0.5" width="75" height="27" rx="6" fill="#f6f9f5" stroke="#d0dcd0"/>
+  <image x="9" y="6" width="16" height="16" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDI4NEM3IiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSI2IiBjeT0iMTIiIHI9IjIiIGZpbGw9IiMwMjg0QzciLz48cGF0aCBkPSJNMTAuNSA4LjVhNSA1IDAgMCAxIDAgNyIvPjxwYXRoIGQ9Ik0xNC41IDUuNWE5LjIgOS4yIDAgMCAxIDAgMTMiLz48cGF0aCBkPSJNMTguNSAzYTEzIDEzIDAgMCAxIDAgMTgiLz48L3N2Zz4="/>
+  <text x="32" y="18.5" fill="#1b251c" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif" font-size="12.2" font-weight="650">SSE</text>
 </svg>
