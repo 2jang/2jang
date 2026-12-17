@@ -86,31 +86,17 @@ const pad = (count: number) => String(count).padStart(2, '0');
         {
           awards.map((award) => {
             const project = findProject(award.project);
-            const certTitle = `${award.date.slice(0, 4)} ${award.name} · ${award.result}`;
             return (
-              <div class="award-row">
-                <a class="award-main" href={project ? `${base}${project.path}` : undefined}>
-                  <time datetime={award.date.replace('.', '-')}>{award.date}</time>
-                  <span>
-                    <strong>{award.name}</strong>
-                    <small>
-                      {project?.title} · {award.role}
-                    </small>
-                  </span>
-                </a>
-                <a
-                  class="award-badge"
-                  href={imageUrl(award.certificate)}
-                  data-zoom
-                  data-title={certTitle}
-                  data-caption={award.caption}
-                  aria-label={`${award.name} ${award.result} 상장 보기`}
-                  title="상장 크게 보기"
-                >
-                  {award.result}
-                  <Icon name="expand" size={13} />
-                </a>
-              </div>
+              <a class="award-row" href={project ? `${base}${project.path}` : undefined}>
+                <time datetime={award.date.replace('.', '-')}>{award.date}</time>
+                <span>
+                  <strong>{award.name}</strong>
+                  <small>
+                    {project?.title} · {award.role}
+                  </small>
+                </span>
+                <b>{award.result}</b>
+              </a>
             );
           })
         }
