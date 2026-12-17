@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="252" viewBox="0 0 896 252" role="img" aria-label="조현우 · Backend Developer (2jang.dev)">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#131814"/>
+      <stop offset="100%" stop-color="#0d110e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="22%" r="52%">
+      <stop offset="0%" stop-color="#b8f66a" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#b8f66a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#5c6b55" stroke-opacity="0.16" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="gridMaskGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="35%" stop-color="#444444"/>
+      <stop offset="75%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#bbbbbb"/>
+    </linearGradient>
+    <mask id="gridMask">
+      <rect width="896" height="252" fill="url(#gridMaskGrad)"/>
+    </mask>
+  </defs>
+  <style>
+    @keyframes blink {
+      0%, 48% { opacity: 1; }
+      52%, 100% { opacity: 0.15; }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .cursor { animation: blink 1.25s infinite; }
+    .pulse { animation: pulse 2.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .cursor, .pulse { animation: none; }
+    }
+  </style>
+
+  <rect x="0.5" y="0.5" width="895" height="251" rx="14" fill="url(#bg)" stroke="#2e382e"/>
+  <rect x="1" y="1" width="894" height="250" rx="13.5" fill="url(#grid)" mask="url(#gridMask)"/>
+  <rect x="1" y="1" width="894" height="250" rx="13.5" fill="url(#glow)"/>
+
+  <!-- Top brand & live badge -->
+  <rect x="34" y="24" width="28" height="28" rx="6.5" fill="#b8f66a"/>
+  <path d="m43 33 4.5 5-4.5 5m7 0h5.5" fill="none" stroke="#14210b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="71" y="43" fill="#f0f4ec" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif" font-size="17" font-weight="750" letter-spacing="-0.5">2jang<tspan fill="#b8f66a">.</tspan>dev</text>
+
+  <rect x="694" y="24" width="168" height="26" rx="13" fill="#162016" stroke="#3c4f33"/>
+  <circle cx="711" cy="37" r="3.6" fill="#b8f66a" class="pulse"/>
+  <text x="722" y="41" fill="#b8f66a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" letter-spacing="0.4">8 SERVICES LIVE</text>
+
+  <!-- Left headline & intro -->
+  <rect x="34" y="77" width="22" height="2" fill="#b8f66a"/>
+  <text x="64" y="82" fill="#b8f66a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" letter-spacing="1.6">ENGINEERING PORTFOLIO</text>
+
+  <text x="34" y="132" fill="#f2f5ef" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif" font-size="45" font-weight="800" letter-spacing="-1.6">Backend Developer<tspan fill="#b8f66a">.</tspan></text>
+  <rect x="433" y="125" width="13" height="4" rx="1.5" fill="#b8f66a" class="cursor"/>
+
+  <text x="34" y="166" fill="#eef3ea" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif" font-size="15" font-weight="700">조현우 <tspan fill="#6c786a" font-weight="400">|</tspan> <tspan fill="#b9c3b6" font-weight="500">Java(Spring Boot) · Python(FastAPI) 백엔드 개발자</tspan></text>
+  <text x="34" y="190" fill="#929e90" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif" font-size="13.2">API·DB 개발부터 배포 자동화와 실서비스 운영, 보안 점검까지 직접 경험했습니다.</text>
+
+  <!-- Award & major chips -->
+  <g transform="translate(34, 208)">
+    <rect x="0" y="0" width="168" height="23" rx="5" fill="#171f17" stroke="#344231"/>
+    <text x="84" y="15.5" fill="#d7e1d3" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" text-anchor="middle">2025 ICT 해커톤 대상</text>
+
+    <rect x="176" y="0" width="198" height="23" rx="5" fill="#171f17" stroke="#344231"/>
+    <text x="275" y="15.5" fill="#d7e1d3" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" text-anchor="middle">2026 바이브코딩 해커톤 우수상</text>
+
+    <rect x="382" y="0" width="140" height="23" rx="5" fill="#171f17" stroke="#344231"/>
+    <text x="452" y="15.5" fill="#a8b4a5" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif" font-size="11.2" font-weight="500" text-anchor="middle">수원대 정보보호 전공</text>
+  </g>
+
+  <!-- Right runtime services terminal panel -->
+  <rect x="572" y="72" width="290" height="159" rx="10" fill="#141a15" stroke="#313c31"/>
+  <line x1="572" y1="96" x2="862" y2="96" stroke="#263026"/>
+  <circle cx="587" cy="84" r="3" fill="#3a4639"/>
+  <circle cx="598" cy="84" r="3" fill="#3a4639"/>
+  <circle cx="609" cy="84" r="3" fill="#3a4639"/>
+  <text x="846" y="88" fill="#7f8c7d" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" text-anchor="end">status.2jang.dev</text>
+  
+    <circle cx="592" cy="112" r="3.2" fill="#b8f66a" class="pulse" style="animation-delay:0s"/>
+    <text x="604" y="116" fill="#dfe6dc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600">donggurami-api</text>
+    <text x="844" y="116" fill="#8e9a8c" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" text-anchor="end">Spring Boot 3</text>
+    <circle cx="592" cy="138" r="3.2" fill="#b8f66a" class="pulse" style="animation-delay:0.4s"/>
+    <text x="604" y="142" fill="#dfe6dc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600">hwaseong-api</text>
+    <text x="844" y="142" fill="#8e9a8c" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" text-anchor="end">FastAPI · Async</text>
+    <circle cx="592" cy="164" r="3.2" fill="#b8f66a" class="pulse" style="animation-delay:0.8s"/>
+    <text x="604" y="168" fill="#dfe6dc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600">privacy-lens</text>
+    <text x="844" y="168" fill="#8e9a8c" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" text-anchor="end">FastAPI · OCR</text>
+    <circle cx="592" cy="190" r="3.2" fill="#b8f66a" class="pulse" style="animation-delay:1.2s"/>
+    <text x="604" y="194" fill="#dfe6dc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600">washcall-api</text>
+    <text x="844" y="194" fill="#8e9a8c" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" text-anchor="end">FastAPI · WS</text>
+</svg>
