@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="152" height="28" viewBox="0 0 152 28" role="img" aria-label="Docker Compose">
-  <rect x="0.5" y="0.5" width="151" height="27" rx="6" fill="#161b17" stroke="#303a30"/>
-  <image x="9" y="6" width="16" height="16" href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMjQ5NmVkIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+RG9ja2VyPC90aXRsZT48cGF0aCBkPSJNMjAuNSA1QTIuNSAyLjUgMCAwIDAgMTggNy41IDIuNSAyLjUgMCAwIDAgMTUuNSA1SDEydjJhMyAzIDAgMCAwIDMgM2gxLjV2MS41SDE1QTQuNSA0LjUgMCAwIDEgMTAuNSA3VjVINGE0IDQgMCAwIDAtNCA0djZhNCA0IDAgMCAwIDQgNGgxMWE0IDQgMCAwIDAgNC00di01aDJhMyAzIDAgMCAwIDMtM1Y1WiIvPjwvc3ZnPg=="/>
-  <text x="32" y="18.5" fill="#e7ede4" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif" font-size="12.2" font-weight="650">Docker Compose</text>
-</svg>
