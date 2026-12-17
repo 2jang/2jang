@@ -98,19 +98,18 @@ const pad = (count: number) => String(count).padStart(2, '0');
                     </small>
                   </span>
                 </a>
-                <div class="award-side">
-                  <b>{award.result}</b>
-                  <a
-                    class="award-cert"
-                    href={imageUrl(award.certificate)}
-                    data-zoom
-                    data-title={certTitle}
-                    data-caption={award.caption}
-                    aria-label={`${award.name} ${award.result} 상장 보기`}
-                  >
-                    상장 보기
-                  </a>
-                </div>
+                <a
+                  class="award-badge"
+                  href={imageUrl(award.certificate)}
+                  data-zoom
+                  data-title={certTitle}
+                  data-caption={award.caption}
+                  aria-label={`${award.name} ${award.result} 상장 보기`}
+                  title="상장 크게 보기"
+                >
+                  {award.result}
+                  <Icon name="expand" size={13} />
+                </a>
               </div>
             );
           })

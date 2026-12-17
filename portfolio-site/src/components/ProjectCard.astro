@@ -1,8 +1,10 @@
 ---
 // 메인 페이지의 프로젝트 카드. 카드 전체를 누르면 상세 페이지로 가고, 아래 링크 줄은 서비스와 저장소를 연다.
+import Icon from './Icon.astro';
 import LinkButtons from './LinkButtons.astro';
 import ProjectCover from './ProjectCover.astro';
-import type { Project } from '../data/projects';
+import { imageUrl } from '../lib/paths';
+import { findAward, type Project } from '../data/projects';
 
 interface Props {
   project: Project;
@@ -13,10 +15,30 @@ interface Props {
 const { project, lazy = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const year = project.period.slice(0, 4);
+const award = findAward(project.key);
+const certTitle = award ? `${award.date.slice(0, 4)} ${award.name} · ${award.result}` : undefined;
 ---
 
 <article class="project-card">
-  {project.award && <span class="card-award">{project.award}</span>}
+  {
+    project.award &&
+      (award ? (
+        <a
+          class="card-award card-award-link"
+          href={imageUrl(award.certificate)}
+          data-zoom
+          data-title={certTitle}
+          data-caption={award.caption}
+          aria-label={`${award.name} ${project.award} 상장 보기`}
+          title="상장 크게 보기"
+        >
+          {project.award}
+          <Icon name="expand" size={11} />
+        </a>
+      ) : (
+        <span class="card-award">{project.award}</span>
+      ))
+  }
   <ProjectCover cover={project.cover} lazy={lazy} />
   <div class="card-body">
     <div class="card-meta">
@@ -32,6 +54,6 @@ const year = project.period.slice(0, 4);
     <ul class="tech-list" aria-label="사용 기술">
       {project.tech.map((item) => <li>{item}</li>)}
     </ul>
-    <LinkButtons repos={project.repos} demo={project.demo} apiDocs={project.apiDocs} plain />
+    <LinkButtons repos={project.repos} demo={project.demo} apiDocs={project.apiDocs} award={award} plain />
   </div>
 </article>
