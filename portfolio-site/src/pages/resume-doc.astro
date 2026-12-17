@@ -6,8 +6,8 @@
 // <template data-doc-part="..."> 는 함수가 골라 쓰는 조각이다.
 //   ok          문서를 보여 줄 때의 본문. 이 자리에 본문이 들어간다.
 //   first, page 문서의 한 쪽. 첫 쪽(first)만 바로 받고 나머지(page)는 화면에 가까워질 때 받는다.
-//   unavailable 미니 PC 에 연결하지 못했을 때의 본문
 // 조각의 이름이나 자리 표시를 바꾸면 함수도 함께 고친다.
+// 문서를 보여 줄 수 없을 때는 함수가 이 틀을 쓰지 않고 이력서 페이지(/resume/)로 보낸다.
 import Base from '../layouts/Base.astro';
 import Lightbox from '../components/Lightbox.astro';
 import ResumeActions from '../components/ResumeActions.astro';
@@ -63,16 +63,6 @@ const download = { href: '__DOC_FILE_URL__', fileName: '__DOC_FILE_NAME__', driv
 
     <template data-doc-part="page">
       <ResumePage {...page} />
-    </template>
-
-    <template data-doc-part="unavailable">
-      <header class="resume-heading doc-heading">
-        <div>
-          <p class="eyebrow"><span class="slash" aria-hidden="true">//</span> DOCUMENT</p>
-          <h1>문서를 불러올 수 없습니다</h1>
-          <p class="detail-deck">문서를 보관하는 서버에 연결하지 못했습니다. 잠시 뒤에 다시 열어 주세요.</p>
-        </div>
-      </header>
     </template>
 
     <div class="detail-bottom"><a href={home}>포트폴리오 보기</a></div>
