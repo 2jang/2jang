@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="896" height="54" viewBox="0 0 896 54" role="img" aria-label="전체 8개 프로젝트와 문제 해결 과정 보기 (2jang.dev)">
-  <rect x="0.5" y="0.5" width="895" height="53" rx="10" fill="#151c16" stroke="#3f5332"/>
-  <rect x="20" y="15" width="24" height="24" rx="5.5" fill="#212d1d" stroke="#4c6438"/>
-  <path d="m32 21 6 3.3-6 3.3-6-3.3 6-3.3Zm-6 6 6 3.3 6-3.3m-12 2.8 6 3.3 6-3.3" fill="none" stroke="#b8f66a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="56" y="31.5" fill="#e8eee5" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif" font-size="14" font-weight="650">전체 8개 프로젝트의 서버 구조도 · 트러블슈팅 사례 · 라이브 데모 보러 가기</text>
-  <rect x="736" y="12" width="140" height="30" rx="6.5" fill="#b8f66a"/>
-  <text x="806" y="31" fill="#131f0a" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif" font-size="13" font-weight="750" text-anchor="middle">2jang.dev 열기 ↗</text>
-</svg>
