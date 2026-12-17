@@ -77,7 +77,7 @@ import Icon from './Icon.astro';
         scroll.removeAttribute('tabindex');
       }
       large.src = link.href;
-      large.alt = small?.alt ?? '';
+      large.alt = small?.alt ?? link.dataset.title ?? '';
       title.textContent = link.dataset.title ?? '';
       title.hidden = !link.dataset.title;
       caption.textContent = link.dataset.caption ?? '';
