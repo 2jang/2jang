@@ -280,6 +280,10 @@ export interface Award {
   role: string;
   /** 상세 페이지가 있는 프로젝트의 key */
   project: string;
+  /** public/images 기준 상장 그림 경로 */
+  certificate: string;
+  /** 상장 크게 보기 창에 적는 설명 */
+  caption: string;
 }
 
 export const awards: Award[] = [
@@ -289,6 +293,8 @@ export const awards: Award[] = [
     result: '대상',
     role: '프론트엔드',
     project: 'suwon-ai',
+    certificate: 'awards/2025-ict-hackathon-grand.webp',
+    caption: '지능형SW융합대학 소개 웹사이트(팀 수워나이) · 2025년 5월 18일 수원대학교 DS&ML 센터장 수여',
   },
   {
     date: '2026.05',
@@ -296,8 +302,14 @@ export const awards: Award[] = [
     result: '우수상',
     role: '백엔드',
     project: 'timetable',
+    certificate: 'awards/2026-vibecoding-hackathon-excellence.webp',
+    caption: '수원대 스마트 시간표(팀 Scytale) · 2026년 5월 26일 수원대학교 DS&ML 센터장 수여',
   },
 ];
+
+export function findAward(projectKey: string): Award | undefined {
+  return awards.find((award) => award.project === projectKey);
+}
 
 export interface Skill {
   area: string;

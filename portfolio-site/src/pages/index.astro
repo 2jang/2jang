@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import Lightbox from '../components/Lightbox.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { imageUrl } from '../lib/paths';
 import { mainProjects, subProjects, awards, skills, profile, findProject } from '../data/projects';
@@ -85,17 +86,32 @@ const pad = (count: number) => String(count).padStart(2, '0');
         {
           awards.map((award) => {
             const project = findProject(award.project);
+            const certTitle = `${award.date.slice(0, 4)} ${award.name} · ${award.result}`;
             return (
-              <a class="award-row" href={project ? `${base}${project.path}` : undefined}>
-                <time datetime={award.date.replace('.', '-')}>{award.date}</time>
-                <span>
-                  <strong>{award.name}</strong>
-                  <small>
-                    {project?.title} · {award.role}
-                  </small>
-                </span>
-                <b>{award.result}</b>
-              </a>
+              <div class="award-row">
+                <a class="award-main" href={project ? `${base}${project.path}` : undefined}>
+                  <time datetime={award.date.replace('.', '-')}>{award.date}</time>
+                  <span>
+                    <strong>{award.name}</strong>
+                    <small>
+                      {project?.title} · {award.role}
+                    </small>
+                  </span>
+                </a>
+                <div class="award-side">
+                  <b>{award.result}</b>
+                  <a
+                    class="award-cert"
+                    href={imageUrl(award.certificate)}
+                    data-zoom
+                    data-title={certTitle}
+                    data-caption={award.caption}
+                    aria-label={`${award.name} ${award.result} 상장 보기`}
+                  >
+                    상장 보기
+                  </a>
+                </div>
+              </div>
             );
           })
         }
@@ -161,6 +177,7 @@ const pad = (count: number) => String(count).padStart(2, '0');
       </div>
     </div>
   </section>
+  <Lightbox />
 </Base>
 
 <script>

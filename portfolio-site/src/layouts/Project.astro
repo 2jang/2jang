@@ -1,10 +1,12 @@
 ---
 import Base from './Base.astro';
+import Icon from '../components/Icon.astro';
 import Lightbox from '../components/Lightbox.astro';
 import LinkButtons from '../components/LinkButtons.astro';
 import Slider from '../components/Slider.astro';
-import { allProjects, findProject, isMainProject, profile } from '../data/projects';
+import { allProjects, findAward, findProject, isMainProject, profile } from '../data/projects';
 import { shotSets } from '../data/shots';
+import { imageUrl } from '../lib/paths';
 
 interface MetaRow {
   label: string;
@@ -29,6 +31,7 @@ const base = import.meta.env.BASE_URL;
 
 const project = findProject(frontmatter.project);
 if (!project) throw new Error(`projects.ts 에 '${frontmatter.project}' 이 없습니다.`);
+const award = findAward(project.key);
 
 const lead = frontmatter.lead ?? project.summary;
 const main = isMainProject(project.key);
@@ -64,7 +67,24 @@ const next = allProjects[(index + 1) % allProjects.length];
         <p class="detail-type">
           <span class="detail-type-rule" aria-hidden="true"></span>
           {project.service}
-          {project.award && <span class="detail-award">{project.award}</span>}
+          {
+            project.award &&
+              (award ? (
+                <a
+                  class="detail-award detail-award-link"
+                  href={imageUrl(award.certificate)}
+                  data-zoom
+                  data-title={`${award.date.slice(0, 4)} ${award.name} · ${award.result}`}
+                  data-caption={award.caption}
+                  aria-label={`${award.name} ${project.award} 상장 보기`}
+                >
+                  {project.award} · 상장 보기
+                  <Icon name="expand" size={12} />
+                </a>
+              ) : (
+                <span class="detail-award">{project.award}</span>
+              ))
+          }
         </p>
         <h1>{project.title}</h1>
         <p class="detail-deck">{lead}</p>

@@ -685,11 +685,19 @@ a.profile-link:hover {
 
 .award-row {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: baseline;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   gap: 14px;
   padding: 14px 0;
   border-top: 1px solid var(--line);
+}
+
+.award-main {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 14px;
+  min-width: 0;
 }
 
 .award-row time,
@@ -711,13 +719,47 @@ a.profile-link:hover {
   font-size: 0.84rem;
 }
 
+.award-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex: none;
+}
+
 .award-row b {
   color: var(--lime);
   font-size: 0.86rem;
   font-weight: 600;
+  line-height: 1.25;
 }
 
-.award-row:hover strong {
+.award-cert {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0.16rem 0.48rem;
+  border: 1px solid #354036;
+  border-radius: 4px;
+  background: #171d18;
+  color: #cfd6cb;
+  font-size: 0.74rem;
+  font-weight: 550;
+  line-height: 1.3;
+  white-space: nowrap;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease,
+    background 0.15s ease;
+}
+
+.award-cert:hover {
+  border-color: var(--lime);
+  background: #1d261e;
+  color: var(--lime);
+}
+
+.award-main:hover strong {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -1141,12 +1183,27 @@ a.profile-link:hover {
 }
 
 .detail-award {
-  padding: 0.1rem 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.14rem 0.62rem;
   border-radius: 5px;
   background: var(--lime);
   color: var(--on-lime);
   font-size: 0.78rem;
   font-weight: 700;
+  line-height: 1.45;
+}
+
+.detail-award-link {
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
+}
+
+.detail-award-link:hover {
+  background: #ccf98b;
+  transform: translateY(-1px);
 }
 
 .detail-heading h1 {
@@ -2541,7 +2598,8 @@ body:has(.lightbox[open]) {
     font-size: 0.9rem;
   }
 
-  .award-row {
+  .award-row,
+  .award-main {
     gap: 10px;
   }
 }
@@ -2614,13 +2672,9 @@ body:has(.lightbox[open]) {
     padding-block: 14px;
   }
 
-  .award-row {
-    grid-template-columns: 1fr auto;
-    gap: 3px 12px;
-  }
-
-  .award-row time {
-    grid-column: 1 / -1;
+  .award-main {
+    grid-template-columns: 1fr;
+    gap: 3px;
   }
 
   .eyebrow {
