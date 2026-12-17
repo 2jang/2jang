@@ -176,8 +176,9 @@ def build_hero_svg() -> str:
   </defs>
   <style>
     @keyframes blink {{
-      0%, 48% {{ opacity: 1; }}
-      52%, 100% {{ opacity: 0.12; }}
+      0%, 58% {{ opacity: 1; }}
+      62%, 95% {{ opacity: 0; }}
+      100% {{ opacity: 1; }}
     }}
     @keyframes pulse {{
       0%, 100% {{ opacity: 1; }}
@@ -207,7 +208,7 @@ def build_hero_svg() -> str:
   <rect x="34" y="77" width="22" height="2" fill="#1f7a34"/>
   <text x="64" y="82" fill="#1f7a34" font-family="{FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1.6">ENGINEERING PORTFOLIO</text>
 
-  <text x="34" y="132" fill="#111812" font-family="{FONT_SANS}" font-size="45" font-weight="800" letter-spacing="-1.6">Backend Developer<tspan fill="#228b3b">.</tspan></text>
+  <text x="34" y="132" fill="#111812" font-family="{FONT_SANS}" font-size="45" font-weight="800" letter-spacing="-1.6">Backend Developer<tspan dx="2" fill="#1e8e3e" class="cursor">_</tspan></text>
 
   <text x="34" y="166" fill="#121a13" font-family="{FONT_SANS}" font-size="15" font-weight="700">조현우 <tspan fill="#94a395" font-weight="400">|</tspan> <tspan fill="#2f3d31" font-weight="600">Java(Spring Boot) · Python(FastAPI) 백엔드 개발자</tspan></text>
   <text x="34" y="190" fill="#546355" font-family="{FONT_SANS}" font-size="13.2">API·DB 개발부터 배포 자동화와 실서비스 운영, 보안 점검까지 직접 경험했습니다.</text>
@@ -233,7 +234,7 @@ def build_hero_svg() -> str:
   <text x="846" y="82" fill="#687869" font-family="{FONT_MONO}" font-size="10.5" text-anchor="end">status.2jang.dev</text>
   {"".join(rows_svg)}
   <line x1="586" y1="196" x2="848" y2="196" stroke="#edf2eb"/>
-  <text x="588" y="216" fill="#1f7a34" font-family="{FONT_MONO}" font-size="11" font-weight="700">&gt; <tspan fill="#526253" font-weight="500">healthcheck --all : ok</tspan><tspan dx="4" fill="#1f7a34" font-weight="800" class="cursor">_</tspan></text>
+  <text x="588" y="216" fill="#1f7a34" font-family="{FONT_MONO}" font-size="11" font-weight="700">&gt; <tspan fill="#526253" font-weight="500">healthcheck --all : ok</tspan></text>
 </svg>"""
 
 
