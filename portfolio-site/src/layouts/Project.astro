@@ -77,9 +77,10 @@ const next = allProjects[(index + 1) % allProjects.length];
                   data-title={`${award.date.slice(0, 4)} ${award.name} · ${award.result}`}
                   data-caption={award.caption}
                   aria-label={`${award.name} ${project.award} 상장 보기`}
+                  title="상장 크게 보기"
                 >
-                  {project.award} · 상장 보기
-                  <Icon name="expand" size={12} />
+                  {project.award}
+                  <Icon name="expand" size={11} />
                 </a>
               ) : (
                 <span class="detail-award">{project.award}</span>
@@ -100,7 +101,7 @@ const next = allProjects[(index + 1) % allProjects.length];
             ))
           }
         </dl>
-        <LinkButtons repos={project.repos} demo={project.demo} apiDocs={project.apiDocs} />
+        <LinkButtons repos={project.repos} demo={project.demo} apiDocs={project.apiDocs} award={award} />
         {project.demo?.up && project.demo.note && <p class="detail-note">{project.demo.note}</p>}
       </div>
     </header>

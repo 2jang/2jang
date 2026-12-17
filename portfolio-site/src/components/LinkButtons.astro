@@ -1,19 +1,23 @@
 ---
-// 저장소와 서비스, API 문서 링크. 서비스는 실제로 열릴 때(demo.up)만 표시한다.
+// 저장소와 서비스, API 문서, 상장 링크. 서비스는 실제로 열릴 때(demo.up)만 표시한다.
 import Icon from './Icon.astro';
-import type { RepoLink, DemoLink } from '../data/projects';
+import { imageUrl } from '../lib/paths';
+import type { Award, RepoLink, DemoLink } from '../data/projects';
 
 interface Props {
   repos?: RepoLink[];
   demo?: DemoLink;
   /** 백엔드 API 문서(Scalar) 주소 */
   apiDocs?: string;
+  /** 수상한 프로젝트일 때 상장 크게 보기 단추를 함께 보여 준다. */
+  award?: Award;
   /** 메인 페이지 카드처럼 좁은 곳에서 글자 링크만 쓴다. */
   plain?: boolean;
 }
 
-const { repos = [], demo, apiDocs, plain = false } = Astro.props;
+const { repos = [], demo, apiDocs, award, plain = false } = Astro.props;
 const showDemo = demo && demo.up;
+const certTitle = award ? `${award.date.slice(0, 4)} ${award.name} · ${award.result}` : undefined;
 // 상세 페이지: 저장소가 하나뿐이고 통합 저장소면 'GitHub 저장소'라고 적는다.
 // 메인 카드와 상세 페이지 모두 분리형 저장소는 'GitHub (백엔드)' · 'GitHub (프론트)'로 통일한다.
 const repoLabel = (label: string) => {
@@ -23,7 +27,7 @@ const repoLabel = (label: string) => {
 ---
 
 {
-  (repos.length > 0 || showDemo || apiDocs) && (
+  (repos.length > 0 || showDemo || apiDocs || award) && (
     <div class={plain ? 'card-links' : 'detail-links'}>
       {showDemo && (
         <a
@@ -61,6 +65,19 @@ const repoLabel = (label: string) => {
           {repoLabel(repo.label)}
         </a>
       ))}
+      {award && (
+        <a
+          class={plain ? undefined : 'detail-repository'}
+          href={imageUrl(award.certificate)}
+          data-zoom
+          data-title={certTitle}
+          data-caption={award.caption}
+          aria-label={`${award.name} ${award.result} 상장 보기`}
+        >
+          <Icon name="award" size={plain ? 14 : 16} />
+          상장 보기
+        </a>
+      )}
     </div>
   )
 }
