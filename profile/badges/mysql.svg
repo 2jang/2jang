@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="94" height="28" viewBox="0 0 94 28" role="img" aria-label="MySQL">
+  <rect x="0.5" y="0.5" width="93" height="27" rx="6" fill="#161b17" stroke="#303a30"/>
+  <image x="9" y="6" width="16" height="16" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUNDOEYyIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGVsbGlwc2UgY3g9IjEyIiBjeT0iNSIgcng9IjcuNSIgcnk9IjMiLz48cGF0aCBkPSJNNC41IDV2N2MwIDEuNjYgMy4zNiAzIDcuNSAzczcuNS0xLjM0IDcuNS0zVjUiLz48cGF0aCBkPSJNNC41IDEydjdjMCAxLjY2IDMuMzYgMyA3LjUgM3M3LjUtMS4zNCA3LjUtM3YtNyIvPjwvc3ZnPg=="/>
+  <text x="32" y="18.5" fill="#e7ede4" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif" font-size="12.2" font-weight="650">MySQL</text>
+</svg>
