@@ -28,7 +28,7 @@ npm run dev
 | `src/data/shots.ts` | 프로젝트별 화면 캡처 목록과 사진 설명 |
 | `src/data/diagrams.ts` | 구조도의 박스와 화살표 좌표 |
 | `src/data/schemas.ts` | DB 구조 그림의 표, 컬럼, 관계 |
-| `src/data/resume.json` | 이력서의 Google Drive 주소, PDF 크기, 쪽 크기 |
+| `src/data/resume.json` | 이력서의 Google Drive 주소, PDF 크기, 판 번호, 쪽 크기 |
 | `src/components/ProjectCard.astro` | 메인 페이지의 프로젝트 카드 |
 | `src/components/ProjectCover.astro` | 카드 표지 그림(브라우저 창, 휴대폰 틀) |
 | `src/components/Slider.astro` | 화면 캡처를 옆으로 넘겨 보는 슬라이더. 화살표 단추를 누르거나 마우스로 끌어서 넘깁니다. 상세 페이지 위쪽에 놓입니다. |
@@ -90,10 +90,11 @@ node scripts/import-images.mjs "<원본 사진 폴더>"
 python scripts/make-resume-pages.py "<이력서 PDF 경로>"
 ```
 
-- PDF 를 `public/resume.pdf` 로 복사하고, 쪽 그림을 `public/resume-pages` 에 다시 만들고, PDF 크기와 쪽 크기를 `src/data/resume.json` 에 적습니다.
+- PDF 를 `public/resume.pdf` 로 복사하고, 쪽 그림을 `public/resume-pages` 에 다시 만들고, PDF 크기와 판 번호, 쪽 크기를 `src/data/resume.json` 에 적습니다.
+- 판 번호는 PDF 내용에서 만든 짧은 값입니다. 페이지가 쪽 그림과 PDF 의 주소 끝에 붙입니다(`?v=…`). 쪽 그림과 PDF 는 파일 이름이 늘 같고 브라우저에 4시간 저장되므로, 붙이지 않으면 이력서를 바꾼 뒤에도 전에 본 사람에게 예전 파일이 보입니다.
 - Google Drive 의 파일은 따로 바꿉니다. Drive 에서 새 버전으로 올리면 주소가 바뀌지 않습니다. 주소가 바뀌었으면 `src/data/resume.json` 의 `drive` 를 고칩니다.
 - 이력서에는 연락처가 들어 있어 검색 결과에 나오지 않게 했습니다. 페이지는 `noindex` 로, PDF 와 쪽 그림은 `public/_headers` 로 막습니다.
-- 메인 페이지에는 이력서 페이지로 가는 링크가 없습니다.
+- 머리글 메뉴와 바닥글의 "이력서"가 이 페이지로 갑니다.
 
 ## 미니 PC 의 문서 보기
 
