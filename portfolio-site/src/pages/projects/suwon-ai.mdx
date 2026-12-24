@@ -19,7 +19,9 @@ stack:
 ---
 
 import Diagram from '../../components/Diagram.astro';
+import Schema from '../../components/Schema.astro';
 import { suwonArch } from '../../data/diagrams';
+import { suwonSchema } from '../../data/schemas';
 
 ## 프로젝트 소개
 
@@ -48,6 +50,12 @@ import { suwonArch } from '../../data/diagrams';
 | 서버 | Spring Boot 3 (별도 저장소 · 개인 홈서버 Docker 운영) — 도보 시간 조회(REST), 클릭 점수 집계·전달(STOMP WebSocket), 챗봇 스트리밍(SSE) |
 | 데이터 | MySQL (로컬·테스트 H2), Spring Data JPA — 학부별 누적 클릭 점수 저장 (도보 시간은 메모리 내 건물 시간표) |
 | 실시간 연결 | 처음 점수는 REST로 받아 오고 이후 점수 변화는 WebSocket으로 받으며, 연결이 끊기면 5초 간격으로 다시 연결합니다. |
+
+### 데이터 모델
+
+DB(MySQL, 로컬·테스트 H2)에는 재기동 뒤에도 점수가 남고 모든 접속자에게 같은 값으로 보여야 하는 학부 대항 클릭 게임 테이블(`click_table`) 하나만 두었습니다. 자주 바뀌지 않는 학과·교수진·졸업요건·건물 좌표는 프론트엔드 정적 데이터로, 캠퍼스 건물 25곳 사이의 도보 시간표는 서버 메모리에 두었으며, 챗봇은 로그인이나 대화 기록 저장 없이 요청마다 바로 응답합니다.
+
+<Schema {...suwonSchema} />
 
 ## 담당 역할
 
