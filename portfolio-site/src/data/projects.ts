@@ -250,8 +250,7 @@ export const subProjects: Project[] = [
     tech: ['Python', 'PyTorch', 'FastAPI'],
     path: 'projects/deepfake-voice/',
     repos: [{ label: 'GitHub', url: 'https://github.com/2jang/DeepFake-Voice' }],
-    // 2026-12-01: 홈서버(Cloudflare Tunnel)에 웹 데모를 올렸다.
-    demo: { url: 'https://deepfake.2jang.dev', up: true },
+    // 2026-12-24: 웹 데모(deepfake.2jang.dev)는 홈서버에 그대로 열려 있지만 "서비스 열기" 링크는 걸지 않는다. API 문서 링크는 남긴다.
     apiDocs: 'https://deepfake.2jang.dev/docs',
     cover: {
       kind: 'browsers',
