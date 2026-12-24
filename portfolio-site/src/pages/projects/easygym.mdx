@@ -18,9 +18,9 @@ stack:
 ---
 
 import Diagram from '../../components/Diagram.astro';
-import Schema from '../../components/Schema.astro';
+import SchemaSwitch from '../../components/SchemaSwitch.astro';
 import { easygymArch } from '../../data/diagrams';
-import { easygymSchema } from '../../data/schemas';
+import { easygymSchema, easygymSchemaFull } from '../../data/schemas';
 
 ## 프로젝트 소개
 
@@ -54,11 +54,12 @@ import { easygymSchema } from '../../data/schemas';
 
 ### 데이터 모델
 
-결제 내역은 회원과 운동시설을 잇는 `payform_tbl`에 기록하며, 구매할 때 보유 포인트를 차감하고 환불할 때 취소 상태로 바꾼 뒤 사용했던 포인트를 돌려줍니다.
+MyBatis 매퍼(XML)와 데모 초기화 스크립트에서 확인되는 전체 테이블은 15개입니다(기본 화면은 결제·후기 관련 4개, 자세히 보기는 회원·사업자·관리자·게시판·공지를 포함한 전체 15개). 결제 내역은 회원과 운동시설을 잇는 `payform_tbl`에 기록하며, 구매할 때 보유 포인트를 차감하고 환불할 때 취소 상태로 바꾼 뒤 사용했던 포인트를 돌려줍니다.
 
-<Schema
-  {...easygymSchema}
-  caption="저장소에 별도 DDL 파일이 남아 있지 않아 MyBatis 매퍼(XML)의 조인 쿼리를 기준으로 정리한 핵심 테이블입니다."
+<SchemaSwitch
+  simple={easygymSchema}
+  full={easygymSchemaFull}
+  caption="저장소에 별도 DDL 파일이 남아 있지 않아 MyBatis 매퍼 쿼리와 데모 초기화 스크립트를 기준으로 정리한 스키마입니다."
 />
 
 ## 담당 역할

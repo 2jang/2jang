@@ -18,10 +18,10 @@ stack:
 ---
 
 import Diagram from '../../components/Diagram.astro';
-import Schema from '../../components/Schema.astro';
+import SchemaSwitch from '../../components/SchemaSwitch.astro';
 import Shot from '../../components/Shot.astro';
 import { washcallArch } from '../../data/diagrams';
-import { washcallSchema } from '../../data/schemas';
+import { washcallSchema, washcallSchemaFull } from '../../data/schemas';
 
 ## 프로젝트 소개
 
@@ -58,11 +58,11 @@ import { washcallSchema } from '../../data/schemas';
 
 ### 데이터 모델
 
-계속 유지되는 세탁실 구독(`room_subscriptions`)과 1회 발송 후 삭제되는 기기별 완료 알림(`notify_subscriptions`)을 나누고, 날씨와 추천 문구는 별도 캐시 서버 대신 MySQL 테이블에 저장해 두었습니다.
+운영 DB 전체 테이블은 13개입니다(기본 화면은 구독·알림 관련 6개, 자세히 보기는 집계·캐시·설문을 포함한 전체 13개). 계속 유지되는 세탁실 구독(`room_subscriptions`)과 1회 발송 후 삭제되는 기기별 완료 알림(`notify_subscriptions`)을 나누고, 날씨와 추천 문구는 별도 캐시 서버 대신 MySQL 테이블에 저장해 두었습니다.
 
-<Schema
-  {...washcallSchema}
-  caption="운영 DB 스키마 요약입니다."
+<SchemaSwitch
+  simple={washcallSchema}
+  full={washcallSchemaFull}
 />
 
 ## 담당 역할
