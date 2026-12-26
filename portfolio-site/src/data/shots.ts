@@ -102,7 +102,7 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${HW}/pc/22-assistant-panel`,
             title: 'AI 도우미',
-            desc: '지표와 사용법을 묻거나 "심야로 바꿔 줘"처럼 채팅으로 화면을 조작합니다. 실시간 답변 스트리밍과 채팅으로 여러 화면 설정을 바꾸는 처리를 맡았습니다.',
+            desc: '지표와 사용법을 묻거나 "심야로 바꿔 줘"처럼 채팅으로 화면을 조작합니다. 실시간 답변 스트리밍(SSE)과 채팅 명령으로 화면 설정을 바꾸는 기능을 맡았습니다.',
           },
           {
             file: `${HW}/pc/24-simulation`,
@@ -132,7 +132,7 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${HW}/pc/47-admin`,
             title: '관리자 콘솔',
-            desc: '모델과 화면이 쓰는 값을 조정하고 데이터를 다시 계산하는 화면입니다. 화면과 API를 모두 담당했습니다.',
+            desc: '가중치와 판정 기준값을 조정하고 CSV 데이터를 다시 계산하는 화면입니다. 화면과 API를 모두 개발했습니다.',
           },
           {
             file: `${HW}/pc/50-admin-confirm`,
@@ -268,7 +268,7 @@ export const shotSets: Record<string, ShotSet> = {
             file: `${USW}/pc/admin-01_랜딩_2_기능소개`,
             id: 'admin-01-features',
             title: '기능 안내',
-            desc: '관리 웹이 제공하는 기능을 안내하는 화면입니다.',
+            desc: '회장·연합회 관리 웹의 주요 기능을 안내하는 화면입니다.',
           },
           {
             file: `${USW}/pc/admin-02_로그인`,
@@ -280,7 +280,7 @@ export const shotSets: Record<string, ShotSet> = {
             file: `${USW}/pc/admin-03_데모대시보드`,
             id: 'admin-03-dashboard',
             title: '회장 대시보드',
-            desc: '동아리 소개와 부원 명단을 관리하는 화면입니다. 데모 데이터 화면이라 실제 개인정보는 포함되어 있지 않습니다.',
+            desc: '동아리 소개와 부원 명단을 관리하는 화면입니다. 데모용 가상 데이터라 실제 개인정보는 들어 있지 않습니다.',
           },
         ],
       },
@@ -665,7 +665,7 @@ export const shotSets: Record<string, ShotSet> = {
             file: `${EG}/pc/04_챗봇`,
             id: '04-chatbot',
             title: '챗봇',
-            desc: 'LLM 답변을 스트리밍으로 보여 주는 챗봇입니다. 팀 프로젝트가 끝난 뒤 직접 추가했습니다.',
+            desc: '등록된 시설 정보를 실시간 스트리밍(SSE)으로 안내하는 챗봇입니다. 팀 프로젝트가 끝난 뒤 직접 추가했습니다.',
           },
           {
             file: `${EG}/pc/29_일반회원_로그인`,
@@ -722,7 +722,7 @@ export const shotSets: Record<string, ShotSet> = {
   },
 
   timetable: {
-    note: '로컬에서 데모 데이터로 실행해 촬영했습니다. 계정은 실제 학생이 아닌 데모 계정입니다. 화면(프론트엔드) 대부분은 팀원 작업입니다.',
+    note: '로컬에서 데모 데이터로 실행해 촬영한 화면이며, 실제 학생이 아닌 가상 계정입니다. 프론트엔드 화면 대부분은 팀원이 개발했습니다.',
     tabs: [
       {
         label: 'PC',
@@ -751,7 +751,7 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${TT}/pc/07c-result-walk-empty-rooms`,
             title: '이동 동선과 빈 강의실',
-            desc: '강의실 사이 도보 이동과 공강 시간에 가까운 빈 강의실을 보여 줍니다. 건물 좌표와 도보 경로 데이터는 서버가 제공합니다.',
+            desc: '연강 건물 사이 도보 이동 시간과 공강 시간에 가까운 빈 강의실을 보여 줍니다. 건물 좌표와 도보 경로 조회 API를 개발했습니다.',
           },
           {
             file: `${TT}/pc/08-result-compare`,
