@@ -315,6 +315,7 @@ mark.todo {
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  opacity: 0.5;
   background-image:
     linear-gradient(to right, #56634f25 1px, transparent 1px),
     linear-gradient(to bottom, #56634f25 1px, transparent 1px);
@@ -326,6 +327,7 @@ mark.todo {
 .hero-inner {
   position: relative;
   display: grid;
+  grid-template-columns: 1.03fr 1fr;
   align-items: center;
   min-height: clamp(460px, 35.7vw, 540px);
 }
@@ -370,7 +372,6 @@ mark.todo {
 }
 
 .hero-intro {
-  max-width: 39.5rem;
   margin-top: 22px;
   color: #b9c1b9;
   font-size: clamp(1.06rem, 1.3vw, 1.2rem);
@@ -444,7 +445,98 @@ mark.todo {
   color: var(--lime);
 }
 
-/* 404 화면. 첫 화면과 같은 바탕과 배치를 쓴다. */
+.system-art {
+  position: relative;
+  isolation: isolate;
+  align-self: stretch;
+  min-width: 0;
+}
+
+.drawing-field {
+  position: absolute;
+  inset: 8% -4% 7%;
+  background: radial-gradient(ellipse, #525b3727, transparent 65%);
+}
+
+.server-art {
+  position: absolute;
+  top: 49%;
+  left: 50%;
+  width: min(108%, 660px);
+  max-width: none;
+  height: 99%;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+}
+
+.drawing-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #94a18e;
+  font: 500 0.715rem/1 var(--mono);
+  letter-spacing: 0.115em;
+}
+
+.label-top {
+  top: 24%;
+  right: 0;
+}
+
+.label-bottom {
+  bottom: 27%;
+  left: 0;
+}
+
+.leader {
+  position: relative;
+  width: clamp(19px, 3.5vw, 56px);
+  height: 14px;
+  border-top: 1px solid #73866a99;
+  transform: translateY(6px);
+}
+
+.label-top .leader::before,
+.label-bottom .leader::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 19px;
+  height: 13px;
+  border-top: 1px solid #73866a99;
+}
+
+.label-top .leader::before {
+  left: -14px;
+  transform: rotate(-42deg);
+}
+
+.label-bottom .leader::after {
+  top: -6px;
+  right: -10px;
+  transform: rotate(-42deg);
+}
+
+.drawing-caption {
+  position: absolute;
+  right: 0;
+  bottom: 6%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--faint);
+  font: 0.72rem var(--mono);
+  letter-spacing: 0.055em;
+}
+
+.axis-symbol {
+  color: #a7bd8b;
+  font-size: 1.35rem;
+  line-height: 0.8;
+}
+
+/* 404 화면. 첫 화면과 같은 바탕을 쓰고 글만 한 칸으로 놓는다. */
 
 .notfound {
   border-bottom: 1px solid var(--line);
@@ -452,6 +544,7 @@ mark.todo {
 
 /* 머리글과 바닥글을 뺀 화면 높이를 채워, 바닥글이 화면 아래에 붙게 한다. */
 .notfound .hero-inner {
+  grid-template-columns: 1fr;
   min-height: max(26rem, calc(100vh - 9.2rem));
 }
 
@@ -2238,11 +2331,21 @@ body:has(.lightbox[open]) {
 
 @media (max-width: 1000px) {
   .hero-inner {
+    grid-template-columns: 1fr 0.91fr;
     min-height: 450px;
   }
 
   .hero h1 {
     font-size: clamp(4.25rem, 7.5vw, 4.9rem);
+  }
+
+  .label-bottom {
+    bottom: 24%;
+    left: -1%;
+  }
+
+  .label-top {
+    top: 25%;
   }
 
   .card-body {
@@ -2292,6 +2395,18 @@ body:has(.lightbox[open]) {
   .hero-intro {
     font-size: 1.04rem;
     line-height: 1.75;
+  }
+
+  .drawing-label {
+    font-size: 0.69rem;
+  }
+
+  .label-top {
+    top: 26%;
+  }
+
+  .label-bottom {
+    bottom: 24%;
   }
 
   .section-space {
@@ -2437,11 +2552,12 @@ body:has(.lightbox[open]) {
   }
 
   .hero-inner {
+    grid-template-columns: 1fr;
     min-height: auto;
   }
 
   .hero-copy {
-    padding: 40px 0 44px;
+    padding: 40px 0 0;
   }
 
   .hero h1 {
@@ -2464,6 +2580,35 @@ body:has(.lightbox[open]) {
   .button {
     min-height: 41px;
     padding: 8px 14px;
+  }
+
+  .system-art {
+    justify-self: center;
+    width: min(100%, 440px);
+    height: clamp(222px, 54.5vw, 286px);
+    margin: 5px 0 12px;
+  }
+
+  .server-art {
+    top: 49%;
+    width: 95%;
+    height: 102%;
+  }
+
+  .label-top {
+    top: 25%;
+    right: 0;
+  }
+
+  .label-bottom {
+    bottom: 22%;
+    left: 0;
+  }
+
+  .drawing-caption {
+    right: 0;
+    bottom: 0;
+    font-size: 0.66rem;
   }
 
   .section-head {
@@ -2654,6 +2799,7 @@ body:has(.lightbox[open]) {
   .menu-toggle,
   .skip-link,
   .hero-actions,
+  .system-art,
   .archive-toggle,
   .slider-tabs,
   .slider-hint,
@@ -2676,6 +2822,7 @@ body:has(.lightbox[open]) {
   }
 
   .hero-inner {
+    grid-template-columns: 1fr;
     min-height: 0;
   }
 

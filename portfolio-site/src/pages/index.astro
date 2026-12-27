@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Lightbox from '../components/Lightbox.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import { imageUrl } from '../lib/paths';
 import { mainProjects, subProjects, awards, skills, profile, findProject } from '../data/projects';
 
 const base = import.meta.env.BASE_URL;
@@ -40,6 +41,20 @@ const pad = (count: number) => String(count).padStart(2, '0');
             <span data-copy-label>이메일 복사</span>
           </button>
         </div>
+      </div>
+      <div class="system-art" aria-hidden="true">
+        <div class="drawing-field"></div>
+        <img
+          class="server-art"
+          src={imageUrl('/art/server-stack.webp')}
+          width="1100"
+          height="820"
+          alt=""
+          fetchpriority="high"
+        />
+        <div class="drawing-label label-top"><span class="leader"></span>COMPUTE</div>
+        <div class="drawing-label label-bottom">STORAGE<span class="leader"></span></div>
+        <div class="drawing-caption"><span class="axis-symbol">⌖</span> SYSTEM ARCHITECTURE</div>
       </div>
     </div>
   </section>
