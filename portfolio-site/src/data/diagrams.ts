@@ -411,7 +411,7 @@ export const timetableArch: DiagramData = {
     { x: 374, y: 92, w: 196, h: 52, name: 'FastAPI · cloudflared', lines: ['REST API · SQLAlchemy'] },
     { x: 592, y: 92, w: 128, h: 52, name: 'MariaDB · MySQL', lines: ['강좌 스키마 재설계'] },
     { x: 24, y: 212, w: 196, h: 56, name: 'JSON 시드', lines: ['강좌 · 건물 · 도보 · 졸업요건 · 학과'] },
-    { x: 252, y: 212, w: 170, h: 56, name: '시드 스크립트', lines: ['851과목 · 1,617분반 적재'] },
+    { x: 252, y: 212, w: 170, h: 56, name: '시드 스크립트', lines: ['개설강좌 · 분반 적재'] },
     { x: 566, y: 212, w: 170, h: 56, name: 'Alembic 마이그레이션', lines: ['스키마 버전 관리'] },
     { x: 24, y: 336, w: 128, h: 40, name: 'DB · 계정 준비' },
     { x: 170, y: 336, w: 128, h: 40, name: '마이그레이션' },
