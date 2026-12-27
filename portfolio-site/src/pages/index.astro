@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Lightbox from '../components/Lightbox.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { imageUrl } from '../lib/paths';
 import { mainProjects, subProjects, awards, skills, profile, findProject } from '../data/projects';
 
 const base = import.meta.env.BASE_URL;
@@ -40,19 +39,6 @@ const pad = (count: number) => String(count).padStart(2, '0');
             <span class="when-copied"><Icon name="check" size={17} /></span>
             <span data-copy-label>이메일 복사</span>
           </button>
-        </div>
-      </div>
-      <div class="system-art">
-        <div class="drawing-field" aria-hidden="true"></div>
-        <div class="portrait">
-          <img
-            class="portrait-photo"
-            src={imageUrl('/art/profile.webp')}
-            width="720"
-            height="900"
-            alt={`${profile.name} 사진`}
-            fetchpriority="high"
-          />
         </div>
       </div>
     </div>
