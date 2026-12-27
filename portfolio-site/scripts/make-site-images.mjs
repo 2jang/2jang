@@ -68,14 +68,14 @@ const heroOnly = `
   .topbar, .skip-link, .hero-actions, main > section:not(.hero), .footer { display: none !important; }
   html, body, main, .hero { height: 100%; }
   html, body { overflow: hidden; }
-  .hero-inner { height: 100%; min-height: 0; }
+  .hero-inner { height: 100%; min-height: 0; grid-template-columns: 1.08fr 0.92fr; }
   .hero-copy { padding: 0; }
 `;
 
 // 화면을 작게 놓고 두 배로 찍은 뒤 줄인다. 글자가 사이트보다 조금 크게 나온다.
 const shots = {
-  // 링크 미리보기 그림. 800x420 화면 → 1200x630
-  share: { view: [800, 420], size: [1200, 630], style: heroOnly },
+  // 링크 미리보기 그림. 소개 글은 줄 길이가 비슷하게 나뉘게 한다. 1000x525 화면 → 1200x630
+  share: { view: [1000, 525], size: [1200, 630], style: `${heroOnly} .hero-intro { text-wrap: balance; }` },
   // 프로필 README 배너. 소개 글은 README 본문에 적으므로 제목만 남긴다. 1000x300 화면 → 1200x360
   banner: { view: [1000, 300], size: [1200, 360], style: `${heroOnly} .hero-intro { display: none !important; }` },
 };
