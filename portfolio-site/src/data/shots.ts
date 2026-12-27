@@ -141,8 +141,8 @@ export const shotSets: Record<string, ShotSet> = {
           },
           {
             file: `${HW}/pc/46-archive-mode`,
-            title: '보관판',
-            desc: '서버가 꺼져 있어도 미리 저장해 둔 응답으로 둘러볼 수 있는 보관판입니다. 대회가 끝난 뒤 팀원이 추가했습니다.',
+            title: '오프라인 조회 모드',
+            desc: '서버가 꺼져 있어도 미리 저장해 둔 데이터로 화면을 둘러볼 수 있는 모드입니다. 대회가 끝난 뒤 팀원이 추가했습니다.',
           },
         ],
       },
@@ -186,7 +186,7 @@ export const shotSets: Record<string, ShotSet> = {
   },
 
   donggurami: {
-    note: '2026년 11월 실제 운영 사이트에서 촬영한 화면입니다. 프론트엔드는 팀원이 개발했고, 제가 활동을 마친 뒤 후배 기수가 수정한 화면도 일부 포함돼 있습니다. 이름과 연락처는 가렸으며, 촬영 당시 이미지 저장소 문제로 보이지 않던 동아리 사진만 백업본을 채워 촬영했습니다.',
+    note: '실제 운영 사이트에서 촬영한 화면이며(이름·연락처 마스킹 처리), 프론트엔드는 팀원이 개발했습니다.',
     tabs: [
       {
         label: '학생용 화면',
@@ -512,7 +512,7 @@ export const shotSets: Record<string, ShotSet> = {
           },
           {
             file: `${WCS}/pc/03-scalar-update-detail`,
-            title: '센서 상태 보고 API',
+            title: '센서 상태 수신 API',
             desc: '센서가 세탁기 상태를 보내는 POST /update의 요청 형식입니다.',
           },
           {
@@ -611,7 +611,7 @@ export const shotSets: Record<string, ShotSet> = {
             file: `${EG}/pc/05_시설목록_헬스`,
             id: '05-list',
             title: '시설 목록',
-            desc: '사진, 주소, 가격, 무료 서비스를 비교합니다. 오른쪽 빈 영역은 지도 자리인데, 지도 서비스 키가 정지돼 표시되지 않습니다.',
+            desc: '사진, 주소, 가격, 무료 서비스를 비교합니다. 촬영 당시 카카오맵 API 키가 만료돼 오른쪽 지도 영역은 비어 있습니다.',
           },
           {
             file: `${EG}/pc/08_지역검색_결과`,
@@ -671,7 +671,7 @@ export const shotSets: Record<string, ShotSet> = {
             file: `${EG}/pc/29_일반회원_로그인`,
             id: '29-login',
             title: '로그인과 봇 방지',
-            desc: '로그인과 사업자·관리자 가입 화면에 캡차를 넣고 서버에서 검증합니다. 촬영에는 테스트 키를 썼습니다.',
+            desc: '로그인과 사업자·관리자 가입 화면에 캡차를 넣고 서버에서 검증합니다.',
           },
           {
             file: `${EG}/pc/23_자유게시판_목록`,
@@ -825,7 +825,7 @@ export const shotSets: Record<string, ShotSet> = {
   },
 
   'suwon-ai': {
-    note: '촬영 당시에는 운영 서버가 내려가 있어 로컬 서버로 실행해 촬영했습니다(현재는 홈서버에 다시 배포했습니다).',
+    note: '로컬 환경에서 실행해 촬영한 화면이며, 현재는 개인 홈서버에 배포해 운영 중입니다.',
     tabs: [
       {
         label: 'PC',

@@ -96,7 +96,7 @@ export const hwaseongArch: DiagramData = {
     'M380 374V254',
   ],
   labels: [
-    { x: 444, y: 138, text: '시작 시 핵심 지표(12개) 메모리 로드' },
+    { x: 444, y: 138, text: '시작 시 지표 데이터 메모리 로드' },
     { x: 172, y: 202, anchor: 'middle', text: 'API · SSE' },
     { x: 94, y: 262, text: '정적 화면 제공' },
     { x: 390, y: 318, text: 'docker compose up --build' },
@@ -411,7 +411,7 @@ export const timetableArch: DiagramData = {
     { x: 374, y: 92, w: 196, h: 52, name: 'FastAPI · cloudflared', lines: ['REST API · SQLAlchemy'] },
     { x: 592, y: 92, w: 128, h: 52, name: 'MariaDB · MySQL', lines: ['강좌 스키마 재설계'] },
     { x: 24, y: 212, w: 196, h: 56, name: 'JSON 시드', lines: ['강좌 · 건물 · 도보 · 졸업요건 · 학과'] },
-    { x: 252, y: 212, w: 170, h: 56, name: '시드 스크립트', lines: ['851과목 · 1,617분반 적재'] },
+    { x: 252, y: 212, w: 170, h: 56, name: '시드 스크립트', lines: ['개설강좌 · 분반 적재'] },
     { x: 566, y: 212, w: 170, h: 56, name: 'Alembic 마이그레이션', lines: ['스키마 버전 관리'] },
     { x: 24, y: 336, w: 128, h: 40, name: 'DB · 계정 준비' },
     { x: 170, y: 336, w: 128, h: 40, name: '마이그레이션' },
@@ -433,7 +433,7 @@ export const timetableArch: DiagramData = {
     'M590 356H608',
   ],
   labels: [
-    { x: 180, y: 174, text: '학과 트리(uni_data.json) 직접 조회' },
+    { x: 180, y: 174, text: '학과 목록 정적 파일 조회' },
     { x: 24, y: 324, text: '팀 서버 배포 스크립트', bold: true },
     { x: 380, y: 394, anchor: 'middle', text: '강좌가 비어 있을 때만' },
     { x: 526, y: 394, anchor: 'middle', text: '/docs 응답 확인' },
@@ -532,7 +532,7 @@ export const deepfakeArch: DiagramData = {
     { x: 608, y: 176, w: 128, h: 56, name: '모델 체크포인트', lines: ['*_best.pt'] },
     { x: 24, y: 292, w: 172, h: 68, name: '브라우저', lines: ['파일 업로드 · 마이크 녹음', '실시간 스트리밍 감시'] },
     { x: 282, y: 292, w: 198, h: 68, name: 'FastAPI 요청 처리', lines: ['화면 제공 · 디코딩 · 16kHz 변환', '업로드 동시 분석 4건 제한'] },
-    { x: 512, y: 292, w: 208, h: 68, name: '추론 모듈', lines: ['기본 모델 선로딩 · 지연 로딩', '업로드 4초 구간 · 실시간 2초 구간'] },
+    { x: 512, y: 292, w: 208, h: 68, name: '추론 모듈', lines: ['모델 로드 · 합성 확률 계산', '업로드 4초 구간 · 실시간 2초 구간'] },
   ],
   arrows: [
     'M152 110H170',

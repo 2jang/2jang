@@ -95,7 +95,7 @@ export const washcallSchema: SchemaData = {
     {
       id: 'roomSub',
       name: 'room_subscriptions',
-      note: '세탁실 구독 · 계속 유지',
+      note: '내 세탁실 등록 · 계속 유지',
       x: 264,
       y: 134,
       w: 232,
@@ -248,7 +248,7 @@ export const washcallSchemaFull: SchemaData = {
     {
       id: 'roomSub',
       name: 'room_subscriptions',
-      note: '세탁실 구독 · 계속 유지',
+      note: '내 세탁실 등록 · 계속 유지',
       x: 284,
       y: 176,
       w: 244,
@@ -368,7 +368,7 @@ export const washcallSchemaFull: SchemaData = {
   ],
   notes: [
     'weather_cache 복합 유니크 키: UNIQUE(base_date, base_time, fcst_date, fcst_time, nx, ny). 시간대별 기온·강수·하늘·바람·습도를 저장합니다.',
-    'room_subscriptions 는 계속 유지되는 세탁실 구독이고, notify_subscriptions 는 완료 알림 발송 뒤 바로 삭제됩니다.',
+    'room_subscriptions 는 계속 유지되는 내 세탁실 등록이고, notify_subscriptions 는 완료 알림 발송 뒤 바로 삭제됩니다.',
   ],
 };
 
