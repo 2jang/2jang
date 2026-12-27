@@ -82,7 +82,7 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${HW}/pc/09-cell-zoom-kakao`,
             title: '격자 확대',
-            desc: '격자를 누르면 확대되면서 카카오 지도 배경이 함께 표시됩니다. 배경 지도와 격자 위치를 맞추는 작업을 맡았습니다.',
+            desc: '격자를 누르면 확대되면서 카카오 지도 배경이 함께 표시됩니다.',
           },
           {
             file: `${HW}/pc/11-map-all-routes`,
@@ -107,17 +107,17 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${HW}/pc/24-simulation`,
             title: '정책 시뮬레이션',
-            desc: '정류장 신설, 똑버스, 증편 중 수단을 고르고 격자를 눌러 배치합니다.',
+            desc: '정류장 신설, 똑버스, 노선 증편 중 하나를 골라 지도에 직접 놓아 봅니다.',
           },
           {
             file: `${HW}/pc/26-manual-placement-kpi`,
             title: '배치 후 지표 변화',
-            desc: '배치하면 사각지대 수와 잠재 통행, 사업비를 서버가 다시 계산해 보여 줍니다.',
+            desc: '대책을 놓으면 줄어드는 사각지대 수와 예상 이용객, 사업비를 바로 계산해 보여 줍니다.',
           },
           {
             file: `${HW}/pc/29-recommendation-map`,
             title: '추천 배치안',
-            desc: '예산 안에서 효과가 큰 지점을 알고리즘이 골라 지도에 표시합니다.',
+            desc: '정한 예산 안에서 효과가 큰 지점을 골라 지도에 추천해 줍니다.',
           },
           {
             file: `${HW}/pc/34-scenario-compare`,
@@ -307,7 +307,7 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${PL}/pc/08-scanning`,
             title: '분석 진행 표시',
-            desc: '현재 분석 단계와 예상 남은 시간을 실시간(SSE)으로 보여 줍니다. 대기열과 진행 상태 전달 기능을 맡았습니다.',
+            desc: '현재 진행 중인 분석 단계를 실시간(SSE)으로 보여 줍니다. 대기열과 진행 상태 전달 기능을 맡았습니다.',
           },
           {
             file: `${PL}/pc/09-review-parcel`,
@@ -347,7 +347,7 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${PL}/pc/05-judge-model`,
             title: '판단 모델 선택',
-            desc: '기본 규칙 판정 외에 외부 LLM이나 Gemini Decision 모델을 고를 수 있습니다. 판단 모델 연동을 맡았습니다.',
+            desc: '기본 로컬 규칙 외에 외부 AI 판정 모델을 골라 결과를 비교할 수 있습니다. 판정 모델 연동을 맡았습니다.',
           },
           {
             file: `${PL}/pc/07-engine-list`,
@@ -378,7 +378,7 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${PL}/mobile/08-scanning`,
             title: '분석 진행 표시',
-            desc: '처리 단계와 남은 시간을 실시간으로 보여 줍니다.',
+            desc: '현재 처리 중인 분석 단계를 실시간으로 보여 줍니다.',
           },
           {
             file: `${PL}/mobile/09-review-parcel`,
@@ -461,7 +461,7 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${WCW}/mobile/14-mock-mode-fallback`,
             title: '오프라인 데모 모드',
-            desc: '서버에 연결되지 않을 때는 예시 데이터로 화면을 보여 주고, 서버가 복구되면 자동으로 다시 연결됩니다. 직접 추가한 기능입니다.',
+            desc: '서버에 연결되지 않을 때도 화면을 둘러볼 수 있도록 예시 데이터를 보여 주는 모드입니다.',
           },
           {
             file: `${WCW}/mobile/10-survey`,
@@ -508,7 +508,7 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${WCS}/pc/02-scalar-api-list`,
             title: 'API 목록',
-            desc: '데모 서버의 API 문서(Scalar)입니다. 센서용 API 3개와 학생·관리자용 API 15개로 나뉩니다.',
+            desc: '데모 서버의 OpenAPI 문서 화면입니다. 센서용 API와 학생·관리자용 API로 나뉩니다.',
           },
           {
             file: `${WCS}/pc/03-scalar-update-detail`,
@@ -586,7 +586,7 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${DF}/pc/14-scalar-api-docs`,
             title: 'API 문서',
-            desc: '데모 서버의 API 문서(Scalar) 화면입니다.',
+            desc: '데모 서버의 OpenAPI 문서 화면입니다.',
           },
         ],
       },
@@ -781,7 +781,7 @@ export const shotSets: Record<string, ShotSet> = {
           {
             file: `${TT}/pc/16a-scalar-api-list`,
             title: 'API 문서',
-            desc: '데모 서버의 API 문서(Scalar)입니다. 엔드포인트는 29개입니다.',
+            desc: '데모 서버의 OpenAPI 문서 화면입니다.',
           },
           {
             file: `${TT}/pc/16b-scalar-recommend-request`,

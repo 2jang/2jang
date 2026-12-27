@@ -368,7 +368,7 @@ export const washcallSchemaFull: SchemaData = {
   ],
   notes: [
     'weather_cache 복합 유니크 키: UNIQUE(base_date, base_time, fcst_date, fcst_time, nx, ny). 시간대별 기온·강수·하늘·바람·습도를 저장합니다.',
-    'notify_subscriptions 와 standard_table 은 machine_uuid 로, raw_sensor_data 는 machine_id 로 machine_table 을 참조합니다.',
+    'room_subscriptions 는 계속 유지되는 세탁실 구독이고, notify_subscriptions 는 완료 알림 발송 뒤 바로 삭제됩니다.',
   ],
 };
 
@@ -805,7 +805,7 @@ export const timetableSchemaFull: SchemaData = {
     {
       id: 'walkEdge',
       name: 'WalkEdge',
-      note: '건물 간 도보 경로 간선',
+      note: '건물 간 도보 경로',
       x: 734,
       y: 556,
       w: 214,
@@ -1246,7 +1246,7 @@ export const suwonSchema: SchemaData = {
     },
   ],
   notes: [
-    '기동 시 비어 있을 때만 3개 학부(정보통신·데이터과학·컴퓨터)를 넣고, 클릭마다 UPDATE ... SET click_num = click_num + 1 로 올립니다.',
+    '서버 시작 시 테이블이 비어 있을 때만 3개 학부(정보통신·데이터과학·컴퓨터)를 넣고, 클릭마다 UPDATE ... SET click_num = click_num + 1 로 점수를 올립니다.',
     '학과·졸업요건·건물 좌표는 프론트 정적 파일에, 건물 25곳 도보 시간표와 요청 제한 카운터는 서버 메모리에 두었습니다.',
   ],
 };
@@ -1584,7 +1584,7 @@ export const easygymSchemaFull: SchemaData = {
     { from: ['notice', 'right'], to: ['noticeimage', 'left'], ends: ['1', 'N'] },
   ],
   notes: [
-    '가입·로그인 매퍼와 데모 초기화 스크립트는 operators_tbl 을 쓰며, 구 관리자 조회 쿼리 일부에만 예전 이름(memberoper_tbl)이 남아 있습니다.',
-    '미연결 매퍼: contact.xml 은 쿼리가 비어 있고, report.xml(report_tbl 단순 조회) 대신 실제 시설 신고 기능은 detailreport_tbl 을 사용합니다.',
+    'payform_tbl 은 회원권 결제 상태(이용 중 · 환불 취소)와 사용 포인트를 기록하며, 시설 후기(detailreview_tbl)는 실제 구매 내역과 연결됩니다.',
+    '회원(member_tbl) · 사업자(operators_tbl) · 관리자(admin_tbl) 계정을 역할별 테이블로 나누어 관리합니다.',
   ],
 };
