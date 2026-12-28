@@ -103,7 +103,7 @@ python scripts/make-fonts.py "<Pretendard 가변 글꼴 경로>"
 
 1. `src/data/projects.ts` 의 `mainProjects` 또는 `subProjects` 에 항목을 추가합니다. `path` 는 `'projects/<이름>/'` 입니다. 제목, 소개, 역할은 두 언어로 적습니다. `cover` 에는 표지에 쓸 사진을 적습니다(브라우저 창 두 장, 휴대폰 두 대, 브라우저 창과 휴대폰, 브라우저 창 한 장 중에서 고릅니다). `tone` 에는 프로젝트의 색을, `phrases` 에는 상세 페이지의 그림을 눌렀을 때 나올 짧은 말을 적습니다.
 2. `src/pages/projects/<이름>.mdx` 와 `src/pages/en/projects/<이름>.mdx` 를 만들고 같은 폴더에 있는 `washcall.mdx` 의 머리말 형식을 따릅니다. 머리말의 `project` 값은 `projects.ts` 의 `key` 와 같아야 합니다.
-3. 머리말 `meta` 는 첫 화면 아래의 띠에 아이콘과 함께 놓이고(서너 줄이 알맞습니다), `stack` 은 요약 아래의 태그가 됩니다. `meta` 에 '기간'이나 '역할'(영어는 'Period'나 'Role') 줄이 없으면 `projects.ts` 의 값을 보탭니다.
+3. 머리말 `meta` 는 첫 화면 아래의 띠에 아이콘과 함께 놓이고(서너 줄이 알맞습니다), `stack` 은 요약 아래의 태그가 됩니다. 기술은 언어와 프레임워크, DB, 배포, 테스트, 그 외 순서로 적습니다. 카드의 대표 기술 세 개(`projects.ts` 의 `tech`)도 같은 순서입니다. `meta` 에 '기간'이나 '역할'(영어는 'Period'나 'Role') 줄이 없으면 `projects.ts` 의 값을 보탭니다.
 4. 본문의 `##` 제목이 왼쪽 목차가 됩니다. 순서는 프로젝트 소개, 주요 기능, 담당 역할, 구조, 사례, 회고입니다.
 
 ## 사진
