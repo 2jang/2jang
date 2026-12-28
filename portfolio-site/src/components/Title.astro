@@ -1,0 +1,18 @@
+---
+// 구역 제목. 영어로 크게 적고, 한국어 페이지에서는 옆에 한국어를 작게 붙인다.
+import { langOf } from '../i18n';
+
+interface Props {
+  as?: 'h1' | 'h2' | 'h3';
+  id?: string;
+  en: string;
+  ko: string;
+}
+
+const { as: Tag = 'h2', id, en, ko } = Astro.props;
+---
+
+<Tag id={id} class="title">
+  <span lang="en">{en}{Tag !== 'h3' && <span aria-hidden="true">.</span>}</span>
+  {langOf(Astro) === 'ko' && <small>{' '}{ko}</small>}
+</Tag>

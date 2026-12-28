@@ -2,20 +2,21 @@
 // DB 표와 관계를 SVG로 그린다. 표의 위치와 컬럼은 src/data/schemas.ts 에 있다.
 // 관계선은 표의 옆(이름 줄 높이)이나 위아래 가운데에서 나와 직각으로 꺾인다.
 import type { SchemaData, SchemaTable, Side } from '../data/schemas';
+import { inLang, langOf, type InLang } from '../i18n';
 
 interface Props extends SchemaData {
   caption?: string;
 }
 
-const { label, width, tables, links = [], marks = [], notes = [], caption } = Astro.props;
+const { label, width, tables, links = [], marks = [], notes = [], caption } = inLang(Astro.props, langOf(Astro));
 
 const HEAD = 30;
 const NOTE = 18;
 const ROW = 18;
 const PAD = 6;
 
-const headOf = (table: SchemaTable) => HEAD + (table.note ? NOTE : 0);
-const heightOf = (table: SchemaTable) =>
+const headOf = (table: InLang<SchemaTable>) => HEAD + (table.note ? NOTE : 0);
+const heightOf = (table: InLang<SchemaTable>) =>
   headOf(table) + (table.columns?.length ? PAD + table.columns.length * ROW + PAD : 4);
 
 const byId = new Map(tables.map((table) => [table.id, table]));

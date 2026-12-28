@@ -1,0 +1,81 @@
+---
+layout: ../../../layouts/Project.astro
+project: suwon-ai
+lead: "A website that introduces the College of Intelligent Software Convergence at the University of Suwon and helps with academic questions. At a hackathon I built the React frontend with a graduation checklist, a campus route finder, a live click game between divisions and an AI chatbot, and we won the Grand Prize. Afterwards I deployed the site myself and improved the Spring Boot server."
+meta:
+  - label: Type
+    value: "2025 University of Suwon ICT Hackathon · Grand Prize"
+  - label: Period
+    value: "May 2025 (one week), then deployment and server work on my own"
+  - label: Role
+    value: "Frontend (and backend maintenance after the event)"
+stack:
+  - React
+  - Vite
+  - Spring Boot 3
+  - JPA · MySQL
+  - STOMP WebSocket
+  - JUnit 5
+---
+
+import Diagram from '../../../components/Diagram.astro';
+import Schema from '../../../components/Schema.astro';
+import { suwonArch } from '../../../data/diagrams';
+import { suwonSchema } from '../../../data/schemas';
+
+## Overview
+
+Official university websites consist mostly of notices, and academic information is spread over several boards, so students have trouble finding what they need. This site won the Grand Prize at the 2025 University of Suwon ICT Hackathon, where the theme was building a college website with the help of an LLM. We made a guide to the college where new and current students can find academic information and also take part themselves.
+
+It brings together the courses and professors of the three divisions and five departments of the College of Intelligent Software Convergence. It also has an AI chatbot that answers academic questions live, a graduation checklist for each department, a route finder for campus buildings and a live click game between divisions.
+
+## Key Features
+
+<div class="feature-grid">
+
+- **College, division and department guide** Introduces the college, its three divisions and its five departments, with their major courses and professors, on responsive pages that also fit phones.
+- **Graduation checklist** Choose a department and check off what you have completed, and it shows right away whether you meet the requirements and how far along you are.
+- **Campus route finder** Choose the starting building and the destination on the map to see arrows for the direction, the estimated walking time and the straight-line distance.
+- **Live click game and AI chatbot** In Click Battle, a game between divisions with a fever time, every click updates the score on every visitor's screen right away. The academic chatbot opens from the bottom right of every page and streams its answers (SSE).
+
+</div>
+
+## Architecture
+
+<Diagram {...suwonArch} />
+
+| Part | Details |
+| --- | --- |
+| Screens | React and Vite SPA (deployed to Cloudflare Pages) |
+| Server | Spring Boot 3 (separate repository, Docker on my home server) — walking time lookup (REST), click counts and live scores (STOMP WebSocket), chatbot streaming (SSE) |
+| Data | MySQL and Spring Data JPA — total clicks of each division (walking times are in a table in server memory) |
+| Live connection | The first score comes over REST and every change after that over WebSocket. If the connection drops, it tries again every 5 seconds. |
+
+### Data Model
+
+The DB (MySQL) has just one table (`click_table`), for the click game, because its scores must survive a server restart and look the same to every visitor. Departments, professors, graduation requirements and building coordinates rarely change, so they are static data in the frontend. The walking times between 25 campus buildings are in server memory. The chatbot answers each request directly, without sign-in or saved conversations.
+
+<Schema {...suwonSchema} />
+
+## My Role
+
+<div class="role-list">
+
+- Built the **graduation checklist**, the **campus route finder** and the **live click game** (score sync over STOMP, automatic reconnection, fever time) in React, along with the shared layout for the five department pages and the data for two departments (Information and Communication, Information Security)
+- Built the **AI chatbot window** that opens on every page (live SSE output, retry after a failure), and made the first load smaller with code splitting by page (`React.lazy`) and lazy loading of images before deploying the site
+- After the hackathon, **took over the Spring Boot server** and changed the chatbot to **live SSE streaming** through OpenRouter. In the click game, scores now survive a restart, simultaneous clicks are all counted and there is a **request limit for each WebSocket session**. I also added **13 JUnit 5 tests** and OpenAPI docs
+
+</div>
+
+<p class="role-peer"><strong>Work by teammates</strong> — The home page and the pages of the three divisions, the data for the other three departments and the professors, the top navigation and responsive polish, the first chatbot call and its typing effect, and the first Spring Boot server (walking times, click counts and live scores).</p>
+
+## Case 1 · A responsive SVG map and wrong walking times in the route finder
+
+- **Coordinates** The clickable areas of 25 buildings and the arrows had to sit on top of a campus map image. But the image has a different size on every PC and phone, so clicks missed the buildings. I placed an SVG with the size of the original map (`viewBox`) over the image, which keeps the coordinates in proportion at any screen width. Small buildings were hard to tap on phones, so the map also looks for the building closest to where you touch.
+- **Split roles** At first the browser also estimated the walking time from the straight-line distance between two buildings. That ignored hills and real footpaths, and even when the server could not be reached, the made-up time looked like a normal result. I kept only the straight-line distance in the browser and show walking times only from the server API. If the request fails, the page shows an error message instead of a false number.
+
+## Case 2 · Streaming chatbot answers (SSE) from the server to the screen
+
+- **Problem** The server used to wait for the complete answer from the external LLM and send it all at once, and the frontend waited for the whole text. The longer the answer, the longer the chat window seemed frozen, sometimes for several seconds.
+- **Solution** `EventSource` cannot send `POST` requests, so the frontend uses `fetch` and `ReadableStream` and adds each piece of text to the speech bubble as it arrives. The server now passes on each piece as soon as the LLM sends it. If the connection breaks in the middle of an answer, an automatic retry could add the same answer twice. So the page keeps the text it has and only says that the connection was lost.
+- **Release order** To avoid breaking the live site, I first released a frontend that can handle both the old response and the new streaming response, and then switched the server. Tests cover slow responses and connections that break midway.

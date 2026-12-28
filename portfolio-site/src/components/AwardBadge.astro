@@ -1,0 +1,48 @@
+---
+// 수상한 프로젝트의 상 이름. 상장 그림이 있으면 눌러서 크게 볼 수 있다.
+import Icon from './Icon.astro';
+import { imageUrl } from '../lib/paths';
+import { findAward, type Project } from '../data/projects';
+import { inLang, langOf } from '../i18n';
+
+interface Props {
+  project: Project;
+}
+
+const lang = langOf(Astro);
+const project = inLang(Astro.props.project, lang);
+const award = inLang(findAward(project.key), lang);
+const t = inLang(
+  {
+    label: {
+      ko: `${award?.name} ${project.award} 상장 보기`,
+      en: `${project.award}, ${award?.name}: view certificate`,
+    },
+    title: { ko: '상장 크게 보기', en: 'View certificate' },
+  },
+  lang,
+);
+---
+
+{
+  project.award &&
+    (award ? (
+      <a
+        class="award-badge"
+        href={imageUrl(award.certificate)}
+        data-zoom
+        data-title={`${award.date.slice(0, 4)} ${award.name} · ${award.result}`}
+        data-caption={award.caption}
+        aria-label={t.label}
+        title={t.title}
+      >
+        <Icon name="award" size={15} />
+        {project.award}
+      </a>
+    ) : (
+      <span class="award-badge">
+        <Icon name="award" size={15} />
+        {project.award}
+      </span>
+    ))
+}

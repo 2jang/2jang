@@ -1,0 +1,31 @@
+---
+// 첫 화면의 마스코트. 누르면 말풍선으로 인사한다.
+import TalkingPicture from './TalkingPicture.astro';
+import { inLang, langOf } from '../i18n';
+import { imageUrl } from '../lib/paths';
+
+const t = inLang(
+  {
+    label: {
+      ko: '웃고 있는 보라색 컴퓨터. 누르면 인사합니다.',
+      en: 'A smiling purple computer. Press it and it says hello.',
+    },
+    phrases: {
+      ko: ['Hello, World!', '만나서 반가워요!', '좋은 하루 보내세요 ♡'],
+      en: ['Hello, World!', 'Nice to meet you!', 'Have a great day ♡'],
+    },
+  },
+  langOf(Astro),
+);
+
+const spark = 'M18 0C19 13 23 18 36 19 23 20 19 25 18 38 17 25 13 20 0 19 13 18 17 13 18 0Z';
+---
+
+<div class="hero-art">
+  <div class="glow" aria-hidden="true"></div>
+  <TalkingPicture label={t.label} phrases={t.phrases}>
+    <img src={imageUrl('/art/mascot.webp')} width="1120" height="896" alt="" fetchpriority="high" />
+  </TalkingPicture>
+  <svg class="spark spark-left" viewBox="0 0 36 38" aria-hidden="true"><path d={spark}></path></svg>
+  <svg class="spark spark-right" viewBox="0 0 36 38" aria-hidden="true"><path d={spark}></path></svg>
+</div>

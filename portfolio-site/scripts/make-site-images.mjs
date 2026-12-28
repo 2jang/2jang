@@ -1,4 +1,4 @@
-// 파비콘(public/favicon.ico)과 링크 미리보기 그림(public/og-image.png)을 만든다.
+// 파비콘(public/favicon.ico)과 링크 미리보기 그림(public/og-image.png, 영어 페이지는 og-image-en.png)을 만든다.
 //
 //   npm run build
 //   node scripts/make-site-images.mjs
@@ -68,16 +68,22 @@ const heroOnly = `
   .topbar, .skip-link, .hero-actions, main > section:not(.hero), .footer { display: none !important; }
   html, body, main, .hero { height: 100%; }
   html, body { overflow: hidden; }
-  .hero-inner { height: 100%; min-height: 0; grid-template-columns: 1.08fr 0.92fr; }
-  .hero-copy { padding: 0; }
+  .hero-inner { height: 100%; padding-block: 0; }
+`;
+
+// 배너는 낮고 넓어서 소개 글을 빼고 제목과 그림만 남긴다. 소개 글은 README 본문에 적는다.
+const bannerOnly = `${heroOnly}
+  .hero-intro { display: none !important; }
+  .hero h1 { margin-bottom: 0; }
+  .hero-art { width: 21rem; margin-inline: auto; }
 `;
 
 // 화면을 작게 놓고 두 배로 찍은 뒤 줄인다. 글자가 사이트보다 조금 크게 나온다.
 const shots = {
-  // 링크 미리보기 그림. 소개 글은 줄 길이가 비슷하게 나뉘게 한다. 1000x525 화면 → 1200x630
-  share: { view: [1000, 525], size: [1200, 630], style: `${heroOnly} .hero-intro { text-wrap: balance; }` },
-  // 프로필 README 배너. 소개 글은 README 본문에 적으므로 제목만 남긴다. 1000x300 화면 → 1200x360
-  banner: { view: [1000, 300], size: [1200, 360], style: `${heroOnly} .hero-intro { display: none !important; }` },
+  // 링크 미리보기 그림. 800x420 화면 → 1200x630
+  share: { view: [800, 420], size: [1200, 630], style: heroOnly },
+  // 프로필 README 배너. 1000x300 화면 → 1200x360
+  banner: { view: [1000, 300], size: [1200, 360], style: bannerOnly },
 };
 
 const types = {
@@ -119,13 +125,13 @@ function run(command, args) {
   });
 }
 
-/** 빌드된 메인 페이지의 첫 화면을 찍어 file 에 저장한다. */
-async function captureHero(name, file) {
+/** 빌드된 메인 페이지(영어는 en/index.html)의 첫 화면을 찍어 file 에 저장한다. */
+async function captureHero(name, file, source = 'index.html') {
   const shotSpec = shots[name];
   const label = path.basename(file);
-  const indexFile = path.join(distDir, 'index.html');
+  const indexFile = path.join(distDir, source);
   if (!fs.existsSync(indexFile)) {
-    console.log(`${label}  건너뜀: dist/index.html 이 없습니다. 먼저 npm run build 를 실행하세요.`);
+    console.log(`${label}  건너뜀: dist/${source} 이 없습니다. 먼저 npm run build 를 실행하세요.`);
     return;
   }
   const browser = findBrowser();
@@ -185,7 +191,8 @@ async function captureHero(name, file) {
     const meta = await sharp(shot).metadata();
     await sharp(shot)
       .resize(width, height, { fit: 'cover', position: 'left top' })
-      .png({ compressionLevel: 9, palette: false })
+      // 색을 256개로 줄인다. 눈으로는 차이가 보이지 않고 파일은 3분의 1로 준다.
+      .png({ palette: true, quality: 100, dither: 1 })
       .toFile(file);
     console.log(
       `${label}  ${width}x${height}  ${Math.round(fs.statSync(file).size / 1024)}KB  (찍은 크기 ${meta.width}x${meta.height})`,
@@ -204,4 +211,5 @@ if (bannerArg) {
 } else {
   await makeFavicon();
   await captureHero('share', path.join(publicDir, 'og-image.png'));
+  await captureHero('share', path.join(publicDir, 'og-image-en.png'), 'en/index.html');
 }

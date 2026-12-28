@@ -1,0 +1,94 @@
+---
+layout: ../../../layouts/Project.astro
+project: timetable
+lead: "A web service for University of Suwon students. Enter the courses you have taken and your preferences, and it calculates the credits you still need to graduate and builds timetables that fit. I redesigned the DB tables to match the real course catalog, loaded the data and deployed the server. After the hackathon I removed repeated queries (N+1) from the recommendation API, fixed a department matching bug and wrote tests."
+meta:
+  - label: Type
+    value: "2026 University of Suwon Vibe Coding Hackathon · Excellence Award"
+  - label: Period
+    value: "May 2026, then improved on my own"
+  - label: Role
+    value: "Backend"
+  - label: Quality
+    value: "Tests with pytest"
+stack:
+  - FastAPI
+  - SQLAlchemy
+  - Alembic
+  - MySQL
+  - pytest
+---
+
+import Diagram from '../../../components/Diagram.astro';
+import SchemaSwitch from '../../../components/SchemaSwitch.astro';
+import { timetableArch } from '../../../data/diagrams';
+import { timetableSchema, timetableSchemaFull } from '../../../data/schemas';
+
+## Overview
+
+With existing timetable apps, students have to search for each course and add it themselves. The apps do not take into account the graduation requirements for a student's year and department (required major courses, general education areas) or the time it takes to walk between buildings for back-to-back classes. So before every course registration, students had to go back and forth between the academic handbook and their timetable and work it out by hand.
+
+This web service uses the real course catalog of the University of Suwon, the graduation requirements of each department and the walking times between campus buildings. In one place, it calculates missing credits, suggests timetables that fit your days off, preferred hours and back-to-back classes, and finds empty classrooms. It won the Excellence Award at the 2026 University of Suwon Vibe Coding Hackathon.
+
+## Key Features
+
+<div class="feature-grid">
+
+- **Transcripts and graduation requirements** Sign up with an ID, student number and department, or try it without signing in. It calculates your missing credits from your transcript for each semester (it can also read a screenshot), a checklist of required courses and your progress in each general education area.
+- **Preferences and suggested timetables** Choose the earliest class time, days off, whether you prefer back-to-back classes, target credits and general education courses you like. It builds several timetables that fit and compares them by score, gaps and walking distance.
+- **What was missing, and trying again** If it cannot reach the target credits, it tells you which condition left too few courses. You can include courses from other departments or relax a condition and get new suggestions.
+- **Walking routes and empty classrooms** Shows the shortest walking time between back-to-back classes, nearby empty classrooms during a gap, and empty classrooms for the whole week by building, day and period.
+- **Saving timetables and downloading images** Save the suggestions you like, set one as your main timetable and download the week as an image (PNG).
+- **Course reviews, academic calendar and countdowns** Write and read course reviews, which are accepted only for a course and professor in the real catalog, and keep university dates and personal countdowns in one place.
+
+</div>
+
+## Architecture
+
+<Diagram {...timetableArch} />
+
+| Part | Details |
+| --- | --- |
+| Screens | HTML and JavaScript frontend (GitHub Pages during the hackathon, now Cloudflare Pages) |
+| Server | REST API with FastAPI and SQLAlchemy |
+| Data | MySQL, with schema migrations in Alembic |
+| Deployment | Campus team server and a `cloudflared` tunnel during the hackathon, now a demo on my home server (Docker) |
+
+### Data Model
+
+The simple view below shows only the main tables for looking up and recommending courses, and the detailed view shows all of them. Courses (`Course`) have one row per section, and their days, periods and rooms are in `CourseSchedule`.
+
+<SchemaSwitch
+  simple={timetableSchema}
+  full={timetableSchemaFull}
+/>
+
+## My Role
+
+<div class="role-list">
+
+- **Redesigned the course table with one row per section** to match the real course catalog, managed schema changes with Alembic, and wrote a parser for schedules that mix several classrooms and Saturday e-learning and a script that loads the initial data
+- Built the APIs for sign-up and sign-in, colleges and departments, walking times between campus buildings, **empty classrooms for the week**, and **course reviews**, which check that the course is really offered
+- Moved course history, which was stored only in the browser and so was missing from the graduation calculation, to the server DB, and stopped other sections of the same course from being suggested twice
+- After the hackathon, **replaced repeated queries (N+1) with batch loading** in the recommendation and empty classroom APIs, **fixed a department matching bug** that mixed up similar names, and wrote **`pytest` tests**
+- Connected the frontend to the main APIs, wrote the deployment script for the campus team server (`cloudflared` tunnel), and now run a demo on my home server (Docker)
+
+</div>
+
+<p class="role-peer"><strong>Work by teammates</strong> — The basic server structure and JWT authentication, the first version of the recommendation algorithm, the APIs for graduation credits, checklists, prerequisites and single empty classrooms, the classification of general education areas, and most of the frontend.</p>
+
+## Case 1 · Redesigning the tables around class sections to match the real course catalog
+
+- **Problem** The first course table stored each course in a single row and allowed only daytime classes on weekdays. The real catalog of the University of Suwon has several sections of one course, Saturday e-learning, evening classes and classes that change rooms from day to day, so the data could not be loaded.
+- **Solution** I changed the course table (`Course`) from one row per course to **one row per section** with a composite unique constraint on `(subject_code, division)`, and moved days, periods and rooms to a separate table (`CourseSchedule`). The schema is managed with **Alembic migrations** instead of automatic creation (`create_all`), so it is the same in every environment.
+- **Result** I wrote a loading script that can also parse schedules with a different room for each day or with Saturday e-learning, and loaded every course and section of the semester.
+
+## Case 2 · Removing repeated queries (N+1) and fixing department matching
+
+- **Background** We built the first version of the recommendations and searches quickly with AI coding tools, and on screen everything seemed to work. After the hackathon I looked at the SQL queries it actually ran and at the suggestions for each department, and fixed two problems.
+- **N+1 queries** The code looked up the schedule table (`CourseSchedule`) separately for every candidate course, so each recommendation ran a large number of `SELECT` queries. I used SQLAlchemy's `selectinload` to load the schedules of all candidates at once. The empty classroom API, which ran a query for every room and period, now loads whole tables at once as well.
+- **Department matching** Department names were compared only by whether one contained the other, so "Management" also brought in courses from "Hotel Management" and "Tourism Management", and "Data Science" from "AI Data Science". I compared all department names in the catalog to find the wrong matches, and made the code check first which college, division and major a department belongs to, so that courses from other departments no longer get mixed in.
+
+## Retrospective
+
+AI coding tools helped us finish an award-winning project within a short hackathon. But the screens alone did not show that every recommendation ran unnecessary repeated queries, or that departments with similar names were mixed up. I learned that the faster we build, the more important it is for a person to check the actual queries against the real data.

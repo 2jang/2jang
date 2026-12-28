@@ -3,6 +3,7 @@
 import Icon from './Icon.astro';
 import { imageUrl } from '../lib/paths';
 import type { Award, RepoLink, DemoLink } from '../data/projects';
+import { inLang, langOf } from '../i18n';
 
 interface Props {
   repos?: RepoLink[];
@@ -15,14 +16,34 @@ interface Props {
   plain?: boolean;
 }
 
-const { repos = [], demo, apiDocs, award, plain = false } = Astro.props;
+const lang = langOf(Astro);
+const { repos = [], demo, apiDocs, award, plain = false } = inLang(Astro.props, lang);
+const t = inLang(
+  {
+    open: { ko: '서비스 열기', en: 'Open service' },
+    docs: { ko: 'API 문서', en: 'API docs' },
+    docsTitle: {
+      ko: '서버 API의 주소와 요청·응답 형식을 보여 주는 문서입니다.',
+      en: 'Shows the addresses and the request and response formats of the server API.',
+    },
+    repo: { ko: '저장소', en: 'repository' },
+    certificate: { ko: '상장 보기', en: 'View certificate' },
+    certificateOf: {
+      ko: `${award?.name} ${award?.result} 상장 보기`,
+      en: `View certificate: ${award?.name}, ${award?.result}`,
+    },
+  },
+  lang,
+);
 const showDemo = demo && demo.up;
 const certTitle = award ? `${award.date.slice(0, 4)} ${award.name} · ${award.result}` : undefined;
+const secondary = plain ? undefined : 'button secondary';
+const iconSize = plain ? 16 : 19;
 // 상세 페이지: 저장소가 하나뿐이고 통합 저장소면 'GitHub 저장소'라고 적는다.
 // 메인 카드와 상세 페이지 모두 분리형 저장소는 'GitHub (백엔드)' · 'GitHub (프론트)'로 통일한다.
 const repoLabel = (label: string) => {
   if (plain) return label;
-  return label === 'GitHub' ? 'GitHub 저장소' : label;
+  return label === 'GitHub' ? `GitHub ${t.repo}` : label;
 };
 ---
 
@@ -31,51 +52,51 @@ const repoLabel = (label: string) => {
     <div class={plain ? 'card-links' : 'detail-links'}>
       {showDemo && (
         <a
-          class={plain ? undefined : 'detail-repository is-demo'}
+          class={plain ? undefined : 'button primary'}
           href={demo.url}
           target="_blank"
           rel="noopener"
           title={demo.note}
         >
-          <Icon name="external" size={plain ? 14 : 16} />
-          서비스 열기
+          <Icon name="external" size={iconSize} />
+          {t.open}
         </a>
       )}
       {apiDocs && (
         <a
-          class={plain ? undefined : 'detail-repository'}
+          class={secondary}
           href={apiDocs}
           target="_blank"
           rel="noopener"
-          title="서버 API의 주소와 요청·응답 형식을 보여 주는 문서입니다."
+          title={t.docsTitle}
         >
-          <Icon name="code" size={plain ? 14 : 16} />
-          API 문서
+          <Icon name="code" size={iconSize} />
+          {t.docs}
         </a>
       )}
       {repos.map((repo) => (
         <a
-          class={plain ? undefined : 'detail-repository'}
+          class={secondary}
           href={repo.url}
           target="_blank"
           rel="noopener"
-          aria-label={plain ? `${repo.label} 저장소` : undefined}
+          aria-label={plain ? `${repo.label} ${t.repo}` : undefined}
         >
-          <Icon name="github" size={plain ? 14 : 16} />
+          <Icon name="github" size={iconSize} />
           {repoLabel(repo.label)}
         </a>
       ))}
       {award && (
         <a
-          class={plain ? undefined : 'detail-repository'}
+          class={secondary}
           href={imageUrl(award.certificate)}
           data-zoom
           data-title={certTitle}
           data-caption={award.caption}
-          aria-label={`${award.name} ${award.result} 상장 보기`}
+          aria-label={t.certificateOf}
         >
-          <Icon name="award" size={plain ? 14 : 16} />
-          상장 보기
+          <Icon name="award" size={iconSize} />
+          {t.certificate}
         </a>
       )}
     </div>

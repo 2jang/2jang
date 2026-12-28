@@ -1,0 +1,75 @@
+---
+layout: ../../../layouts/Project.astro
+project: hwaseong-dashboard
+lead: "A transport policy dashboard that divides the city of Hwaseong into 786 one-kilometer cells to find areas short on buses, and estimates the effect of new stops, on-demand buses (Ttokbus) and extra service in advance. I led a team of five and built the simulation, recommendation and admin APIs. I kept regular queries running under heavy AI traffic with async calls and a concurrency limit, and added a check that catches wrong numbers in AI reports."
+meta:
+  - label: Type
+    value: "2026 AI Hwaseong Challenge, University Student Solution Day (transportation) · reached the second preliminary round"
+  - label: Period · Team
+    value: "Aug 7–29, 2026 · 5 people"
+  - label: Role
+    value: "Team lead · Backend"
+stack:
+  - FastAPI
+  - pandas · scikit-learn
+  - PostgreSQL · PostGIS (optional)
+  - Docker Compose
+  - Caddy
+  - AWS EC2
+  - GitHub Actions
+  - Vanilla JavaScript
+---
+
+import Diagram from '../../../components/Diagram.astro';
+import { hwaseongArch } from '../../../data/diagrams';
+
+## Overview
+
+With only complaints and written reports to go by, it is hard to compare where a new stop or extra service would help most within a fixed budget. With this web dashboard, transport planners at city hall can see the areas short on buses on a map and try out measures themselves. One screen shows everything from the expected cost and the drop in underserved areas to a review report in the official document format.
+
+Hwaseong has a wide gap between its new towns and its outskirts. Areas without buses leave no transit card records, so we also estimated their hidden demand from the resident population. Together with supply metrics based on the number of buses and the distance to stops, the dashboard compares the imbalance between demand and supply in all 786 cells, for weekdays and weekends and for four times of day.
+
+## Key Features
+
+<div class="feature-grid">
+
+- **Map of underserved areas and quadrants** Compares the 786 cells on maps of shortage, demand, supply and foot traffic, on a scatter plot with four supply and demand quadrants, and in a summary table of 29 towns and neighborhoods.
+- **Cells, routes and priorities** Zooms into a cell with the Kakao map behind it, and shows how many people get on and off at nearby stops by time of day, the bus routes, and the priority and suggested measures for each cell.
+- **Policy simulation and suggested placements** When you place a new stop, an on-demand bus or extra service on the map, it immediately calculates the expected cost and the drop in underserved areas. It also suggests the most effective spots within the budget.
+- **Comparing and sharing scenarios** Saves plans, compares the cost and effect of two of them side by side, and exports or imports them as a share link or a JSON file.
+- **AI review report and AI assistant** Drafts a report in the official document format (for the Hangul word processor or Excel) and warns you when a number differs from the source data. In the chat panel on the right, you can ask about the metrics or change the time of day and the map layer.
+- **Admin console and offline mode** Admins adjust weights and thresholds and load new CSV data after a format check. Even when the server is down, you can browse with saved data.
+
+</div>
+
+## Architecture
+
+The metrics for each cell are calculated in advance from public data (JSON files). The FastAPI server loads them into memory at startup and answers queries directly. A setting makes it read from PostgreSQL (PostGIS) instead. During the competition it was deployed to AWS EC2 and Cloudflare Pages, and the demo now runs on my home server (Docker).
+
+<Diagram {...hwaseongArch} />
+
+## My Role
+
+<div class="role-list">
+
+- Built the APIs for cells, priorities, routes, simulation, suggestions, reports and sharing scenarios, and the **admin API and admin screens**
+- Built the simulation that calculates how new stops and extra service reduce underserved areas and the logic that suggests placements within a budget, and made them respond faster by recalculating only the cells within the affected radius instead of the whole grid
+- Made external AI calls asynchronous (`async def`) and **limited them to six at a time** so that regular query APIs keep running under heavy AI traffic, and added live streaming (SSE) of chatbot answers
+- Built a **number check** that compares the costs and distances in AI report drafts with the source data and shows a warning if they differ
+- Built **data updates with rollback**: new CSV data goes through a format check first, and a failed update returns to the previous files
+- Improved the DB schema for the PostgreSQL mode, and **closed a way for the admin token to leak** by allowing requests only to approved API server addresses
+- Set up Docker and GitHub Actions so that a release goes out only after the tests pass and the new container and external access have been checked, and wrote integration and API tests
+
+</div>
+
+<p class="role-peer"><strong>Work by teammates</strong> — Collecting public data and joining it to the grid, separating weekdays from weekends and adjusting demand, the dashboard UI design, saving and comparing scenarios in the browser, the official report format and the Hangul and Excel export, switching to a backup model when an AI service fails, the test workflow, Caddy and the first SSH deployment, the Cloudflare Pages deployment, and the offline mode.</p>
+
+## Case · Regular queries that froze when AI requests piled up
+
+- **Problem** Calls to an external AI service, for example to write a report, take 10 to 40 seconds. They were written as synchronous functions (`def`), so each one held a server worker thread while it waited. When several AI requests overlapped, even the regular map and metric queries, which only read values from memory, stopped responding.
+- **Solution** I first tried limiting the number of requests per IP address. But where people share the same Wi-Fi, such as the judging venue, that would also block everyone else on the same IP. So I made the AI calls asynchronous (`async def`) so that they no longer hold a worker thread, and replaced the IP limit with a semaphore (`asyncio.Semaphore`) that runs at most six AI requests at a time. Any further request waits up to 25 seconds for its turn.
+- **Result** Chatbot answers now appear on screen as they are written (SSE) instead of after the whole text is complete. Even with six AI requests running at the same time, regular query APIs responded within **`0.1 seconds`**.
+
+## Retrospective
+
+To finish within the competition, we kept the server's metrics in process memory and local files and ran a single worker. Running several servers would mean moving the data store and the recalculation queue out of the process. The project now runs on my home server as a permanent demo.

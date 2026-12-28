@@ -1,197 +1,224 @@
 ---
 import Base from '../layouts/Base.astro';
+import CopyEmail from '../components/CopyEmail.astro';
 import Icon from '../components/Icon.astro';
 import Lightbox from '../components/Lightbox.astro';
+import Mascot from '../components/Mascot.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { imageUrl } from '../lib/paths';
-import { mainProjects, subProjects, awards, skills, profile, findProject } from '../data/projects';
+import TechLogo from '../components/TechLogo.astro';
+import Title from '../components/Title.astro';
+import { mainProjects, subProjects, mainTech, awards, skills, profile, findProject } from '../data/projects';
+import { inLang, langOf, pageUrl } from '../i18n';
 
-const base = import.meta.env.BASE_URL;
-const pad = (count: number) => String(count).padStart(2, '0');
+const lang = langOf(Astro);
+const home = pageUrl(lang);
+const { name, role } = inLang(profile, lang);
+const t = inLang(
+  {
+    title: { ko: `${name} · 백엔드 개발자 포트폴리오`, en: `${name} · Backend Developer Portfolio` },
+    description: {
+      ko: `백엔드 개발자 ${name}의 포트폴리오입니다. 동구라미(Spring Boot), 화성시 교통 대시보드, Privacy Lens, WashCall에서 맡은 API 서버 개발과 DB 설계, 보안 점검, 배포·운영 경험을 소개합니다.`,
+      en: `Portfolio of backend developer ${name}: API servers, database design, security checks, deployment and operations in Donggurami (Spring Boot), the Hwaseong Transit Dashboard, Privacy Lens and WashCall.`,
+    },
+    viewProjects: { ko: '대표 프로젝트 보기', en: 'View projects' },
+    github: { ko: 'GitHub 프로필', en: 'GitHub profile' },
+    others: { ko: '그 밖의 프로젝트', en: 'Other projects' },
+    layout: { ko: '프로젝트 보기 방식', en: 'Project layout' },
+    grid: { ko: '격자 보기', en: 'Grid view' },
+    list: { ko: '목록 보기', en: 'List view' },
+    bio: {
+      ko: [
+        'Java(Spring Boot)와 Python(FastAPI)으로 API 서버를 개발하고 DB를 설계하며, 기존 운영 서버를 넘겨받아 유지보수하거나 직접 배포해 실제 서비스를 운영해 봤습니다.',
+        '정보보호 전공을 살려 인증이나 개인정보 보안에 허술한 곳이 없는지 살피고 보완합니다.',
+        'React와 JavaScript로 프론트엔드도 직접 해 봐서, 동료가 일하는 흐름을 알고 함께 맞춰 가며 개발합니다.',
+        '문제가 생기면 로그로 원인을 찾고, 같은 문제가 다시 생기지 않도록 테스트 코드를 작성합니다.',
+        '여러 프로젝트에서 팀장과 백엔드를 맡아 팀원들과 의논하며 서비스를 끝까지 완성했습니다.',
+      ],
+      en: [
+        'I build API servers with Java (Spring Boot) and Python (FastAPI) and design their databases. I have taken over and maintained a server that was already in use, and I have deployed and run live services myself.',
+        'I majored in information security, so I check authentication and the handling of personal data for weak spots and fix them.',
+        'I have also built frontends with React and JavaScript, so I understand how my teammates work and can fit my work to theirs.',
+        'When something breaks, I find the cause in the logs and write tests so that it does not happen again.',
+        'In several projects I was both team lead and backend developer, and worked with my teammates until the service was finished.',
+      ],
+    },
+    viewResume: { ko: '이력서 보기', en: 'View résumé' },
+    toolNote: {
+      ko: 'AI 코딩 도구(Claude Code)를 쓸 때도 구조와 기준은 먼저 정하고, 만들어진 코드는 읽고 테스트한 뒤 반영합니다.',
+      en: 'When I use an AI coding tool (Claude Code), I decide the structure and the standards first, and I read and test the code it writes before I use it.',
+    },
+  },
+  lang,
+);
 ---
 
 <Base
-  title={`${profile.name} · 백엔드 개발자 포트폴리오`}
-  description="백엔드 개발자 조현우의 포트폴리오입니다. 동구라미(Spring Boot), 화성시 교통 대시보드, Privacy Lens, WashCall에서 맡은 API 서버 개발과 DB 설계, 보안 점검, 배포·운영 경험을 소개합니다."
+  title={t.title}
+  description={t.description}
+  current="home"
+  contact
 >
-  <section class="hero" aria-labelledby="intro-title">
+  <section id="home" class="hero" aria-labelledby="intro-title">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow"><span class="intro-line" aria-hidden="true"></span>ENGINEERING PORTFOLIO</p>
+        <p class="hero-eyebrow">Engineering Portfolio</p>
         <h1 id="intro-title" lang="en">Backend<br />Developer<span aria-hidden="true">.</span></h1>
         <div class="hero-intro">
-          <p>안녕하세요, {profile.role} <strong>{profile.name}</strong>입니다.</p>
-          <p>
-            Java(Spring Boot)와 Python(FastAPI)으로 API 서버를 개발하고 DB를 설계하며, <span class="nowrap">보안 점검부터</span> 배포 자동화와 실제 서비스 <span class="nowrap">운영까지</span> 직접 해 봤습니다.
-          </p>
+          {
+            lang === 'ko' ? (
+              <>
+                <p>안녕하세요, {role} <strong>{name}</strong>입니다.</p>
+                <p>
+                  Java(Spring Boot)와 Python(FastAPI)으로 API 서버를 개발하고 DB를 설계하며, <span class="nowrap">보안 점검부터</span> 배포 자동화와 실제 서비스 <span class="nowrap">운영까지</span> 직접 해 봤습니다.
+                </p>
+              </>
+            ) : (
+              <>
+                <p>Hi, I’m <strong>{name}</strong>, a {role}.</p>
+                <p>
+                  I build API servers and design databases with Java (Spring Boot) and Python (FastAPI). I have also handled security checks, automated deployment and running live services.
+                </p>
+              </>
+            )
+          }
         </div>
         <div class="hero-actions">
-          <a class="button primary" href="#projects"><Icon name="layers" size={17} />대표 프로젝트 보기</a>
+          <a class="button primary" href="#projects"><Icon name="folder" size={20} />{t.viewProjects}</a>
           <a class="button secondary" href={profile.github} target="_blank" rel="noopener">
-            <Icon name="github" size={17} />GitHub 프로필
+            <Icon name="github" size={20} />{t.github}
           </a>
-          <button
-            class="button secondary copy-email"
-            type="button"
-            data-copy-email={profile.email}
-            title={`${profile.email} 복사`}
-          >
-            <span class="when-idle"><Icon name="mail" size={17} /></span>
-            <span class="when-copied"><Icon name="check" size={17} /></span>
-            <span data-copy-label>이메일 복사</span>
+          <CopyEmail />
+        </div>
+      </div>
+      <Mascot />
+    </div>
+  </section>
+
+  <section class="tech-strip" aria-labelledby="tech-title">
+    <div class="wrap tech-strip-inner">
+      <h2 id="tech-title" lang="en">Core Skills</h2>
+      <ul>
+        {
+          mainTech.map((tech) => (
+            <li>
+              <TechLogo name={tech.logo} />
+              {tech.name}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects" class="wrap block" aria-labelledby="projects-title">
+    <div class="section-title">
+      <Title id="projects-title" en="Selected Projects" ko="대표 프로젝트" />
+      <div class="section-tools">
+        <a class="text-link" href="#more">{t.others} <b>{subProjects.length}</b></a>
+        <div class="view-options" role="group" aria-label={t.layout}>
+          <button type="button" data-layout-option="grid" aria-pressed="true" aria-label={t.grid} title={t.grid}>
+            <Icon name="grid" size={19} />
+          </button>
+          <button type="button" data-layout-option="list" aria-pressed="false" aria-label={t.list} title={t.list}>
+            <Icon name="list" size={19} />
           </button>
         </div>
       </div>
-      <div class="system-art" aria-hidden="true">
-        <div class="drawing-field"></div>
-        <img
-          class="server-art"
-          src={imageUrl('/art/server-stack.webp')}
-          width="1100"
-          height="820"
-          alt=""
-          fetchpriority="high"
-        />
-        <div class="drawing-label label-top"><span class="leader"></span>COMPUTE</div>
-        <div class="drawing-label label-bottom">STORAGE<span class="leader"></span></div>
-        <div class="drawing-caption"><span class="axis-symbol">⌖</span> SYSTEM ARCHITECTURE</div>
-      </div>
+    </div>
+    <div class="work">
+      {mainProjects.map((project) => <ProjectCard project={project} />)}
     </div>
   </section>
 
-  <section id="about" class="about-section section-space" aria-labelledby="about-title">
-    <div class="wrap about-grid">
-      <div class="about-intro">
-        <p class="eyebrow"><span class="slash" aria-hidden="true">//</span> ABOUT ME</p>
-        <h2 id="about-title">개발자 {profile.name}</h2>
-        <p>
-          Java(Spring Boot)와 Python(FastAPI)으로 API 서버를 개발하고 DB를 설계하며, 기존 운영 서버를 넘겨받아
-          유지보수하거나 직접 배포해 실제 서비스를 운영해 봤습니다.
-        </p>
-        <p>정보보호 전공을 살려 인증이나 개인정보 보안에 허술한 곳이 없는지 살피고 보완합니다.</p>
-        <p>React와 JavaScript로 프론트엔드도 직접 해 봐서, 동료가 일하는 흐름을 알고 함께 맞춰 가며 개발합니다.</p>
-        <p>문제가 생기면 로그로 원인을 찾고, 같은 문제가 다시 생기지 않도록 테스트 코드를 작성합니다.</p>
-        <p>여러 프로젝트에서 팀장과 백엔드를 맡아 팀원들과 의논하며 서비스를 끝까지 완성했습니다.</p>
-        <div class="profile-links">
-          <a class="profile-link" href={profile.github} target="_blank" rel="noopener">
-            <Icon name="github" />github.com/{profile.handle}
-          </a>
-          <a class="profile-link" href={`mailto:${profile.email}`}>
-            <Icon name="mail" />{profile.email}
-          </a>
-        </div>
-      </div>
-      <div class="awards" id="awards">
-        <h3><Icon name="award" />수상 이력</h3>
-        {
-          awards.map((award) => {
-            const project = findProject(award.project);
-            return (
-              <a class="award-row" href={project ? `${base}${project.path}` : undefined}>
-                <time datetime={award.date.replace('.', '-')}>{award.date}</time>
-                <span>
-                  <strong>{award.name}</strong>
-                  <small>
-                    {project?.title} · {award.role}
-                  </small>
-                </span>
-                <b>{award.result}</b>
-              </a>
-            );
-          })
-        }
-      </div>
+  <section id="more" class="wrap block is-lined" aria-labelledby="more-title">
+    <div class="section-title">
+      <Title id="more-title" en="Other Projects" ko="그 밖의 프로젝트" />
+    </div>
+    <div class="work">
+      {subProjects.map((project) => <ProjectCard project={project} lazy />)}
     </div>
   </section>
 
-  <section id="stack" class="stack-section section-space" aria-labelledby="stack-title">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow"><span class="slash" aria-hidden="true">//</span> TOOLKIT</p>
-          <h2 id="stack-title">기술 스택</h2>
-        </div>
+  <section id="about" class="wrap block is-lined about" aria-labelledby="about-title">
+    <div>
+      <Title id="about-title" en="About Me" ko={`개발자 ${name}`} />
+      <div class="bio">
+        {t.bio.map((paragraph) => <p>{paragraph}</p>)}
       </div>
-      <div class="stack-grid">
-        {
-          skills.map((skill) => (
-            <article class="stack-item">
-              <Icon name={skill.icon} size={20} />
-              <div>
-                <h3>{skill.area}</h3>
-                <p>{skill.items.join(' · ')}</p>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-      <p class="tool-note">
-        AI 코딩 도구(Claude Code)를 쓸 때도 구조와 기준은 먼저 정하고, 만들어진 코드는 읽고 테스트한 뒤 반영합니다.
-      </p>
-    </div>
-  </section>
-
-  <section id="projects" class="projects-section section-space" aria-labelledby="projects-title">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow"><span class="slash" aria-hidden="true">//</span> SELECTED WORK</p>
-          <h2 id="projects-title">대표 프로젝트</h2>
-        </div>
-        <a class="archive-toggle" href="#more">
-          그 밖의 프로젝트<span class="count">{pad(subProjects.length)}</span><Icon name="grid" size={14} />
+      <div class="about-actions">
+        <a class="button secondary" href={`${home}resume/`}><Icon name="file" size={20} />{t.viewResume}</a>
+        <a class="button secondary" href={profile.github} target="_blank" rel="noopener">
+          <Icon name="github" size={20} />github.com/{profile.handle}
         </a>
       </div>
-      <div class="project-grid">
-        {mainProjects.map((project) => <ProjectCard project={project} />)}
-      </div>
+    </div>
+    <div class="awards" id="awards">
+      <Title as="h3" en="Awards" ko="수상 이력" />
+      {
+        inLang(awards, lang).map((award) => {
+          const project = inLang(findProject(award.project), lang);
+          return (
+            <a class="award-row" href={project ? `${home}${project.path}` : undefined}>
+              <time datetime={award.date.replace('.', '-')}>{award.date}</time>
+              <span>
+                <strong>{award.name}</strong>
+                <b>{award.result}</b>
+                <small>
+                  {project?.title} · {award.role}
+                </small>
+              </span>
+            </a>
+          );
+        })
+      }
     </div>
   </section>
 
-  <section id="more" class="more-section section-space" aria-labelledby="more-title">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow"><span class="slash" aria-hidden="true">//</span> MORE WORK</p>
-          <h2 id="more-title">그 밖의 프로젝트</h2>
-        </div>
-      </div>
-      <div class="project-grid">
-        {subProjects.map((project) => <ProjectCard project={project} lazy />)}
-      </div>
+  <section id="stack" class="wrap block is-lined" aria-labelledby="stack-title">
+    <div class="section-title">
+      <Title id="stack-title" en="Tech Stack" ko="기술 스택" />
     </div>
+    <div class="stack-grid">
+      {
+        inLang(skills, lang).map((skill) => (
+          <article class="stack-item">
+            <h3>
+              <Icon name={skill.icon} size={21} />
+              {skill.area}
+            </h3>
+            <ul class="tags">
+              {skill.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+    <p class="tool-note">{t.toolNote}</p>
   </section>
   <Lightbox />
 </Base>
 
 <script>
-  const copyButton = document.querySelector<HTMLButtonElement>('[data-copy-email]');
-  if (copyButton) {
-    const email = copyButton.dataset.copyEmail ?? '';
-    const label = copyButton.querySelector<HTMLElement>('[data-copy-label]');
-    let resetTimer: ReturnType<typeof setTimeout> | undefined;
+  // 프로젝트를 격자(표지와 설명)나 목록(한 줄 소개)으로 보여 준다. 고른 방식은 창을 닫을 때까지 기억해,
+  // 상세 페이지에서 돌아와도 그대로다. 저장한 값은 Base.astro 의 head 스크립트가 먼저 적용한다.
+  const root = document.documentElement;
+  const options = document.querySelectorAll<HTMLButtonElement>('[data-layout-option]');
 
-    copyButton.addEventListener('click', async () => {
+  const applyLayout = (layout: string) => {
+    root.dataset.layout = layout;
+    for (const option of options) option.setAttribute('aria-pressed', String(option.dataset.layoutOption === layout));
+  };
+  applyLayout(root.dataset.layout === 'list' ? 'list' : 'grid');
+
+  for (const option of options) {
+    option.addEventListener('click', () => {
+      const layout = option.dataset.layoutOption ?? 'grid';
+      applyLayout(layout);
       try {
-        await navigator.clipboard.writeText(email);
-      } catch {
-        const temp = document.createElement('textarea');
-        temp.value = email;
-        temp.style.position = 'fixed';
-        temp.style.opacity = '0';
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        temp.remove();
-      }
-
-      copyButton.classList.add('is-copied');
-      if (label) label.textContent = '복사 완료';
-      clearTimeout(resetTimer);
-      resetTimer = setTimeout(() => {
-        copyButton.classList.remove('is-copied');
-        if (label) label.textContent = '이메일 복사';
-      }, 2000);
+        sessionStorage.setItem('portfolio-layout', layout);
+      } catch {}
     });
   }
 </script>

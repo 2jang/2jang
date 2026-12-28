@@ -1,94 +1,62 @@
 ---
-// 프로젝트 카드의 표지 그림. 화면 사진을 브라우저 창이나 휴대폰 틀에 넣어 비스듬히 놓는다.
+// 프로젝트의 표지 그림. 화면 사진을 브라우저 창이나 휴대폰 틀에 넣어 놓는다.
+// 메인 페이지 카드와 상세 페이지 첫 화면이 함께 쓴다. 바탕색과 놓는 자리는 감싸는 쪽(.cover, .project-figure)이 정한다.
+// 카드에 마우스를 올리면 두 화면이 커지면서 양옆으로 벌어진다(global.css 의 --grow, --slide).
+// 상세 페이지에서는 단추 안에 들어가므로 div 대신 span 을 쓴다.
 import { imageUrl } from '../lib/paths';
 import type { Cover } from '../data/projects';
 
 interface Props {
   cover: Cover;
-  /** 화면 아래쪽에 있어 나중에 불러와도 되는 카드면 true */
+  /** 화면 아래쪽에 있어 나중에 불러와도 되면 true */
   lazy?: boolean;
 }
 
+interface Frame {
+  device: 'browser' | 'phone';
+  place: string;
+  src: string;
+}
+
+/** 뒤에 놓는 화면부터 차례로 */
+function framesOf(item: Cover): Frame[] {
+  switch (item.kind) {
+    case 'browsers':
+      return [
+        { device: 'browser', place: 'is-back', src: item.back },
+        { device: 'browser', place: 'is-front', src: item.front },
+      ];
+    case 'phones':
+      return [
+        { device: 'phone', place: 'is-left', src: item.left },
+        { device: 'phone', place: 'is-right', src: item.right },
+      ];
+    case 'browser-phone':
+      return [
+        { device: 'browser', place: 'is-main', src: item.browser },
+        { device: 'phone', place: 'is-side', src: item.phone },
+      ];
+    case 'browser':
+      return [{ device: 'browser', place: 'is-only', src: item.image }];
+  }
+}
+
 const { cover, lazy = false } = Astro.props;
-const loading = lazy ? 'lazy' : 'eager';
-const decoding = lazy ? 'async' : 'auto';
-const tint = 'tint' in cover && cover.tint ? `--card-tint:${cover.tint}` : undefined;
 ---
 
-{
-  cover.kind === 'browsers' && (
-    <div class:list={['project-art', tint ? 'art-pair' : 'art-map']} style={tint} aria-hidden="true">
-      <div class="browser-frame map-back">
-        <div class="browser-bar">
-          <i />
-          <i />
-          <i />
-        </div>
-        <img src={imageUrl(cover.back)} alt="" loading={loading} decoding={decoding} />
-      </div>
-      <div class="browser-frame map-front">
-        <div class="browser-bar">
-          <i />
-          <i />
-          <i />
-        </div>
-        <img src={imageUrl(cover.front)} alt="" loading={loading} decoding={decoding} />
-      </div>
-    </div>
-  )
-}
-{
-  cover.kind === 'phones' && (
-    <div class:list={['project-art', 'art-circle', tint && 'art-tinted']} style={tint} aria-hidden="true">
-      <div class="phone-frame circle-a">
-        <img src={imageUrl(cover.left)} alt="" loading={loading} decoding={decoding} />
-      </div>
-      <div class="phone-frame circle-b">
-        <img src={imageUrl(cover.right)} alt="" loading={loading} decoding={decoding} />
-      </div>
-    </div>
-  )
-}
-{
-  cover.kind === 'window-phone' && (
-    <div class="project-art art-privacy" aria-hidden="true">
-      <div class="privacy-window">
-        <img src={imageUrl(cover.window)} alt="" loading={loading} decoding={decoding} />
-      </div>
-      <div class="phone-frame privacy-phone">
-        <img src={imageUrl(cover.phone)} alt="" loading={loading} decoding={decoding} />
-      </div>
-    </div>
-  )
-}
-{
-  cover.kind === 'browser-phone' && (
-    <div class="project-art art-duo" style={tint} aria-hidden="true">
-      <div class="browser-frame">
-        <div class="browser-bar">
-          <i />
-          <i />
-          <i />
-        </div>
-        <img src={imageUrl(cover.browser)} alt="" loading={loading} decoding={decoding} />
-      </div>
-      <div class="phone-frame">
-        <img src={imageUrl(cover.phone)} alt="" loading={loading} decoding={decoding} />
-      </div>
-    </div>
-  )
-}
-{
-  cover.kind === 'browser' && (
-    <div class="project-art art-standard" style={tint} aria-hidden="true">
-      <div class="browser-frame">
-        <div class="browser-bar">
-          <i />
-          <i />
-          <i />
-        </div>
-        <img src={imageUrl(cover.image)} alt="" loading={loading} decoding={decoding} />
-      </div>
-    </div>
-  )
-}
+<span class="cover-art" aria-hidden="true">
+  {
+    framesOf(cover).map((frame) => (
+      <span class:list={[`${frame.device}-frame`, frame.place]}>
+        {frame.device === 'browser' && (
+          <span class="browser-bar">
+            <i />
+            <i />
+            <i />
+          </span>
+        )}
+        <img src={imageUrl(frame.src)} alt="" loading={lazy ? 'lazy' : 'eager'} decoding={lazy ? 'async' : 'auto'} />
+      </span>
+    ))
+  }
+</span>

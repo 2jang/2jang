@@ -1,0 +1,12 @@
+---
+// 대표 기술의 로고. 그림은 src/lib/tech-logos.ts 에 있다.
+import { techLogos, type TechLogoName } from '../lib/tech-logos';
+
+interface Props {
+  name: TechLogoName;
+}
+
+const { name } = Astro.props;
+---
+
+<svg class="tech-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false" set:html={techLogos[name]} />

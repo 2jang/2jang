@@ -1,0 +1,95 @@
+---
+layout: ../../../layouts/Project.astro
+project: privacy-lens
+lead: "A web service that finds personal data caught in the background of a photo, such as a shipping label, an ID card or a computer screen, and hides it before you share the photo. I built the gateway and job queue that spread requests across several analysis servers, and the server that masks the data. I deployed them on my home server and we demonstrated the service at a campus exhibition."
+meta:
+  - label: Type
+    value: "System Security Project course, Department of Information Security, University of Suwon (team of 4)"
+  - label: Period
+    value: "Sep – Dec 2026"
+  - label: Role
+    value: "Backend · Deployment"
+  - label: Quality
+    value: "pytest tests · GitHub Actions CI"
+stack:
+  - Python
+  - FastAPI
+  - asyncio · httpx
+  - PaddleOCR
+  - YOLO (PyTorch · ONNX)
+  - pytest
+  - GitHub Actions
+---
+
+import Diagram from '../../../components/Diagram.astro';
+import { privacyLensArch, privacyLensEngine } from '../../../data/diagrams';
+
+## Overview
+
+Everyday photos often catch personal data by accident: a student ID on a café table, a prescription on a desk, a shipping label behind something else. It is small and blurry, so it is hard for a person to find all of it. But hiding every number and letter in a photo would also cover shop signs and customer service numbers.
+
+Privacy Lens finds small documents in the corners of a photo, enlarges them and reads the text again. It also finds ID cards, bank cards, prescriptions, ID photos and license plates as objects when the text is too blurry to read, and uses the context to give each finding a risk level (`should be hidden` or `for reference`). Because the photos are sensitive, the original photo and the text read from it are handled only in memory and never written to disk. To make sure the hidden text cannot be restored, the area is first covered with the color around it and then blurred, and location data (EXIF) is removed from the image you get back.
+
+## Key Features
+
+<div class="feature-grid">
+
+- **Rereading small documents and finding personal data** Finds small documents in the corners, enlarges them and reads them again. It looks for text such as names, phone numbers, addresses, resident registration numbers and card numbers, and for ID photos, license plates, QR codes and location data.
+- **Risk levels and reasons from the context** Uses the text nearby to tell a personal phone number (`should be hidden`) from a customer service number (`for reference`), and suggests hiding the whole document if it shows several sensitive items or is a medical record or prescription.
+- **Editing areas and comparing the result** Move the areas it found, or add your own with a rectangle or a brush, and compare the original with the result using a slider before you save.
+- **Masking and removing location data** Blurs the selected areas or covers them in black, and removes all EXIF metadata from the image you download.
+- **Choice of judge model** Check quickly with the rules built into the server (regular expressions and nearby words), or choose an external AI model and compare its judgment.
+- **Job queue and distributed gateway** A single queue sends requests to several analysis servers, which can be added or removed while it is running. Your place in the queue and the current step are shown live (SSE).
+
+</div>
+
+## Architecture
+
+<Diagram {...privacyLensArch} />
+
+One OCR engine uses most of the CPU cores while it runs. I therefore designed the system to run only one engine per computer and to grow by connecting more computers behind the gateway.
+
+### Analysis Engine Steps
+
+<Diagram {...privacyLensEngine} />
+
+If the same photo arrives twice, both requests share the result of the analysis already in progress, and each engine handles requests one at a time, in order. During the analysis, the screen shows live (SSE) when each step begins: `read the text → enlarge and reread small documents → judge personal data in context → detect ID photos, license plates and QR codes`.
+
+## My Role
+
+<div class="role-list">
+
+- Compared recognition rates with EasyOCR and adopted **PaddleOCR for reading text**, and added the logic that judges personal data from the text nearby (written together with a teammate), the checks for QR codes, barcodes and location data (EXIF), and the object detection model
+- Built masking that **covers the area with the surrounding color before blurring it** and removes the metadata, because blurred text alone can still be guessed
+- Built the **gateway and job queue** that take requests in order and pass each one to a free analysis server, and the **live progress updates (SSE)**
+- Handled original photos, recognized text and API keys **only in memory** so that nothing stays on disk, and fixed a crash under simultaneous requests on Linux by keeping the OCR engine **on its own thread**
+- Integrated external AI judge models and made the server check that the text they quote was really read from the photo, and also set up GPU inference, connected the frontend to the API and added taking photos with the camera
+- Wrote **`pytest` tests**, deployed the service across a Linux home server (mini PC) and laptops, demonstrated it to visitors at a campus exhibition, and now run a permanent Docker demo
+
+</div>
+
+<p class="role-peer"><strong>Work by teammates</strong> — The UI design, the screens for editing and zooming, the dataset of made-up documents, training and running the detection models for documents, ID photos and license plates, the code for rereading enlarged documents, further rules (bank accounts, passwords, birth dates, health information and more), and the GitHub Actions CI setup.</p>
+
+## Case 1 · A server that froze or crashed under simultaneous requests
+
+- **First try** Reading one photo with OCR takes several seconds, and it ran directly on FastAPI's main event loop. During an analysis, even light requests, such as checking the place in the queue, had to wait. To prevent this, I moved the OCR work to a separate thread.
+- **Second try** With separate threads, several requests used the single OCR engine at the same time and caused errors, so I added a `Lock` and a job queue that let only one through at a time.
+- **Cause and fix** Even then, the server process on the Linux home server froze after a few requests in a row. I traced it to the default thread pool, which uses a different worker thread for each request: **it crashed when the thread running the inference was not the one that had created the PaddleOCR engine**. I made a dedicated thread pool with a single worker (`max_workers=1`), so everything from creating the engine to inference always runs on the same thread.
+- **Testing** With `pytest`, I confirmed that simultaneous requests are always handled in order on the same thread, and that the engine is restarted if inference fails.
+
+## Case 2 · One engine per computer, based on measurements
+
+- **Background** Handling one request at a time made people wait longer. To find out whether running several engines (1, 2 or 4) on one 8-core laptop would help, I measured throughput and memory use.
+- **Measured** A single OCR engine already used 98–100% of the CPU. With four engines, the number of high-resolution photos per minute rose by only **11%**, while the time to finish one photo grew from **7.2 to 23.9 seconds** because the engines had to share the CPU. Memory use reached **12.3 GB**, and some requests failed.
+- **Solution** Instead of adding engines on one computer, I designed the system so that **each computer runs a single engine, and a gateway server in front sends requests from one queue to the free engines on several computers**.
+- **Result** At the exhibition, the gateway ran on the mini PC, with GPU laptops and a desktop connected as analysis servers. This cut the time per photo to **3–5 seconds**, and the live demo for visitors ran smoothly.
+
+| Engines on one computer | Photos per minute | Time per photo | Peak memory |
+| --- | --- | --- | --- |
+| 1 | 8.2 | 7.2 s | 4.6 GB |
+| 2 | 9.0 (+10%) | 13.1 s | 7.6 GB |
+| 4 | 9.1 (+11%) | 23.9 s | 12.3 GB |
+
+## Retrospective
+
+The gateway keeps its job queue and engine list in memory. Running several gateways would mean moving that state to an external store such as Redis. At the exhibition we connected GPU laptops directly. Later I added a Docker setup so that the demo can also run permanently on a single home server (CPU).

@@ -1,6 +1,7 @@
 ---
 // 박스와 화살표로 된 구조도를 SVG로 그린다. 좌표는 src/data/diagrams.ts 에 있다.
 import type { DiagramData } from '../data/diagrams';
+import { inLang, langOf } from '../i18n';
 
 interface Props extends DiagramData {
   caption?: string;
@@ -17,7 +18,7 @@ const {
   lines = [],
   labels = [],
   caption,
-} = Astro.props;
+} = inLang(Astro.props, langOf(Astro));
 
 const markerId = `${id}-arrow`;
 ---
