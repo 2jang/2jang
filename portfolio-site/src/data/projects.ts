@@ -43,7 +43,7 @@ export interface Project {
   summary: Text;
   period: string;
   role: Text;
-  /** 카드에 보여 줄 대표 기술 세 개 */
+  /** 카드에 보여 줄 대표 기술 세 개. 프레임워크, DB, 배포, 테스트, 그 외 순서로 적는다. */
   tech: string[];
   /** 사이트 루트 기준 상세 페이지 경로 */
   path: string;
@@ -72,7 +72,7 @@ export const mainProjects: Project[] = [
     },
     period: '2025.05 ~ 2025.12',
     role: { ko: '2기 백엔드 팀장', en: 'Backend lead, second team' },
-    tech: ['Spring Boot 3', 'JPA', 'MySQL'],
+    tech: ['Spring Boot 3', 'MySQL', 'AWS Lightsail'],
     path: 'projects/donggurami/',
     repos: [
       {
@@ -153,7 +153,7 @@ export const mainProjects: Project[] = [
     },
     period: '2026.09 ~ 2026.12',
     role: { ko: '백엔드 · 배포', en: 'Backend · Deployment' },
-    tech: ['FastAPI', 'PaddleOCR', 'asyncio'],
+    tech: ['FastAPI', 'PaddleOCR', 'Docker'],
     path: 'projects/privacy-lens/',
     repos: [{ label: 'GitHub', url: 'https://github.com/2jang/privacy-lens' }],
     // 2026-12-01: 홈서버(Cloudflare Tunnel)에서 다시 열었다.
@@ -181,7 +181,7 @@ export const mainProjects: Project[] = [
     },
     period: '2025.09 ~ 2025.12',
     role: { ko: '팀장 · 백엔드', en: 'Team lead · Backend' },
-    tech: ['FastAPI', 'WebSocket', 'FCM'],
+    tech: ['FastAPI', 'MySQL', 'WebSocket'],
     path: 'projects/washcall/',
     repos: [
       { label: { ko: 'GitHub (백엔드)', en: 'GitHub (Backend)' }, url: 'https://github.com/2jang/WashCall-Server' },
@@ -222,7 +222,7 @@ export const subProjects: Project[] = [
     },
     period: '2026.05',
     role: { ko: '백엔드', en: 'Backend' },
-    tech: ['FastAPI', 'SQLAlchemy', 'MySQL'],
+    tech: ['FastAPI', 'MySQL', 'pytest'],
     path: 'projects/timetable/',
     award: { ko: '우수상', en: 'Excellence Award' },
     repos: [
@@ -254,7 +254,7 @@ export const subProjects: Project[] = [
     },
     period: '2025.05',
     role: { ko: '프론트엔드 · 서버 보완', en: 'Frontend · Server improvements' },
-    tech: ['React', 'Spring Boot 3', 'STOMP WebSocket'],
+    tech: ['React', 'Spring Boot 3', 'WebSocket'],
     path: 'projects/suwon-ai/',
     award: { ko: '대상', en: 'Grand Prize' },
     repos: [
@@ -289,7 +289,7 @@ export const subProjects: Project[] = [
     },
     period: '2024.07 ~ 2024.08',
     role: { ko: '팀원 · 결제 담당', en: 'Team member · Payments' },
-    tech: ['Spring Boot 3', 'MyBatis', 'MySQL'],
+    tech: ['Spring Boot 3', 'MySQL', 'MyBatis'],
     path: 'projects/easygym/',
     repos: [{ label: 'GitHub', url: 'https://github.com/2jang/easyGym' }],
     // 2026-12-01: 홈서버(Cloudflare Tunnel)로 다시 열었다.
@@ -396,25 +396,26 @@ export interface Skill {
   items: string[];
 }
 
+/** 메인 페이지의 기술 스택 구역. 묶음도, 묶음 안의 기술도 큰 기술부터 적는다. */
 export const skills: Skill[] = [
   {
     area: { ko: '백엔드', en: 'Backend' },
     icon: 'server',
-    items: ['Java 17', 'Spring Boot 3', 'Spring Security', 'Spring Data JPA', 'MyBatis', 'Python', 'FastAPI'],
+    items: ['Java 17', 'Spring Boot 3', 'Python', 'FastAPI', 'MyBatis', 'Spring Data JPA', 'Spring Security'],
   },
   { area: { ko: '데이터', en: 'Data' }, icon: 'database', items: ['MySQL', 'PostgreSQL', 'Redis'] },
+  {
+    area: { ko: '배포와 운영', en: 'Deployment & Operations' },
+    icon: 'box',
+    items: ['Docker', 'Docker Compose', 'GitHub Actions', 'AWS (EC2 · Lightsail · S3)', 'Linux', 'Nginx · Caddy'],
+  },
+  { area: { ko: '프론트엔드', en: 'Frontend' }, icon: 'code', items: ['React', 'JavaScript', 'HTML/CSS'] },
+  { area: { ko: '테스트', en: 'Testing' }, icon: 'check-square', items: ['JUnit 5', 'pytest', 'Locust'] },
   {
     area: { ko: '실시간 통신', en: 'Real-time' },
     icon: 'radio',
     items: ['WebSocket', 'SSE', 'Firebase Cloud Messaging'],
   },
-  { area: { ko: '프론트엔드', en: 'Frontend' }, icon: 'code', items: ['JavaScript', 'React', 'HTML/CSS'] },
-  {
-    area: { ko: '배포와 운영', en: 'Deployment & Operations' },
-    icon: 'box',
-    items: ['Docker', 'Docker Compose', 'GitHub Actions', 'AWS (EC2 · Lightsail · S3)', 'Nginx · Caddy', 'Linux'],
-  },
-  { area: { ko: '테스트', en: 'Testing' }, icon: 'check-square', items: ['JUnit 5', 'pytest', 'Locust'] },
 ];
 
 /** 메인 페이지 첫 화면 아래의 띠에 로고와 함께 보여 주는 대표 기술. 로고 그림은 src/lib/tech-logos.ts 에 있다. */
