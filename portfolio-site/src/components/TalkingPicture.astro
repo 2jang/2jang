@@ -1,0 +1,42 @@
+---
+// 누르면 말풍선으로 말하는 그림. 첫 화면의 마스코트와 상세 페이지 첫 화면의 그림이 함께 쓴다.
+// 마우스를 올리거나 누를 때의 움직임은 global.css 의 .talking-picture 에 있다.
+interface Props {
+  /** 무슨 그림인지. 화면 낭독기가 읽는다. */
+  label: string;
+  /** 누를 때마다 차례로 하는 말 */
+  phrases: string[];
+}
+
+const { label, phrases } = Astro.props;
+---
+
+<button
+  class="talking-picture"
+  type="button"
+  data-talking-picture
+  data-phrases={JSON.stringify(phrases)}
+  aria-label={label}
+>
+  <slot />
+</button>
+<p class="speech" role="status" data-speech></p>
+
+<script>
+  const picture = document.querySelector<HTMLButtonElement>('[data-talking-picture]');
+  const speech = document.querySelector<HTMLElement>('[data-speech]');
+
+  if (picture && speech) {
+    const phrases: string[] = JSON.parse(picture.dataset.phrases ?? '[]');
+    let count = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    picture.addEventListener('click', () => {
+      speech.textContent = phrases[count % phrases.length];
+      count += 1;
+      speech.classList.add('is-visible');
+      clearTimeout(timer);
+      timer = setTimeout(() => speech.classList.remove('is-visible'), 2400);
+    });
+  }
+</script>

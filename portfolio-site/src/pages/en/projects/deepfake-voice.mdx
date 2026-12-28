@@ -1,0 +1,84 @@
+---
+layout: ../../../layouts/Project.astro
+project: deepfake-voice
+lead: "On my own, I trained deep learning models that tell real voices from Korean AI-generated speech, compared their performance, and built a FastAPI web demo that checks audio files and live microphone input with the trained models."
+meta:
+  - label: Type
+    value: "Personal research project · web demo on my home server"
+  - label: Period
+    value: "Research May – Jun 2026, web demo Oct 2026"
+  - label: Role
+    value: "Solo developer"
+stack:
+  - Python
+  - PyTorch
+  - FastAPI
+  - WebSocket
+  - JavaScript
+---
+
+import Diagram from '../../../components/Diagram.astro';
+import Shot from '../../../components/Shot.astro';
+import { deepfakeArch } from '../../../data/diagrams';
+
+## Overview
+
+AI speech synthesis and voice cloning, which are used in phone scams and impersonation, keep getting better. But most published detection research and evaluation data is about English, so it is hard to apply to Korean speech as it is.
+
+I trained four lightweight detection models on 796,000 clips prepared from public Korean and multilingual speech data, tested them on three evaluation sets, and compared how the mix of training data, background noise and clip length change the results. I also built a web demo with FastAPI and WebSocket and deployed it to my home server. A timeline, a spectrogram and the verdict of each model show at a glance which part of a long recording may be synthetic.
+
+<Shot
+  src="deepfake-voice/overview.webp"
+  alt="DeepFake-Voice at a glance: the data pipeline, training and evaluating the detection models, and the web demo, with four main features"
+  caption="Project overview (in Korean)"
+/>
+
+## Key Features
+
+<div class="feature-grid">
+
+- **File upload and microphone recording** Calculates the probability that an audio file (WAV, MP3 or FLAC) or a recording from the browser's microphone (PCM) is synthetic. Results in the unclear range (`0.4–0.6`) are marked "uncertain", and a warning appears when the audio is clipped or almost silent.
+- **Timeline and spectrogram** Splits long audio into four-second segments (50% overlap) and colors the suspicious ones, next to a spectrogram and the results from the current session.
+- **Comparing several models** Choose one of ten models trained on different mixes of data, or run six main models at once and compare their verdicts, probabilities and inference times side by side.
+- **Live microphone monitoring** Receives microphone input over WebSocket, draws the verdict on a graph every 0.5 seconds, and shows the average and highest probability when you stop.
+
+</div>
+
+Microphone recording and live monitoring are for demonstration only. The scores vary widely with background noise and the microphone, so I do not guarantee their accuracy.
+
+## Architecture
+
+<Diagram
+  {...deepfakeArch}
+  caption="The top shows how the models are trained and evaluated, and the bottom shows the FastAPI web demo on my home server."
+/>
+
+- **Training** Python scripts run in this order: collect the data → convert it to 16 kHz → split it by speaker and synthesis method and check for duplicates → train the models → calculate the metrics.
+- **Web demo** A single FastAPI container converts the audio to 16 kHz. Uploaded files are judged by the average probability of four-second segments (50% overlap), and live monitoring judges the last two seconds every 0.5 seconds.
+
+## Scope of Work
+
+<div class="role-list">
+
+- Converted five public Korean and multilingual speech datasets to 16 kHz mono, removed silent and damaged files to prepare **796,000 clips**, split them again so that no speaker or synthesis method appears in both the training and the validation data, and wrote a script that checks for duplicates
+- Trained three lightweight voice detection models (**AASIST, SpecRNet and LCNN**) and a baseline model (**RawNet2**), compared their **equal error rate (EER) and AUC** by data mix, background noise and clip length, and wrote unit tests
+- Built a **FastAPI server** for file analysis (REST) and live microphone monitoring (WebSocket), with at most four analyses at a time and OpenAPI docs, and the web pages, and deployed them to my home server (Docker)
+
+</div>
+
+## Case · Finding overlap between training and validation data, and splitting it again
+
+- **Problem** The model trained on my first combined dataset had a suspiciously low validation error rate (EER). I went through the data lists again and found that **64.6% of the validation data (112,956 files)** was also in the training data. I was choosing the model with the best validation score, so the evaluation itself could not be trusted.
+- **Cause** I had split each experimental dataset (Korean only, multilingual mix and so on) into training and validation data separately and then combined them. The same recordings were in several of these datasets, as training data in one and validation data in another, so they got mixed when I combined them. Some data without speaker information had also been split at random by file, which put the same voice on both sides.
+- **Solution** I first removed duplicate files from all **796,000 clips**, and then split the whole dataset from the start so that no speaker or synthesis method appears in both the training and the validation data. I also added an automatic check that stops before training if even one file or speaker appears in more than one of the training, validation and evaluation sets.
+- **Result** The training and validation data now share **0 files**. I retrained the lightweight LCNN model first and measured again how well it really generalizes. The web demo still uses the models from before the retraining, so the page and the documentation say that the earlier validation results are too optimistic.
+
+## Limitations
+
+<div class="role-list">
+
+- The ten models in the web demo were trained before the data was split again, so the EER values on screen are not the final validation results.
+- The scores still change a lot with background noise, the recording codec and the microphone.
+- This is not a service for real users but a research demo that runs on my home server to show how it works.
+
+</div>

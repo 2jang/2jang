@@ -1,0 +1,92 @@
+---
+layout: ../../../layouts/Project.astro
+project: washcall
+lead: "A web service that uses vibration sensors on dormitory washing machines to show their status, estimated time and elapsed time live (WebSocket), and sends a push notification (FCM) to your phone when the load is done. I led a team of five and built the backend, and we ran a pilot in one dormitory laundry room."
+meta:
+  - label: Type
+    value: "Team project (5 people) · pilot in a dormitory"
+  - label: Period
+    value: "Sep – Dec 2025, then improved on my own"
+  - label: Role
+    value: "Team lead · Backend"
+stack:
+  - FastAPI
+  - MySQL
+  - WebSocket
+  - Firebase Cloud Messaging
+  - PWA
+---
+
+import Diagram from '../../../components/Diagram.astro';
+import SchemaSwitch from '../../../components/SchemaSwitch.astro';
+import Shot from '../../../components/Shot.astro';
+import { washcallArch } from '../../../data/diagrams';
+import { washcallSchema, washcallSchemaFull } from '../../../data/schemas';
+
+## Overview
+
+In a shared dormitory laundry room, people often carry their laundry down only to find every machine busy, or wait because someone's finished load is still inside.
+
+The machines are shared property, so we could not open them or touch their power wiring. Instead, a vibration sensor (ESP32) attached to the outside tells whether a machine is washing, spinning, drying or done. We built the service as a mobile web app (PWA), so people get notifications on their phones without installing a separate app, and ran a pilot in a real dormitory laundry room (4 machines, about 20 people). It also suggests quiet times to do laundry, based on past usage and the national weather forecast.
+
+<Shot
+  src="washcall/overview.webp"
+  alt="WashCall at a glance: live laundry room status, alerts for finished loads and free machines, congestion analysis and AI tips, with three real screens"
+  caption="Project overview (in Korean)"
+/>
+
+## Key Features
+
+<div class="feature-grid">
+
+- **Live laundry room status** Shows the current status of each washer and dryer (washing, spinning, drying, done or free) with the estimated and elapsed time, live over WebSocket.
+- **Cycles, done alerts and vacancy alerts** Choose a cycle when you start a load, or set an alert on a running machine or for any free washer. When a machine is done, an FCM push arrives and the alert turns itself off.
+- **Congestion by day and hour** A chart shows the average number of machines in use during opening hours (9 a.m. to 9 p.m.) on each day of the week.
+- **AI laundry tips** One line suggests a quiet time, based on congestion by hour, the short-term weather forecast and current use.
+- **Student number sign-in and install guide** Sign-in with a student number that blocks duplicate sign-ins, and a guide to adding the app to the home screen (PWA) for iOS, Android and desktop.
+- **Usability survey and offline demo mode** A tab with a satisfaction survey, and sample data for looking around when the server cannot be reached.
+
+</div>
+
+## Architecture
+
+<Diagram {...washcallArch} />
+
+1. When a sensor sends a status change (washing, spinning or done), the server checks the signature of that device (JWT) and updates MySQL.
+2. Open screens are updated right away over WebSocket. Only when a load is done does the server send an FCM push to the people who asked for it and then delete their one-time alerts.
+3. The weather forecast and the AI tip are fetched in the background when a sensor sends a status change, and saved in MySQL. User requests get the saved values right away. The demo now runs on my home server (Docker, virtual sensors) and Cloudflare Pages.
+
+### Data Model
+
+The database has 13 tables. The simple view below shows only the six related to alerts, and the detailed view shows all of them. A laundry room saved as mine is kept (`room_subscriptions`), while a one-time done alert is deleted once it is sent (`notify_subscriptions`), so they are in separate tables. Weather and tips are saved in MySQL tables instead of a separate cache server.
+
+<SchemaSwitch
+  simple={washcallSchema}
+  full={washcallSchemaFull}
+/>
+
+## My Role
+
+<div class="role-list">
+
+- Built the APIs for the laundry room status, starting a cycle, congestion statistics and administration, and added protection against duplicate sign-ins and **JWT authentication that verifies sensor requests with a secret key for each device**
+- Built **live updates over WebSocket** for machine status, estimated time and elapsed time, and **FCM push notifications** for finished loads (alerts turn off after sending, and failed messages are sent again)
+- Built the feature that suggests quiet times from congestion and the weather forecast, with the data **fetched in the background when a sensor sends a status change and saved in MySQL**
+- Together with a frontend teammate, **changed the service worker so that push notifications work in the iOS home screen app (PWA)**, added an install guide for each OS, and now run a demo on my home server (Docker, virtual sensors)
+
+</div>
+
+<p class="role-peer"><strong>Work by teammates</strong> — The Arduino firmware (ESP32 and vibration sensor), the logic that derives the status from vibration readings, the calculation of average cycle times, congestion and thresholds, the frontend UI design, and most of the screen behavior, including the vacancy alert switch.</p>
+
+## Case 1 · Notifications that never reached the phone, although the server reported success
+
+- **Problem** When a load was done, the server log said that the push had been sent (`sent=1`), but no notification appeared on the phone in the mobile web app (PWA).
+- **Cause and fix** The message did reach the FCM server, so the log reported success. But the key names in the data sent by the server were different from the ones the browser's service worker read, so it could not show the notification. A frontend teammate and I compared the server code and the service worker code side by side and made the data formats match. We also replaced an old Firebase send function that is no longer supported with the current API (`send_each_for_multicast`).
+- **iOS support** On iPhones (Safari), web push does not work in a normal browser tab. It works only in an app added to the home screen (iOS 16.4 or later). I made the app request a push token only when it is opened from the home screen, and show iPhone visitors a banner that says "Share → Add to Home Screen". After that, notifications arrived on Android, desktop and iOS.
+
+## Case 2 · Slow AI tips and an exhausted DB connection pool
+
+- **Problem** At first, every visit to the main screen ran five DB queries (laundry room status, congestion and so on) and a weather forecast call one after another. When the cache (10 minutes) had expired, it also waited for the LLM, so the screen took several seconds to open.
+- **Attempt** To make it faster, I ran the six tasks at the same time with `asyncio.gather`. But then a single request used five DB connections at once, so with just two people online the connection pool (`pool_size=5`) ran out and connections failed.
+- **Solution** The status of a machine changes only when a sensor sends a signal. So instead of calling external APIs when a user opens the screen, the server now fetches the weather and the AI tip in the background when a sensor sends a status change, and saves them in a MySQL table.
+- **Result** Opening the screen now only reads values saved in MySQL and never waits for an external API. The slow loading and the connection errors are both gone.

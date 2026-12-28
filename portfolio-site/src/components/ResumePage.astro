@@ -2,6 +2,7 @@
 // 문서의 한 쪽. 쪽 그림을 누르면 크게 보인다(Lightbox.astro 의 문서 보기).
 // 이력서 페이지(resume.astro)와 문서 보기 화면의 틀(resume-doc.astro)이 함께 쓴다.
 import Icon from './Icon.astro';
+import { inLang, langOf } from '../i18n';
 
 interface Props {
   /** 쪽 그림의 주소 */
@@ -19,10 +20,11 @@ interface Props {
 }
 
 const { url, width, height, actualWidth, label, loading = 'lazy', fetchpriority } = Astro.props;
+const enlarge = inLang({ ko: `${label} 크게 보기`, en: `Enlarge ${label}` }, langOf(Astro));
 ---
 
 <li>
-  <a class="zoomable" href={url} data-zoom="page" data-zoom-actual-width={actualWidth} aria-label={`${label} 크게 보기`}>
+  <a class="zoomable" href={url} data-zoom="page" data-zoom-actual-width={actualWidth} aria-label={enlarge}>
     <img
       src={url}
       width={width}

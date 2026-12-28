@@ -1,120 +1,262 @@
 ---
-import '@fontsource-variable/dm-sans/wght.css';
+import '../styles/fonts.css';
 import '../styles/global.css';
+import Contact from '../components/Contact.astro';
 import Icon from '../components/Icon.astro';
-import { profile } from '../data/projects';
+import LanguageSwitch from '../components/LanguageSwitch.astro';
+import Logo from '../components/Logo.astro';
+import { profile, type Tone } from '../data/projects';
+import { inLang, langOf, pageUrl } from '../i18n';
 
 interface Props {
   title: string;
   description?: string;
   /** 검색에 잡히면 안 되는 페이지(404 등)면 true */
   noindex?: boolean;
+  /** 머리글 메뉴에서 현재 위치로 표시할 항목. 메인 페이지에서는 스크롤에 따라 바뀐다. */
+  current?: 'home' | 'projects' | 'resume';
+  /** 본문 아래에 연락처 구역을 둔다. */
+  contact?: boolean;
+  /** 머리글을 뺀 곳의 강조색을 이 색으로 바꾼다. 프로젝트 상세 페이지가 쓴다. */
+  tone?: Tone;
+  /** 언어 단추로 갈 페이지(언어를 뺀 주소). 적지 않으면 지금 페이지다. 다른 언어가 없는 페이지는 null 로 적어 단추를 숨긴다. */
+  path?: string | null;
 }
 
-const { title, description = '백엔드 개발자 조현우의 포트폴리오', noindex = false } = Astro.props;
-const home = import.meta.env.BASE_URL;
+const lang = langOf(Astro);
+const { name } = inLang(profile, lang);
+const t = inLang(
+  {
+    site: { ko: `${name} 포트폴리오`, en: `${name} Portfolio` },
+    description: { ko: `백엔드 개발자 ${name}의 포트폴리오`, en: `Portfolio of backend developer ${name}` },
+    skip: { ko: '본문으로 이동', en: 'Skip to content' },
+    home: { ko: `${name} 포트폴리오 홈`, en: `${name} Portfolio home` },
+    menu: { ko: '주요 메뉴', en: 'Main menu' },
+    status: { ko: '서버 상태', en: 'Status' },
+    github: { ko: 'GitHub 프로필', en: 'GitHub profile' },
+    dark: { ko: '다크 모드', en: 'Dark mode' },
+    openMenu: { ko: '메뉴 열기', en: 'Open menu' },
+    closeMenu: { ko: '메뉴 닫기', en: 'Close menu' },
+    resume: { ko: '이력서', en: 'Résumé' },
+    email: { ko: '이메일', en: 'Email' },
+    top: { ko: '맨 위로', en: 'Back to top' },
+  },
+  lang,
+);
+
+const {
+  title,
+  description = t.description,
+  noindex = false,
+  current,
+  contact = false,
+  tone,
+  path = Astro.url.pathname.slice(import.meta.env.BASE_URL.length).replace(/^en(\/|$)/, ''),
+} = Astro.props;
+const home = pageUrl(lang);
 const year = new Date().getFullYear();
 
+// 메인 페이지의 구역으로 가는 메뉴. 연락처 구역이 이 페이지에도 있으면 페이지를 옮기지 않는다.
+const menu = inLang(
+  [
+    { id: 'home', label: { ko: '홈', en: 'Home' }, href: current === 'home' ? '#home' : home },
+    { id: 'projects', label: { ko: '프로젝트', en: 'Projects' }, href: `${home}#projects` },
+    { id: 'about', label: { ko: '소개', en: 'About' }, href: `${home}#about` },
+    { id: 'stack', label: { ko: '기술 스택', en: 'Tech Stack' }, href: `${home}#stack` },
+    { id: 'contact', label: { ko: '연락처', en: 'Contact' }, href: contact ? '#contact' : `${home}#contact` },
+    { id: 'resume', label: t.resume, href: `${home}resume/` },
+  ],
+  lang,
+);
+
 // 링크를 붙였을 때 보이는 미리보기 정보. 그림은 scripts/make-site-images.mjs 로 만든다.
-const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
-const shareImage = Astro.site ? new URL(`${home}og-image.png`, Astro.site).href : undefined;
+const root = import.meta.env.BASE_URL;
+const address = (url: string) => (Astro.site ? new URL(url, Astro.site).href : undefined);
+const pageAddress = address(Astro.url.pathname);
+const shareImage = address(`${root}${lang === 'en' ? 'og-image-en.png' : 'og-image.png'}`);
 ---
 
 <!doctype html>
-<html lang="ko">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#101311" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
-    {pageUrl && !noindex && <link rel="canonical" href={pageUrl} />}
+    {pageAddress && !noindex && <link rel="canonical" href={pageAddress} />}
+    {
+      path !== null && !noindex && (
+        <>
+          <link rel="alternate" hreflang="ko" href={address(pageUrl('ko', path))} />
+          <link rel="alternate" hreflang="en" href={address(pageUrl('en', path))} />
+          <link rel="alternate" hreflang="x-default" href={address(pageUrl('ko', path))} />
+        </>
+      )
+    }
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={`${profile.name} 포트폴리오`} />
-    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content={t.site} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'ko_KR'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    {pageUrl && <meta property="og:url" content={pageUrl} />}
+    {pageAddress && <meta property="og:url" content={pageAddress} />}
     {
       shareImage && (
         <>
           <meta property="og:image" content={shareImage} />
           <meta property="og:image:width" content="1200" />
           <meta property="og:image:height" content="630" />
-          <meta property="og:image:alt" content="Backend Developer. 백엔드 개발자 조현우의 포트폴리오" />
+          <meta property="og:image:alt" content={`Backend Developer. ${t.description}`} />
           <meta name="twitter:card" content="summary_large_image" />
           <meta name="twitter:image" content={shareImage} />
         </>
       )
     }
-    <link rel="icon" href={`${home}favicon.ico`} sizes="32x32" />
-    <link rel="icon" type="image/svg+xml" href={`${home}favicon.svg`} />
+    <script is:inline data-cfasync="false">
+      // 골라 둔 화면 모드와 프로젝트 보기 방식을 화면을 그리기 전에 적용한다. 나중에 적용하면 화면이 한 번 깜박인다.
+      // data-cfasync 는 실제 사이트의 Cloudflare Rocket Loader 가 이 스크립트를 뒤로 미루지 않게 한다.
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+        if (sessionStorage.getItem('portfolio-layout') === 'list') document.documentElement.dataset.layout = 'list';
+      } catch {}
+    </script>
+    <link rel="icon" href={`${root}favicon.ico`} sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href={`${root}favicon.svg`} />
+    <link rel="preload" as="font" type="font/woff2" href={`${root}fonts/plus-jakarta-sans.woff2`} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={`${root}fonts/portfolio-sans-kr-00.woff2`} crossorigin />
     <title>{title}</title>
     <slot name="head" />
   </head>
   <body>
-    <a class="skip-link" href="#main">본문으로 이동</a>
+    <a class="skip-link" href="#main">{t.skip}</a>
     <header class="topbar">
-      <div class="wrap nav-wrap">
-        <a class="brand" href={home} aria-label={`${profile.name} 포트폴리오 홈`}>
-          <span class="brand-mark" aria-hidden="true"><Icon name="terminal" size={22} /></span>
-          <b>{profile.brand[0]}<span>.</span>{profile.brand[1]}</b>
-        </a>
-        <nav class="nav-links" id="site-nav" aria-label="주요 메뉴">
-          <a href={`${home}#about`}>소개</a>
-          <a href={`${home}#stack`}>기술 스택</a>
-          <a href={`${home}#projects`}>프로젝트</a>
-          <a href={`${home}resume/`}>이력서</a>
-          <a class="status-nav-link" href={profile.status} target="_blank" rel="noopener">
-            <span class="status-dot" aria-hidden="true"></span>서버 상태
+      <div class="wrap header-inner">
+        <a class="brand" href={home} aria-label={t.home}><Logo /></a>
+        <nav class="nav-links" id="site-nav" aria-label={t.menu}>
+          {
+            menu.map((item) => (
+              <a href={item.href} aria-current={item.id === current ? 'location' : undefined}>
+                {item.label}
+              </a>
+            ))
+          }
+          <a class="nav-status" href={profile.status} target="_blank" rel="noopener">
+            <span class="status-dot" aria-hidden="true"></span>{t.status}
           </a>
         </nav>
-        <a class="github-link" href={profile.github} target="_blank" rel="noopener">
-          <Icon name="github" size={16} />GitHub
-        </a>
-        <button
-          class="menu-toggle"
-          id="menu-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="site-nav"
-          aria-label="메뉴 열기"
-        >
-          <span class="when-closed"><Icon name="menu" /></span>
-          <span class="when-open"><Icon name="x" /></span>
-        </button>
+        <div class="header-actions">
+          <a class="status-link" href={profile.status} target="_blank" rel="noopener">
+            <span class="status-dot" aria-hidden="true"></span>{t.status}
+          </a>
+          <span class="separator" aria-hidden="true"></span>
+          {path !== null && <LanguageSwitch path={path} />}
+          <a
+            class="icon-button"
+            href={profile.github}
+            target="_blank"
+            rel="noopener"
+            aria-label={t.github}
+            title={t.github}
+          >
+            <Icon name="github" size={20} />
+          </a>
+          <button
+            class="icon-button theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-pressed="false"
+            aria-label={t.dark}
+            title={t.dark}
+          >
+            <span class="when-light"><Icon name="moon" size={21} /></span>
+            <span class="when-dark"><Icon name="sun" size={21} /></span>
+          </button>
+          <button
+            class="icon-button menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            data-open={t.openMenu}
+            data-close={t.closeMenu}
+            aria-label={t.openMenu}
+          >
+            <span class="when-closed"><Icon name="menu" size={21} /></span>
+            <span class="when-open"><Icon name="x" size={21} /></span>
+          </button>
+        </div>
       </div>
     </header>
-    <main id="main" tabindex="-1"><slot /></main>
-    <footer class="footer">
+    <main id="main" tabindex="-1" class={tone && 'is-toned'} data-tone={tone}>
+      <slot />
+      {contact && <Contact />}
+    </main>
+    <footer class:list={['footer', contact && 'is-joined', tone && 'is-toned']} data-tone={tone}>
       <div class="wrap footer-inner">
-        <span>© {year} {profile.name}</span>
+        <a class="brand" href={home} aria-label={t.home}><Logo /></a>
         <div class="footer-links">
-          <a href={`${home}resume/`}>이력서</a>
+          <a href={`${home}resume/`}>{t.resume}</a>
           <a href={profile.github} target="_blank" rel="noopener">GitHub</a>
-          <a href={profile.status} target="_blank" rel="noopener">서버 상태</a>
-          <a href={`mailto:${profile.email}`}>이메일</a>
-          <a href="#top">맨 위로</a>
+          <a href={profile.status} target="_blank" rel="noopener">{t.status}</a>
+          <a href={`mailto:${profile.email}`}>{t.email}</a>
+          <a href="#top">{t.top}</a>
         </div>
+        <span>© {year} {name}</span>
       </div>
     </footer>
 
     <script>
-      // 좁은 화면에서 메뉴 단추로 메뉴를 열고 닫는다.
-      const menu = document.getElementById('menu-toggle');
+      import { followScroll } from '../lib/scroll-spy';
+
+      const root = document.documentElement;
       const nav = document.getElementById('site-nav');
 
+      if (nav) followScroll(Array.from(nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"], a[href*="/#"]')));
+
+      // 밝은 화면과 어두운 화면을 바꾼다. 고른 값은 브라우저에 남겨 다음에도 쓴다.
+      const themeButton = document.getElementById('theme-toggle');
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+
+      const applyTheme = (dark: boolean) => {
+        root.dataset.theme = dark ? 'dark' : 'light';
+        themeButton?.setAttribute('aria-pressed', String(dark));
+        themeColor?.setAttribute('content', dark ? '#15151d' : '#ffffff');
+      };
+      applyTheme(root.dataset.theme === 'dark');
+
+      themeButton?.addEventListener('click', () => {
+        const dark = root.dataset.theme !== 'dark';
+        applyTheme(dark);
+        try {
+          localStorage.setItem('portfolio-theme', dark ? 'dark' : 'light');
+        } catch {}
+      });
+      // 다른 페이지에서 바꾸고 뒤로 가기로 돌아오면 브라우저가 예전 화면을 그대로 되살린다. 저장한 값으로 다시 맞춘다.
+      window.addEventListener('pageshow', (event) => {
+        if (!event.persisted) return;
+        try {
+          applyTheme(localStorage.getItem('portfolio-theme') === 'dark');
+        } catch {}
+      });
+
+      // 좁은 화면에서 메뉴 단추로 메뉴를 열고 닫는다.
+      const menu = document.getElementById('menu-toggle');
+
       if (menu && nav) {
-        const bar = menu.closest('.nav-wrap');
+        const bar = menu.closest('.header-inner');
         const setMenu = (open: boolean) => {
           menu.setAttribute('aria-expanded', String(open));
-          menu.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+          menu.setAttribute('aria-label', (open ? menu.dataset.close : menu.dataset.open) ?? '');
           nav.classList.toggle('is-open', open);
         };
         const isOpen = () => menu.getAttribute('aria-expanded') === 'true';
 
         menu.addEventListener('click', () => setMenu(!isOpen()));
         nav.addEventListener('click', () => setMenu(false));
+        // 언어 메뉴와 겹쳐 열리지 않게 한다.
+        bar?.querySelector('[data-language]')?.addEventListener('toggle', (event) => {
+          if ((event.target as HTMLDetailsElement).open) setMenu(false);
+        });
         document.addEventListener('click', (event) => {
           if (isOpen() && bar && !event.composedPath().includes(bar)) setMenu(false);
         });
@@ -124,7 +266,7 @@ const shareImage = Astro.site ? new URL(`${home}og-image.png`, Astro.site).href 
             menu.focus();
           }
         });
-        matchMedia('(max-width: 620px)').addEventListener('change', () => setMenu(false));
+        matchMedia('(max-width: 860px)').addEventListener('change', () => setMenu(false));
       }
     </script>
   </body>

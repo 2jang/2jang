@@ -4,6 +4,7 @@
 import Icon from './Icon.astro';
 import { imageUrl } from '../lib/paths';
 import { profile } from '../data/projects';
+import { inLang, langOf } from '../i18n';
 import resume from '../data/resume.json';
 
 interface Props {
@@ -15,21 +16,31 @@ interface Props {
   drive?: string | null;
 }
 
+const lang = langOf(Astro);
+const { name } = inLang(profile, lang);
+const t = inLang(
+  {
+    file: { ko: `${name}_이력서.pdf`, en: `${name} - Resume (Korean).pdf` },
+    download: { ko: 'PDF 다운로드', en: 'Download PDF' },
+    drive: { ko: 'Google Drive에서 받기', en: 'Get it from Google Drive' },
+  },
+  lang,
+);
 const {
   href = `${imageUrl('/resume.pdf')}?v=${resume.version}`,
-  fileName = `${profile.name}_이력서.pdf`,
+  fileName = t.file,
   drive = resume.drive,
 } = Astro.props;
 ---
 
 <div class="resume-actions">
   <a class="button primary" href={href} download={fileName}>
-    <Icon name="download" size={17} />PDF 다운로드
+    <Icon name="download" size={17} />{t.download}
   </a>
   {
     drive && (
       <a class="button secondary" href={drive} target="_blank" rel="noopener">
-        <Icon name="external" size={17} />Google Drive에서 받기
+        <Icon name="external" size={17} />{t.drive}
       </a>
     )
   }

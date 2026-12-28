@@ -1,0 +1,103 @@
+---
+layout: ../../../layouts/Project.astro
+project: donggurami
+lead: "A web service that brings club promotion and applications at the University of Suwon into one place. I joined as the backend lead of the second team, took over the Spring Boot server from the first team, and was responsible for the move to the web and the production deployments. On the day of an offline event, the server checked in 210 people."
+meta:
+  - label: Service
+    value: "One Spring Boot server for students, club presidents and the club union"
+  - label: Scale
+    value: "508 registered users, 31 clubs"
+  - label: Period
+    value: "May – Dec 2025"
+  - label: Role
+    value: "Backend lead, second team · merges to main and deployment"
+stack:
+  - Java 17
+  - Spring Boot 3
+  - Spring Security
+  - JPA
+  - MySQL 8
+  - Redis
+  - AWS Lightsail
+  - Nginx
+  - GitHub Actions
+---
+
+import Diagram from '../../../components/Diagram.astro';
+import SchemaSwitch from '../../../components/SchemaSwitch.astro';
+import { dongguramiArch, dongguramiDeploy } from '../../../data/diagrams';
+import { dongguramiSchema, dongguramiSchemaFull } from '../../../data/schemas';
+
+## Overview
+
+Club promotion, applications and results at the University of Suwon used to be scattered over Everytime (a campus community app), Instagram and a separate Google Form for each club. This service brings them into one place. Students find clubs, apply and check their results. Club presidents manage recruitment posts, member lists and acceptance notices. The club union manages new clubs, notices and the floor plans of the club rooms.
+
+It opened in 2024 as a mobile app, and 31 official clubs and 508 students signed up. Students had to install the app again for every recruitment season, so in the second semester of 2025 we moved it to the web, where it runs directly in the browser.
+
+## Key Features
+
+<div class="feature-grid">
+
+- **Club search and details** Students find clubs by field, recruitment status and interests, and see each club's introduction, activity photos, notices and the location of its room on a floor plan.
+- **Sign-up with a university email** Students sign up by verifying their university email. They can also look up their ID, reset their password or delete their account.
+- **Applications and My Page** Students apply to clubs that are recruiting (the questions themselves are in Google Forms) and check their clubs and results on My Page.
+- **Recruitment and selection** Club presidents edit the recruitment post, photos and status, and send applicants an acceptance or a rejection. Accepted applicants are added to the member list automatically.
+- **Member lists and club union tools** Club presidents upload or download the member list as an Excel file. The club union manages new clubs, categories, notices and floor plans.
+- **Club Night check-in** People at the offline event check in once per account with a four-digit code shown on site.
+
+</div>
+
+## Architecture and Deployment
+
+<Diagram {...dongguramiArch} />
+
+Behind Nginx, one Spring Boot server handles the requests of students, club presidents and the club union. Redis runs on the same server and holds the refresh tokens that keep users signed in and the request counts for rate limiting. Member, club and application data is stored on a separate MySQL server (Lightsail DB). For photos, the server only issues temporary addresses for uploading and viewing (presigned URLs), and clients exchange the files with S3 directly.
+
+### Data Model
+
+The database has 22 tables. The simple view below shows only the seven related to applications and event check-in, and the detailed view shows all of them. Accounts are in separate tables by role: students (`User`), club presidents (`Leader`) and the club union (`Admin`).
+
+<SchemaSwitch
+  simple={dongguramiSchema}
+  full={dongguramiSchemaFull}
+/>
+
+### Deployment
+
+<Diagram {...dongguramiDeploy} />
+
+After a merge into `main`, GitHub Actions first starts a new server on the unused port (8081 or 8082) and switches the Nginx port once the health check passes. If the new server does not respond properly, both ports are shut down and started again to recover. The demo now runs on my home server (Docker) and Cloudflare Pages.
+
+## My Role
+
+<div class="role-list">
+
+- Learned the existing Spring Boot code after joining in May, and from September built features, merged them into the `main` branch and deployed them to production
+- Built the **event check-in API** with a limit of five requests in five minutes to stop people from guessing the code, and checked in **210 people** on the day of the event
+- Designed a MySQL **unique constraint on a generated column (`active_flag`)** that blocks a duplicate only while an application is under review, so that people who were rejected can apply again in an additional round
+- Built an API that checks the student number and phone number for an existing account before sign-up and a **password change API for club presidents** (old sign-in tokens expire right away), and tightened the input validation
+- Set up CORS for each domain and the sign-in cookies for the move from the app to the web, and added **Swagger and ReDoc API docs**
+- Ran **Locust load tests** before the event (70 people signing up and 700 viewing lists at the same time), raised the DB connection pool to 30, and added a **recovery step to the deployment** that restarts the server automatically when a new one does not respond
+- After the project ended, added a rate limit to the account check API to prevent misuse of personal data, wrote **18 JUnit tests**, including one for simultaneous applications, and deployed a demo to my home server
+
+</div>
+
+<p class="role-peer"><strong>Work by the first team and teammates</strong> — The first team built the basic member, club and application APIs, JWT and Redis authentication, AOP rate limiting (Bucket4j), Excel import and the first blue/green deployment script. Teammates on the second team built the web frontend (Flutter Web and Vue) and set up Pinpoint.</p>
+
+## Case 1 · Event check-in at Club Night
+
+- **Background** At Club Night, an offline event in October, staff used to check people in just by looking at an open chat room on their phones, so several people could pass one phone around. To prevent this, I suggested letting people sign in to the service and check in once per account, and I built the server side.
+- **Storage** At first I planned to keep check-ins in Redis, like the existing email verification. But the records had to survive a server restart, and after the event we needed the list of attendees and the number for each club, so I stored them in a MySQL table instead. I left out a foreign key to the member table so that the attendance statistics remain even after a member deletes their account.
+- **Security** A unique constraint in the DB allows only one check-in per account, and the limit of five requests in five minutes stops people from trying random four-digit codes. For the number of attendees per club, the server does not rely on the value sent by the client. It looks up the club of the signed-in account in the DB and records that.
+- **Result** On the day of the event, **210 people** checked in over four hours without an error, 81 of them in the busiest hour, from 6 to 7 p.m. The number of registered users grew from 173 at the end of September to **496** at the end of October.
+
+## Case 2 · Preventing duplicate applications
+
+- **Problem** Neither the API that saves applications nor the DB had any protection against duplicates. Pressing the button twice, or two requests arriving at the same time, could create two applications to the same club. People who had been rejected before also could not apply again in an additional round, because the old record was still there.
+- **Solution** I changed the rule so that a new application is blocked only while another one is under review (`WAIT`), and added one more check on the server right before saving. Even if simultaneous requests pass that check together, the unique constraint in the DB stops all but one, and the others get the message "You have already applied to this club".
+- **DB constraint** MySQL has no conditional unique index that works only for one status (`WAIT`). Instead, I made a generated column (`active_flag`) that is `1` while an application is under review and becomes `NULL` once there is a result, and used `(club, member, active_flag)` as the unique key. A MySQL unique index allows any number of `NULL` values, so only applications under review are limited to one.
+- **Testing** Integration tests on MySQL 8.0 confirmed that **only 1 of 20 simultaneous requests is saved** and that applying again after a rejection works.
+
+## Retrospective
+
+When I joined, the existing tests did not run and the deployment had no test step. I regret that we merged features without tests because time was short. After the project, I went back over the security and concurrency of the features I had built, in my own repository, and wrote 18 tests to make up for it.

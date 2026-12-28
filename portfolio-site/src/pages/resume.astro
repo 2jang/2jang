@@ -7,11 +7,15 @@ import Base from '../layouts/Base.astro';
 import Lightbox from '../components/Lightbox.astro';
 import ResumeActions from '../components/ResumeActions.astro';
 import ResumePage from '../components/ResumePage.astro';
+import Title from '../components/Title.astro';
 import { imageUrl } from '../lib/paths';
 import { profile } from '../data/projects';
 import resume from '../data/resume.json';
+import { inLang, langOf, pageUrl } from '../i18n';
 
-const home = import.meta.env.BASE_URL;
+const lang = langOf(Astro);
+const home = pageUrl(lang);
+const { name, role } = inLang(profile, lang);
 
 // 쪽 크기는 pt 단위다. 좁은 화면에서 문서를 눌러 실제 크기(1pt = 96/72px)로 볼 수 있게 그 폭을 함께 넘긴다.
 // 쪽 그림의 주소는 이력서를 바꿔도 같아서, 끝에 판 번호를 붙인다. 붙이지 않으면 브라우저가 저장해 둔 예전 그림을 보여 준다.
@@ -24,29 +28,51 @@ const pages = resume.pages.map((page, index) => ({
 const megabyte = 1024 * 1024;
 const fileSize =
   resume.bytes >= megabyte ? `${(resume.bytes / megabyte).toFixed(1)}MB` : `${Math.round(resume.bytes / 1024)}KB`;
+
+const t = inLang(
+  {
+    title: { ko: `이력서 · ${name} 포트폴리오`, en: `Résumé · ${name} Portfolio` },
+    description: {
+      ko: `${role} ${name}의 이력서입니다. PDF로 받을 수 있습니다.`,
+      en: `Résumé of ${role} ${name}, in Korean. Also available as a PDF.`,
+    },
+    trail: { ko: '현재 위치', en: 'You are here' },
+    portfolio: { ko: '포트폴리오', en: 'Portfolio' },
+    resume: { ko: '이력서', en: 'Résumé' },
+    // 이력서 PDF 는 한국어로만 있다.
+    lead: { ko: `${role} ${name}의 이력서입니다.`, en: `Résumé of ${role} ${name}. It is written in Korean.` },
+    file: { ko: `PDF · ${pages.length}쪽 · ${fileSize}`, en: `PDF · ${pages.length} pages · ${fileSize}` },
+    pageLabels: {
+      ko: pages.map((_, index) => `이력서 ${index + 1}쪽`),
+      en: pages.map((_, index) => `résumé page ${index + 1}`),
+    },
+    back: { ko: '포트폴리오 보기', en: 'View portfolio' },
+  },
+  lang,
+);
 ---
 
 <Base
-  title={`이력서 · ${profile.name} 포트폴리오`}
-  description={`${profile.role} ${profile.name}의 이력서입니다. PDF로 받을 수 있습니다.`}
+  title={t.title}
+  description={t.description}
   noindex
+  current="resume"
 >
   <div class="wrap resume-main">
-    <nav class="detail-trail" aria-label="현재 위치">
-      <a href={home}>포트폴리오</a>
+    <nav class="detail-trail" aria-label={t.trail}>
+      <a href={home}>{t.portfolio}</a>
       <span aria-hidden="true">/</span>
-      <span aria-current="page">이력서</span>
+      <span aria-current="page">{t.resume}</span>
     </nav>
 
     <header class="resume-heading">
       <div>
-        <p class="eyebrow"><span class="slash" aria-hidden="true">//</span> RESUME</p>
-        <h1>이력서</h1>
-        <p class="detail-deck">{profile.role} {profile.name}의 이력서입니다.</p>
+        <Title as="h1" en="Résumé" ko="이력서" />
+        <p class="resume-lead">{t.lead}</p>
       </div>
       <div class="resume-heading-side">
         <ResumeActions />
-        <p class="resume-file">PDF · {resume.pages.length}쪽 · {fileSize}</p>
+        <p class="resume-file">{t.file}</p>
       </div>
     </header>
 
@@ -58,7 +84,7 @@ const fileSize =
             width={page.width}
             height={page.height}
             actualWidth={page.actualWidth}
-            label={`이력서 ${index + 1}쪽`}
+            label={t.pageLabels[index]}
             loading={index === 0 ? 'eager' : 'lazy'}
             fetchpriority={index === 0 ? 'high' : undefined}
           />
@@ -69,7 +95,7 @@ const fileSize =
     <div class="resume-bottom">
       <ResumeActions />
     </div>
-    <div class="detail-bottom"><a href={home}>포트폴리오 보기</a></div>
+    <div class="resume-home"><a class="text-link" href={home}>{t.back}</a></div>
   </div>
   <Lightbox />
 </Base>

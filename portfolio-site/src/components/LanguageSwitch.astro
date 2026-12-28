@@ -1,0 +1,79 @@
+---
+// 머리글의 언어 단추. 누르면 한국어와 영어가 나오고, 고르면 지금 페이지의 그 언어 화면으로 간다.
+import Icon from './Icon.astro';
+import { inLang, langOf, pageUrl, type Lang } from '../i18n';
+
+interface Props {
+  /** 언어를 뺀 지금 페이지의 주소(사이트 루트 기준). 예: 'projects/washcall/' */
+  path: string;
+}
+
+const { path } = Astro.props;
+const lang = langOf(Astro);
+const label = inLang({ ko: '언어 선택', en: 'Select language' }, lang);
+const choices: { lang: Lang; name: string }[] = [
+  { lang: 'ko', name: '한국어' },
+  { lang: 'en', name: 'English' },
+];
+---
+
+<details class="language" data-language>
+  <summary aria-label={`${label} (${lang.toUpperCase()})`} title={label}>
+    <Icon name="globe" />
+    <span>{lang.toUpperCase()}</span>
+    <Icon name="chevron-down" size={14} />
+  </summary>
+  <div>
+    {
+      choices.map((choice) => (
+        <a
+          href={pageUrl(choice.lang, path)}
+          lang={choice.lang}
+          hreflang={choice.lang}
+          aria-current={choice.lang === lang ? 'true' : undefined}
+        >
+          {choice.name}
+        </a>
+      ))
+    }
+  </div>
+</details>
+
+<script>
+  const box = document.querySelector<HTMLDetailsElement>('[data-language]');
+
+  if (box) {
+    // 바깥을 누르거나 초점이 나가거나 Esc 를 누르면 닫는다.
+    document.addEventListener('click', (event) => {
+      if (!event.composedPath().includes(box)) box.open = false;
+    });
+    box.addEventListener('focusout', (event) => {
+      if (event.relatedTarget && !box.contains(event.relatedTarget as Node)) box.open = false;
+    });
+    box.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !box.open) return;
+      box.open = false;
+      box.querySelector('summary')?.focus();
+    });
+
+    // 언어를 바꿔도 보던 곳에서 이어 읽게 한다. 두 언어의 구역은 순서가 같으므로 몇 번째 구역을 보고 있었는지 넘긴다.
+    const key = 'portfolio-section';
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('main section, .case-prose h2'));
+
+    box.addEventListener('click', (event) => {
+      if (!(event.target as Element).closest('a')) return;
+      box.open = false; // 뒤로 가기로 돌아왔을 때 열린 채로 남지 않게 한다.
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const line = window.innerHeight * 0.4;
+      const index = sections.findLastIndex((section) => section.getBoundingClientRect().top <= line);
+      try {
+        sessionStorage.setItem(key, String(index));
+      } catch {}
+    });
+    try {
+      const index = Number(sessionStorage.getItem(key));
+      sessionStorage.removeItem(key);
+      if (index > 0) sections[index]?.scrollIntoView({ behavior: 'instant' });
+    } catch {}
+  }
+</script>

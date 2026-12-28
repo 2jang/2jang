@@ -1,0 +1,81 @@
+---
+// 메일 주소를 복사하는 단추. 첫 화면에는 글자가 있는 단추로, 연락처 구역에는 둥근 단추(round)로 놓는다.
+import Icon from './Icon.astro';
+import { profile } from '../data/projects';
+import { inLang, langOf } from '../i18n';
+
+interface Props {
+  round?: boolean;
+}
+
+const { round = false } = Astro.props;
+const t = inLang(
+  {
+    copy: { ko: '이메일 복사', en: 'Copy email' },
+    label: { ko: '이메일 주소 복사', en: 'Copy email address' },
+    title: { ko: `${profile.email} 복사`, en: `Copy ${profile.email}` },
+    // 누른 뒤에 단추와 그 아래에 잠깐 보이는 말
+    done: { ko: '복사 완료', en: 'Copied' },
+    failed: { ko: '복사 실패', en: 'Copy failed' },
+    doneResult: { ko: '주소를 복사했습니다.', en: 'Address copied.' },
+    failedResult: {
+      ko: '복사하지 못했습니다. 주소를 직접 선택해 주세요.',
+      en: 'Could not copy. Please select the address.',
+    },
+  },
+  langOf(Astro),
+);
+---
+
+<button
+  class:list={['copy-email', round ? 'icon-button' : 'button secondary']}
+  type="button"
+  data-copy-email={profile.email}
+  data-done={round ? t.doneResult : t.done}
+  data-failed={round ? t.failedResult : t.failed}
+  aria-label={round ? t.label : undefined}
+  title={t.title}
+>
+  <span class="when-idle"><Icon name={round ? 'copy' : 'mail'} size={20} /></span>
+  <span class="when-copied"><Icon name="check" size={20} /></span>
+  {!round && <span data-copy-label aria-live="polite">{t.copy}</span>}
+</button>
+{round && <span class="copy-result" role="status" data-copy-result />}
+
+<script>
+  async function copy(text: string): Promise<boolean> {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // 클립보드 권한이 없는 브라우저에서는 예전 방법으로 복사한다.
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.append(field);
+      field.select();
+      const copied = document.execCommand('copy');
+      field.remove();
+      return copied;
+    }
+  }
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-email]')) {
+    // 결과는 단추의 글자를 잠깐 바꿔 알린다. 둥근 단추는 글자가 없어 옆에 따로 적는다.
+    const label = button.querySelector('[data-copy-label]') ?? button.parentElement?.querySelector('[data-copy-result]');
+    const original = label?.textContent ?? '';
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    button.addEventListener('click', async () => {
+      const copied = await copy(button.dataset.copyEmail ?? '');
+      button.classList.toggle('is-copied', copied);
+      if (label) label.textContent = (copied ? button.dataset.done : button.dataset.failed) ?? '';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        button.classList.remove('is-copied');
+        if (label) label.textContent = original;
+      }, 2400);
+    });
+  }
+</script>

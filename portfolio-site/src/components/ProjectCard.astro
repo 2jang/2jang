@@ -1,10 +1,13 @@
 ---
 // 메인 페이지의 프로젝트 카드. 카드 전체를 누르면 상세 페이지로 가고, 아래 링크 줄은 서비스와 저장소를 연다.
+// 격자 보기에서는 설명(summary)을, 목록 보기에서는 한 줄 소개(service)를 보여 준다.
+import AwardBadge from './AwardBadge.astro';
 import Icon from './Icon.astro';
 import LinkButtons from './LinkButtons.astro';
 import ProjectCover from './ProjectCover.astro';
-import { imageUrl } from '../lib/paths';
 import { findAward, type Project } from '../data/projects';
+import { inLang, langOf, pageUrl } from '../i18n';
+import { keepDots } from '../lib/text';
 
 interface Props {
   project: Project;
@@ -12,46 +15,31 @@ interface Props {
   lazy?: boolean;
 }
 
-const { project, lazy = false } = Astro.props;
-const base = import.meta.env.BASE_URL;
+const lang = langOf(Astro);
+const { project, lazy = false } = inLang(Astro.props, lang);
 const year = project.period.slice(0, 4);
 const award = findAward(project.key);
-const certTitle = award ? `${award.date.slice(0, 4)} ${award.name} · ${award.result}` : undefined;
 ---
 
-<article class="project-card">
-  {
-    project.award &&
-      (award ? (
-        <a
-          class="card-award card-award-link"
-          href={imageUrl(award.certificate)}
-          data-zoom
-          data-title={certTitle}
-          data-caption={award.caption}
-          aria-label={`${award.name} ${project.award} 상장 보기`}
-          title="상장 크게 보기"
-        >
-          {project.award}
-          <Icon name="expand" size={11} />
-        </a>
-      ) : (
-        <span class="card-award">{project.award}</span>
-      ))
-  }
-  <ProjectCover cover={project.cover} lazy={lazy} />
-  <div class="card-body">
-    <div class="card-meta">
-      <span class="card-domain">{project.domain}</span>
-      <span class="card-year">{year} · {project.role}</span>
-    </div>
-    <h3>
-      <a class="card-link" href={`${base}${project.path}`}>{project.title}</a>
+<article class="project" data-tone={project.tone}>
+  <div class="cover">
+    <ProjectCover cover={project.cover} lazy={lazy} />
+    <AwardBadge project={project} />
+  </div>
+  <div class="project-copy">
+    <p class="project-meta">
+      <span class="project-domain">{project.domain}</span>
+      <span>{year} · {project.role}</span>
+    </p>
+    <h3 class="project-name">
+      <a class="card-link" href={pageUrl(lang, project.path)}>{project.title}</a>
+      <Icon name="arrow-right" size={20} />
     </h3>
-    <div class="card-summary">
-      {project.summary.split('\n').map((sentence) => <p>{sentence}</p>)}
+    <p class="project-service">{keepDots(project.service)}</p>
+    <div class="project-summary">
+      {project.summary.split('\n').map((sentence) => <p>{keepDots(sentence)}</p>)}
     </div>
-    <ul class="tech-list" aria-label="사용 기술">
+    <ul class="tags" aria-label={inLang({ ko: '사용 기술', en: 'Technologies' }, lang)}>
       {project.tech.map((item) => <li>{item}</li>)}
     </ul>
     <LinkButtons repos={project.repos} demo={project.demo} apiDocs={project.apiDocs} award={award} plain />

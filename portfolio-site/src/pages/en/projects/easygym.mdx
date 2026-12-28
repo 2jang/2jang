@@ -1,0 +1,85 @@
+---
+layout: ../../../layouts/Project.astro
+project: easygym
+lead: "A web service for finding and comparing nearby gyms, Pilates studios and boxing gyms, and for buying and refunding memberships. In the team project I built payments, refunds and location search. After the course I deployed it to a Linux server on my own and improved it."
+meta:
+  - label: Type
+    value: "First team project (6 people)"
+  - label: Period
+    value: "Jul – Aug 2024 as a team, then deployment and maintenance on my own"
+  - label: Role
+    value: "Team member · Payments and refunds"
+stack:
+  - Java 17
+  - Spring Boot 3
+  - MyBatis
+  - JSP
+  - MySQL
+---
+
+import Diagram from '../../../components/Diagram.astro';
+import SchemaSwitch from '../../../components/SchemaSwitch.astro';
+import { easygymArch } from '../../../data/diagrams';
+import { easygymSchema, easygymSchemaFull } from '../../../data/schemas';
+
+## Overview
+
+Local gyms, Pilates studios and boxing gyms all have different prices and discounts, and often you have to visit or call to find out. `easyGym` lets you compare nearby gyms in one place: their location on a map, the price of each membership length and reviews by people who really bought one. It also handles payment (with point discounts) and refunds based on the days used.
+
+There are separate accounts for members (search, payment, reviews, community board), gym owners (registering a gym) and admins (viewing members, gyms and reports, and managing notices). After the course I added an AI chatbot that answers questions about registered gyms live (SSE) and a CAPTCHA check (Turnstile).
+
+## Key Features
+
+<div class="feature-grid">
+
+- **Sign-up by role and gym search** Members (with email verification), owners and admins sign up separately. You can see the top three gyms of each type, browse by category, search by address or name, and find gyms on a Kakao map.
+- **Memberships and refunds by days used** Discounts for 1, 3 and 6 months, points and the Toss Payments test window. A refund within 7 days of payment is full. From day 8 to 15, the days used are deducted. The points you used are returned.
+- **My Page** Current memberships, saved gyms, payments, reviews and reports in one place. After you enter your password again, you can edit your details or delete your account.
+- **Reviews, reports and community** People who bought a membership can write reviews with stars and photos and report a gym. There is also a community board with photos and comments, and notices pinned to the top.
+- **Owner and admin tools** Owners register their gym's information, prices and photos. Admins view members (sign-ups and deletions), owners, gyms and reports, and write, edit and delete notices.
+- **AI chatbot and bot protection** On every page, a chat window at the bottom answers questions about registered gyms live (SSE). The server verifies a CAPTCHA (Turnstile) at sign-in and when owners and admins sign up.
+
+</div>
+
+## Architecture
+
+<Diagram {...easygymArch} />
+
+| Part | Details |
+| --- | --- |
+| Server | One Spring Boot 3 (MVC) application with both the JSP pages and the API controllers |
+| Data | MySQL, MyBatis |
+| External services | Toss Payments window (test), Cloudflare Turnstile, LLM (OpenRouter), Kakao Maps, sign-up emails |
+| Deployment | First a Raspberry Pi with Linux, now Docker (WAR) on my home server |
+
+### Data Model
+
+The database has 15 tables. The simple view below shows only the four related to payments and reviews, and the detailed view shows all of them. Payments are recorded in `payform_tbl`, which links members and gyms. A purchase deducts the points used, and a refund marks the payment as canceled and returns those points.
+
+<SchemaSwitch
+  simple={easygymSchema}
+  full={easygymSchemaFull}
+/>
+
+## My Role
+
+<div class="role-list">
+
+- Built **membership payments, refunds by days used, and deducting and returning points**, from the JSP pages to the controllers, services and MyBatis mappers, and integrated the Toss Payments test window
+- Built the **combined search query** that finds gyms of any type by address or name, and the search results page
+- After the course, **deployed it to a Raspberry Pi (Linux) server** on my own and fixed image files and SQL table names whose letter case did not match. The demo now runs on my home server (Docker)
+- Moved API secrets from the code to environment variables, blocked path manipulation in file downloads, and added a **live (SSE) AI chatbot** for registered gyms and **CAPTCHA (Turnstile) verification on the server** for sign-in and sign-up
+
+</div>
+
+<p class="role-peer"><strong>Work by teammates</strong> — Basic sign-up (with email verification) and sign-in, registering gyms, gym details (Kakao Maps), reviews, saved gyms and reports, the community board and notices, My Page and the admin pages.</p>
+
+## Case · File and table names that broke on Linux because of letter case
+
+- **Problem** Our team had built the project on Windows. On the Raspberry Pi (Linux) server, gym images and the payment script returned `404`, and the check for duplicate IDs at sign-up failed with an SQL error.
+- **Cause** Unlike Windows, Linux treats upper and lower case as different. It affected file paths and extensions (`.PNG` and `.png`, `/JS/` and `/js/`) and the uppercase table names in the queries (`MEMBER_TBL` and `member_tbl`).
+- **Solution** At first I did not want to touch the original files, so I wrote code that finds files regardless of case. But it searched for the file again on every request and only made the server more complicated, so I removed it. Instead, I used a script to change **161 image files**, the file paths in the code and the table names in the queries to lower case.
+
+## Retrospective
+
+This was my first team project, and it was not easy to compare and resolve GitHub merge conflicts with my teammates. But it was my starting point: beyond class assignments, I completed a web service that really works and deployed it to a Linux server. Back then, the browser calculated the payment amount and passed it on, and saving a payment and deducting points were not in one transaction (`@Transactional`). In every project since then, I have checked amounts and permissions on the server and protected state changes with transactions and DB constraints.

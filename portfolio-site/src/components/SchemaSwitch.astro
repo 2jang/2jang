@@ -2,6 +2,7 @@
 // DB 구조 그림을 간단히 보기와 자세히 보기로 바꿔 보여 준다. 처음에는 간단히 보기가 보인다.
 import Schema from './Schema.astro';
 import type { SchemaData } from '../data/schemas';
+import { inLang, langOf } from '../i18n';
 
 interface Props {
   simple: SchemaData;
@@ -10,12 +11,20 @@ interface Props {
 }
 
 const { simple, full, caption } = Astro.props;
+const t = inLang(
+  {
+    label: { ko: '데이터 모델 보기 방식', en: 'Data model view' },
+    simple: { ko: '간단히 보기', en: 'Simple view' },
+    full: { ko: '자세히 보기', en: 'Detailed view' },
+  },
+  langOf(Astro),
+);
 ---
 
 <div class="schema-switch" data-schema-switch>
-  <div class="slider-tabs" role="tablist" aria-label="데이터 모델 보기 방식">
-    <button type="button" role="tab" aria-selected="true" data-schema-view="simple">간단히 보기</button>
-    <button type="button" role="tab" aria-selected="false" data-schema-view="full">자세히 보기</button>
+  <div class="slider-tabs" role="tablist" aria-label={t.label}>
+    <button type="button" role="tab" aria-selected="true" data-schema-view="simple">{t.simple}</button>
+    <button type="button" role="tab" aria-selected="false" data-schema-view="full">{t.full}</button>
   </div>
   <div data-schema-panel="simple">
     <Schema {...simple} caption={caption} />

@@ -1,21 +1,22 @@
 // DB 구조 그림의 표와 관계. Schema.astro 가 그린다.
 // 표의 높이는 컴포넌트가 계산하므로 여기서는 왼쪽 위 좌표(x, y)와 폭(w)만 정한다.
 // 표 높이: 이름 30 + 설명 18(있을 때) + 컬럼 줄마다 18 + 여백 12(컬럼이 있을 때) 또는 4.
+import type { Both, Text } from '../i18n';
 
 export type KeyKind = 'PK' | 'FK' | 'UQ';
 
 export interface SchemaColumn {
-  name: string;
+  name: Text;
   key?: KeyKind;
 }
 
 export interface SchemaTable {
   id: string;
-  name: string;
+  name: Text;
   /** 이름이 길어 표 폭을 넘을 때 줄이는 글자 크기. 기본은 13 */
   nameSize?: number;
   /** 이름 아래에 적는 한 줄 설명 */
-  note?: string;
+  note?: Text;
   x: number;
   y: number;
   w: number;
@@ -37,12 +38,12 @@ export interface SchemaLink {
 export interface SchemaMark {
   x: number;
   y: number;
-  text: string;
+  text: Text;
 }
 
 export interface SchemaData {
   id: string;
-  label: string;
+  label: Text;
   /** 그림의 가로 크기. 세로는 표 위치로 계산한다. */
   width: number;
   tables: SchemaTable[];
@@ -50,7 +51,7 @@ export interface SchemaData {
   /** 표 묶음 위에 적는 작은 제목 */
   marks?: SchemaMark[];
   /** 그림 아래쪽에 적는 줄 */
-  notes?: string[];
+  notes?: Both<string[]>;
 }
 
 // WashCall 간단히 보기: 구독·알림·기기 핵심 테이블 6개.
@@ -62,13 +63,13 @@ export interface SchemaData {
 // WashCall 간단히 보기: 구독·알림·기기 핵심 테이블 6개.
 export const washcallSchema: SchemaData = {
   id: 'washcall-schema',
-  label: 'WashCall 데이터 모델 중 구독과 알림 부분',
+  label: { ko: 'WashCall 데이터 모델 중 구독과 알림 부분', en: 'WashCall data model: laundry rooms and alerts' },
   width: 760,
   tables: [
     {
       id: 'user',
       name: 'user_table',
-      note: '사용자',
+      note: { ko: '사용자', en: 'Users' },
       x: 20,
       y: 72,
       w: 196,
@@ -83,53 +84,43 @@ export const washcallSchema: SchemaData = {
     {
       id: 'reservation',
       name: 'reservation_table',
-      note: '세탁실 대기 표시',
+      note: { ko: '세탁실 대기 표시', en: 'Waiting for a laundry room' },
       x: 264,
       y: 20,
       w: 232,
-      columns: [
-        { name: '(user_id, room_id)', key: 'UQ' },
-        { name: 'isreserved' },
-      ],
+      columns: [{ name: '(user_id, room_id)', key: 'UQ' }, { name: 'isreserved' }],
     },
     {
       id: 'roomSub',
       name: 'room_subscriptions',
-      note: '내 세탁실 등록 · 계속 유지',
+      note: { ko: '내 세탁실 등록 · 계속 유지', en: 'My laundry room · kept' },
       x: 264,
       y: 134,
       w: 232,
-      columns: [
-        { name: '(user_id, room_id)', key: 'UQ' },
-      ],
+      columns: [{ name: '(user_id, room_id)', key: 'UQ' }],
     },
     {
       id: 'notifySub',
       name: 'notify_subscriptions',
-      note: '기기 완료 알림 · 보낸 뒤 삭제',
+      note: { ko: '기기 완료 알림 · 보낸 뒤 삭제', en: 'Done alerts · deleted once sent' },
       x: 264,
       y: 230,
       w: 232,
-      columns: [
-        { name: '(user_id, machine_uuid)', key: 'UQ' },
-      ],
+      columns: [{ name: '(user_id, machine_uuid)', key: 'UQ' }],
     },
     {
       id: 'room',
       name: 'room_table',
-      note: '세탁실',
+      note: { ko: '세탁실', en: 'Laundry rooms' },
       x: 544,
       y: 46,
       w: 196,
-      columns: [
-        { name: 'room_id', key: 'PK' },
-        { name: 'room_name' },
-      ],
+      columns: [{ name: 'room_id', key: 'PK' }, { name: 'room_name' }],
     },
     {
       id: 'machine',
       name: 'machine_table',
-      note: '세탁기 · 건조기',
+      note: { ko: '세탁기 · 건조기', en: 'Washers · dryers' },
       x: 544,
       y: 184,
       w: 196,
@@ -150,21 +141,27 @@ export const washcallSchema: SchemaData = {
     { from: ['notifySub', 'right'], to: ['machine', 'left'], ends: ['N', '1'] },
     { from: ['room', 'bottom'], to: ['machine', 'top'], ends: ['1', 'N'] },
   ],
-  notes: [
-    '나머지 테이블 7개(코스 평균 시간 · 혼잡도 · 진동 기준값 · 원시 센서값 · AI/날씨 캐시 · 설문)는 자세히 보기에 있습니다.',
-  ],
+  notes: {
+    ko: [
+      '나머지 테이블 7개(코스 평균 시간 · 혼잡도 · 진동 기준값 · 원시 센서값 · AI/날씨 캐시 · 설문)는 자세히 보기에 있습니다.',
+    ],
+    en: [
+      'The detailed view has the other seven tables: average cycle times, congestion, vibration thresholds,',
+      'raw sensor readings, AI and weather caches, and the survey.',
+    ],
+  },
 };
 
 // WashCall 자세히 보기: 운영 DB 테이블 13개 전체.
 export const washcallSchemaFull: SchemaData = {
   id: 'washcall-schema-full',
-  label: 'WashCall 데이터 모델 (테이블 13개)',
+  label: { ko: 'WashCall 데이터 모델 (테이블 13개)', en: 'WashCall data model (13 tables)' },
   width: 836,
   tables: [
     {
       id: 'user',
       name: 'user_table',
-      note: '사용자',
+      note: { ko: '사용자', en: 'Users' },
       x: 12,
       y: 20,
       w: 228,
@@ -182,32 +179,25 @@ export const washcallSchemaFull: SchemaData = {
     {
       id: 'busy',
       name: 'busy_table',
-      note: '요일 × 시간대 혼잡도',
+      note: { ko: '요일 × 시간대 혼잡도', en: 'Congestion by day and hour' },
       x: 12,
       y: 278,
       w: 228,
-      columns: [
-        { name: '(busy_day, busy_time)', key: 'UQ' },
-        { name: 'busy_count' },
-        { name: 'updated_at' },
-      ],
+      columns: [{ name: '(busy_day, busy_time)', key: 'UQ' }, { name: 'busy_count' }, { name: 'updated_at' }],
     },
     {
       id: 'tip',
       name: 'ai_tip_cache',
-      note: 'AI 추천 문구 캐시',
+      note: { ko: 'AI 추천 문구 캐시', en: 'AI tip cache' },
       x: 12,
       y: 416,
       w: 228,
-      columns: [
-        { name: 'tip_message' },
-        { name: 'fetched_at' },
-      ],
+      columns: [{ name: 'tip_message' }, { name: 'fetched_at' }],
     },
     {
       id: 'weather',
       name: 'weather_cache',
-      note: '기상청 단기예보 캐시',
+      note: { ko: '기상청 단기예보 캐시', en: 'Weather forecast cache' },
       x: 12,
       y: 536,
       w: 228,
@@ -222,19 +212,16 @@ export const washcallSchemaFull: SchemaData = {
     {
       id: 'survey',
       name: 'survey_table',
-      note: '사용성 설문',
+      note: { ko: '사용성 설문', en: 'Usability survey' },
       x: 12,
       y: 710,
       w: 228,
-      columns: [
-        { name: 'satisfaction' },
-        { name: 'suggestion' },
-      ],
+      columns: [{ name: 'satisfaction' }, { name: 'suggestion' }],
     },
     {
       id: 'reservation',
       name: 'reservation_table',
-      note: '세탁실 대기 표시',
+      note: { ko: '세탁실 대기 표시', en: 'Waiting for a laundry room' },
       x: 284,
       y: 20,
       w: 244,
@@ -248,7 +235,7 @@ export const washcallSchemaFull: SchemaData = {
     {
       id: 'roomSub',
       name: 'room_subscriptions',
-      note: '내 세탁실 등록 · 계속 유지',
+      note: { ko: '내 세탁실 등록 · 계속 유지', en: 'My laundry room · kept' },
       x: 284,
       y: 176,
       w: 244,
@@ -261,7 +248,7 @@ export const washcallSchemaFull: SchemaData = {
     {
       id: 'notifySub',
       name: 'notify_subscriptions',
-      note: '기기 완료 알림 · 보낸 뒤 삭제',
+      note: { ko: '기기 완료 알림 · 보낸 뒤 삭제', en: 'Done alerts · deleted once sent' },
       x: 284,
       y: 314,
       w: 244,
@@ -274,7 +261,7 @@ export const washcallSchemaFull: SchemaData = {
     {
       id: 'standard',
       name: 'standard_table',
-      note: '기기별 진동 기준값 이력',
+      note: { ko: '기기별 진동 기준값 이력', en: 'Vibration threshold history' },
       x: 284,
       y: 464,
       w: 244,
@@ -288,19 +275,16 @@ export const washcallSchemaFull: SchemaData = {
     {
       id: 'room',
       name: 'room_table',
-      note: '세탁실',
+      note: { ko: '세탁실', en: 'Laundry rooms' },
       x: 576,
       y: 20,
       w: 232,
-      columns: [
-        { name: 'room_id', key: 'PK' },
-        { name: 'room_name' },
-      ],
+      columns: [{ name: 'room_id', key: 'PK' }, { name: 'room_name' }],
     },
     {
       id: 'machine',
       name: 'machine_table',
-      note: '세탁기 · 건조기',
+      note: { ko: '세탁기 · 건조기', en: 'Washers · dryers' },
       x: 576,
       y: 158,
       w: 232,
@@ -324,7 +308,7 @@ export const washcallSchemaFull: SchemaData = {
     {
       id: 'raw',
       name: 'raw_sensor_data',
-      note: '원시 센서 측정값',
+      note: { ko: '원시 센서 측정값', en: 'Raw sensor readings' },
       x: 576,
       y: 512,
       w: 232,
@@ -339,7 +323,7 @@ export const washcallSchemaFull: SchemaData = {
     {
       id: 'time',
       name: 'time_table',
-      note: '코스별 평균 소요 시간',
+      note: { ko: '코스별 평균 소요 시간', en: 'Average time per cycle' },
       x: 576,
       y: 684,
       w: 232,
@@ -363,25 +347,33 @@ export const washcallSchemaFull: SchemaData = {
     { from: ['machine', 'bottom'], to: ['raw', 'top'], ends: ['1', 'N'] },
     { from: ['time', 'right'], to: ['machine', 'right'], ends: ['1', 'N'], via: 824 },
   ],
-  marks: [
-    { x: 12, y: 262, text: '독립 집계 · 캐시 · 설문' },
-  ],
-  notes: [
-    'weather_cache 복합 유니크 키: UNIQUE(base_date, base_time, fcst_date, fcst_time, nx, ny). 시간대별 기온·강수·하늘·바람·습도를 저장합니다.',
-    'room_subscriptions 는 계속 유지되는 내 세탁실 등록이고, notify_subscriptions 는 완료 알림 발송 뒤 바로 삭제됩니다.',
-  ],
+  marks: [{ x: 12, y: 262, text: { ko: '독립 집계 · 캐시 · 설문', en: 'Statistics · caches · survey' } }],
+  notes: {
+    ko: [
+      'weather_cache 복합 유니크 키: UNIQUE(base_date, base_time, fcst_date, fcst_time, nx, ny). 시간대별 기온·강수·하늘·바람·습도를 저장합니다.',
+      'room_subscriptions 는 계속 유지되는 내 세탁실 등록이고, notify_subscriptions 는 완료 알림 발송 뒤 바로 삭제됩니다.',
+    ],
+    en: [
+      'weather_cache has the unique key UNIQUE(base_date, base_time, fcst_date, fcst_time, nx, ny)',
+      'and stores hourly temperature, rain, sky, wind and humidity.',
+      "room_subscriptions keeps a user's laundry room. Rows in notify_subscriptions are deleted as soon as the alert is sent.",
+    ],
+  },
 };
 
 // 수원대 스마트 시간표 간단히 보기: 강좌 조회·추천 핵심 테이블 10개.
 export const timetableSchema: SchemaData = {
   id: 'timetable-schema',
-  label: '수원대 스마트 시간표 데이터 모델 중 강좌 조회와 추천 부분',
+  label: {
+    ko: '수원대 스마트 시간표 데이터 모델 중 강좌 조회와 추천 부분',
+    en: 'Suwon Smart Timetable data model: courses and recommendations',
+  },
   width: 896,
   tables: [
     {
       id: 'user',
       name: 'User',
-      note: '계정',
+      note: { ko: '계정', en: 'Accounts' },
       x: 8,
       y: 20,
       w: 196,
@@ -394,12 +386,12 @@ export const timetableSchema: SchemaData = {
     {
       id: 'student',
       name: 'Student',
-      note: '학생',
+      note: { ko: '학생', en: 'Students' },
       x: 244,
       y: 20,
       w: 172,
       columns: [
-        { name: 'id (학번)', key: 'PK' },
+        { name: { ko: 'id (학번)', en: 'id (student no.)' }, key: 'PK' },
         { name: 'department' },
         { name: 'grade' },
       ],
@@ -407,20 +399,16 @@ export const timetableSchema: SchemaData = {
     {
       id: 'history',
       name: 'CourseHistory',
-      note: '이수 내역',
+      note: { ko: '이수 내역', en: 'Courses taken' },
       x: 456,
       y: 20,
       w: 172,
-      columns: [
-        { name: 'student_id', key: 'PK' },
-        { name: 'course_id', key: 'PK' },
-        { name: 'status' },
-      ],
+      columns: [{ name: 'student_id', key: 'PK' }, { name: 'course_id', key: 'PK' }, { name: 'status' }],
     },
     {
       id: 'course',
       name: 'Course',
-      note: '개설 강좌 · 분반마다 한 행',
+      note: { ko: '개설 강좌 · 분반마다 한 행', en: 'Courses · one row per section' },
       x: 668,
       y: 20,
       w: 216,
@@ -436,7 +424,7 @@ export const timetableSchema: SchemaData = {
       id: 'rec',
       name: 'TimetableRecommendation',
       nameSize: 12,
-      note: '추천 요청',
+      note: { ko: '추천 요청', en: 'Recommendation requests' },
       x: 8,
       y: 182,
       w: 196,
@@ -449,19 +437,24 @@ export const timetableSchema: SchemaData = {
       id: 'plan',
       name: 'RecommendationPlan',
       nameSize: 12,
-      note: '추천안 · 최대 3안',
+      note: { ko: '추천안 · 최대 3안', en: 'Suggestions · up to three' },
       x: 244,
       y: 182,
       w: 172,
-      columns: [
-        { name: 'plan_id', key: 'PK' },
-      ],
+      columns: [{ name: 'plan_id', key: 'PK' }],
     },
-    { id: 'planCourse', name: 'PlanCourse', note: '추천안에 담긴 강좌', x: 456, y: 182, w: 172 },
+    {
+      id: 'planCourse',
+      name: 'PlanCourse',
+      note: { ko: '추천안에 담긴 강좌', en: 'Courses in a suggestion' },
+      x: 456,
+      y: 182,
+      w: 172,
+    },
     {
       id: 'schedule',
       name: 'CourseSchedule',
-      note: '요일 · 교시 · 강의실',
+      note: { ko: '요일 · 교시 · 강의실', en: 'Day · period · room' },
       x: 668,
       y: 228,
       w: 216,
@@ -473,8 +466,8 @@ export const timetableSchema: SchemaData = {
         { name: 'room_name' },
       ],
     },
-    { id: 'building', name: 'Building', note: '건물', x: 244, y: 304, w: 172 },
-    { id: 'room', name: 'Room', note: '강의실', x: 456, y: 304, w: 172 },
+    { id: 'building', name: 'Building', note: { ko: '건물', en: 'Buildings' }, x: 244, y: 304, w: 172 },
+    { id: 'room', name: 'Room', note: { ko: '강의실', en: 'Classrooms' }, x: 456, y: 304, w: 172 },
   ],
   links: [
     { from: ['user', 'right'], to: ['student', 'left'], ends: ['1', '1'] },
@@ -488,21 +481,30 @@ export const timetableSchema: SchemaData = {
     { from: ['building', 'right'], to: ['room', 'left'], ends: ['1', 'N'] },
     { from: ['room', 'right'], to: ['schedule', 'left'], ends: ['1', 'N'], via: 642 },
   ],
-  notes: [
-    '나머지 테이블 13개(학사 조직 · 졸업요건 · 필수/선수과목 · 이수 동기화 · 도보 경로 · 저장 시간표 · 강의평)는 자세히 보기에 있습니다.',
-  ],
+  notes: {
+    ko: [
+      '나머지 테이블 13개(학사 조직 · 졸업요건 · 필수/선수과목 · 이수 동기화 · 도보 경로 · 저장 시간표 · 강의평)는 자세히 보기에 있습니다.',
+    ],
+    en: [
+      'The detailed view has the other 13 tables: colleges and departments, graduation rules, required courses and',
+      'prerequisites, course sync, walking routes, saved timetables and course reviews.',
+    ],
+  },
 };
 
 // 수원대 스마트 시간표 자세히 보기: SQLAlchemy ORM 모델 23개 전체.
 export const timetableSchemaFull: SchemaData = {
   id: 'timetable-schema-full',
-  label: '수원대 스마트 시간표 데이터 모델 (ORM 모델 23개)',
+  label: {
+    ko: '수원대 스마트 시간표 데이터 모델 (ORM 모델 23개)',
+    en: 'Suwon Smart Timetable data model (23 ORM models)',
+  },
   width: 956,
   tables: [
     {
       id: 'user',
       name: 'User',
-      note: 'users · 계정',
+      note: { ko: 'users · 계정', en: 'users' },
       x: 8,
       y: 20,
       w: 206,
@@ -518,7 +520,7 @@ export const timetableSchemaFull: SchemaData = {
       id: 'completedEntry',
       name: 'CompletedCourseEntry',
       nameSize: 11.5,
-      note: '필수과목 체크 동기화',
+      note: { ko: '필수과목 체크 동기화', en: 'Required course checks' },
       x: 8,
       y: 190,
       w: 206,
@@ -533,7 +535,7 @@ export const timetableSchemaFull: SchemaData = {
       id: 'gradeSem',
       name: 'GradeHistorySemester',
       nameSize: 11.5,
-      note: '학기별 성적표',
+      note: { ko: '학기별 성적표', en: 'Transcripts by semester' },
       x: 8,
       y: 342,
       w: 206,
@@ -548,7 +550,7 @@ export const timetableSchemaFull: SchemaData = {
       id: 'gradeItem',
       name: 'GradeHistoryItem',
       nameSize: 12,
-      note: '학기별 수강 과목',
+      note: { ko: '학기별 수강 과목', en: 'Courses by semester' },
       x: 8,
       y: 516,
       w: 206,
@@ -563,7 +565,7 @@ export const timetableSchemaFull: SchemaData = {
     {
       id: 'review',
       name: 'Review',
-      note: 'reviews · 강의평 (외래 키 없음)',
+      note: { ko: 'reviews · 강의평 (외래 키 없음)', en: 'reviews · no foreign keys' },
       x: 8,
       y: 700,
       w: 206,
@@ -577,7 +579,7 @@ export const timetableSchemaFull: SchemaData = {
     {
       id: 'college',
       name: 'College',
-      note: 'colleges · 단과대학',
+      note: { ko: 'colleges · 단과대학', en: 'colleges' },
       x: 8,
       y: 914,
       w: 206,
@@ -589,12 +591,12 @@ export const timetableSchemaFull: SchemaData = {
     {
       id: 'student',
       name: 'Student',
-      note: 'students · 학생',
+      note: { ko: 'students · 학생', en: 'students' },
       x: 254,
       y: 20,
       w: 198,
       columns: [
-        { name: 'id (학번)', key: 'PK' },
+        { name: { ko: 'id (학번)', en: 'id (student no.)' }, key: 'PK' },
         { name: 'user_id', key: 'FK' },
         { name: 'college' },
         { name: 'department · major' },
@@ -605,7 +607,7 @@ export const timetableSchemaFull: SchemaData = {
     {
       id: 'credits',
       name: 'StudentCredits',
-      note: '이수 학점 직접 입력값',
+      note: { ko: '이수 학점 직접 입력값', en: 'Credits entered by hand' },
       x: 254,
       y: 230,
       w: 198,
@@ -621,7 +623,7 @@ export const timetableSchemaFull: SchemaData = {
       id: 'rec',
       name: 'TimetableRecommendation',
       nameSize: 11.5,
-      note: '시간표 추천 요청',
+      note: { ko: '시간표 추천 요청', en: 'Recommendation requests' },
       x: 254,
       y: 398,
       w: 198,
@@ -636,7 +638,7 @@ export const timetableSchemaFull: SchemaData = {
       id: 'plan',
       name: 'RecommendationPlan',
       nameSize: 12,
-      note: '추천안 · 최대 3안',
+      note: { ko: '추천안 · 최대 3안', en: 'Suggestions · up to three' },
       x: 254,
       y: 570,
       w: 198,
@@ -650,7 +652,7 @@ export const timetableSchemaFull: SchemaData = {
     {
       id: 'saved',
       name: 'SavedTimetable',
-      note: '저장한 시간표',
+      note: { ko: '저장한 시간표', en: 'Saved timetables' },
       x: 254,
       y: 742,
       w: 198,
@@ -665,33 +667,25 @@ export const timetableSchemaFull: SchemaData = {
     {
       id: 'department',
       name: 'Department',
-      note: 'departments · 학부·학과',
+      note: { ko: 'departments · 학부·학과', en: 'departments' },
       x: 254,
       y: 914,
       w: 198,
-      columns: [
-        { name: 'id', key: 'PK' },
-        { name: 'college_id', key: 'FK' },
-        { name: 'name' },
-      ],
+      columns: [{ name: 'id', key: 'PK' }, { name: 'college_id', key: 'FK' }, { name: 'name' }],
     },
     {
       id: 'history',
       name: 'CourseHistory',
-      note: '학생별 이수 상태',
+      note: { ko: '학생별 이수 상태', en: 'Course status by student' },
       x: 492,
       y: 20,
       w: 202,
-      columns: [
-        { name: 'student_id', key: 'PK' },
-        { name: 'course_id', key: 'PK' },
-        { name: 'status' },
-      ],
+      columns: [{ name: 'student_id', key: 'PK' }, { name: 'course_id', key: 'PK' }, { name: 'status' }],
     },
     {
       id: 'reqCourse',
       name: 'RequiredCourse',
-      note: '학과별 필수과목',
+      note: { ko: '학과별 필수과목', en: 'Required courses' },
       x: 492,
       y: 156,
       w: 202,
@@ -705,7 +699,7 @@ export const timetableSchemaFull: SchemaData = {
     {
       id: 'prereq',
       name: 'Prerequisite',
-      note: '선수과목 (강좌 자기 참조)',
+      note: { ko: '선수과목 (강좌 자기 참조)', en: 'Prerequisites (self-reference)' },
       x: 492,
       y: 310,
       w: 202,
@@ -717,7 +711,7 @@ export const timetableSchemaFull: SchemaData = {
     {
       id: 'planCourse',
       name: 'PlanCourse',
-      note: '추천안에 담긴 강좌',
+      note: { ko: '추천안에 담긴 강좌', en: 'Courses in a suggestion' },
       x: 492,
       y: 428,
       w: 202,
@@ -729,7 +723,7 @@ export const timetableSchemaFull: SchemaData = {
     {
       id: 'building',
       name: 'Building',
-      note: 'buildings · 캠퍼스 건물',
+      note: { ko: 'buildings · 캠퍼스 건물', en: 'buildings' },
       x: 492,
       y: 556,
       w: 202,
@@ -743,33 +737,25 @@ export const timetableSchemaFull: SchemaData = {
     {
       id: 'room',
       name: 'Room',
-      note: 'rooms · 강의실',
+      note: { ko: 'rooms · 강의실', en: 'rooms · classrooms' },
       x: 492,
       y: 730,
       w: 202,
-      columns: [
-        { name: 'room_id', key: 'PK' },
-        { name: 'building_id', key: 'FK' },
-        { name: 'name · capacity' },
-      ],
+      columns: [{ name: 'room_id', key: 'PK' }, { name: 'building_id', key: 'FK' }, { name: 'name · capacity' }],
     },
     {
       id: 'major',
       name: 'Major',
-      note: 'majors · 전공',
+      note: { ko: 'majors · 전공', en: 'majors' },
       x: 492,
       y: 914,
       w: 202,
-      columns: [
-        { name: 'id', key: 'PK' },
-        { name: 'department_id', key: 'FK' },
-        { name: 'name' },
-      ],
+      columns: [{ name: 'id', key: 'PK' }, { name: 'department_id', key: 'FK' }, { name: 'name' }],
     },
     {
       id: 'course',
       name: 'Course',
-      note: '개설 강좌 · 분반마다 한 행',
+      note: { ko: '개설 강좌 · 분반마다 한 행', en: 'Courses · one row per section' },
       x: 734,
       y: 20,
       w: 214,
@@ -788,7 +774,7 @@ export const timetableSchemaFull: SchemaData = {
     {
       id: 'schedule',
       name: 'CourseSchedule',
-      note: '요일 · 교시 · 강의실',
+      note: { ko: '요일 · 교시 · 강의실', en: 'Day · period · room' },
       x: 734,
       y: 284,
       w: 214,
@@ -805,7 +791,7 @@ export const timetableSchemaFull: SchemaData = {
     {
       id: 'walkEdge',
       name: 'WalkEdge',
-      note: '건물 간 도보 경로',
+      note: { ko: '건물 간 도보 경로', en: 'Walking routes' },
       x: 734,
       y: 556,
       w: 214,
@@ -821,7 +807,7 @@ export const timetableSchemaFull: SchemaData = {
       id: 'gradReq',
       name: 'GraduationRequirement',
       nameSize: 12,
-      note: '학과별 졸업요건 학점',
+      note: { ko: '학과별 졸업요건 학점', en: 'Credits to graduate' },
       x: 734,
       y: 756,
       w: 214,
@@ -857,26 +843,37 @@ export const timetableSchemaFull: SchemaData = {
     { from: ['college', 'right'], to: ['department', 'left'], ends: ['1', 'N'] },
     { from: ['department', 'right'], to: ['major', 'left'], ends: ['1', 'N'] },
   ],
-  notes: [
-    'CourseHistory · Prerequisite · PlanCourse 는 두 외래 키를 묶은 복합 기본 키 테이블이며, SavedTimetable 은 추천 요청(recommendation_id)도 함께 참조합니다.',
-    'GraduationRequirement 는 학과명 문자열로 대조하고, Review 는 외래 키 없이 (과목명, 교수명) 조합을 서버에서 개설강좌와 확인한 뒤 저장합니다.',
-  ],
+  notes: {
+    ko: [
+      'CourseHistory · Prerequisite · PlanCourse 는 두 외래 키를 묶은 복합 기본 키 테이블이며, SavedTimetable 은 추천 요청(recommendation_id)도 함께 참조합니다.',
+      'GraduationRequirement 는 학과명 문자열로 대조하고, Review 는 외래 키 없이 (과목명, 교수명) 조합을 서버에서 개설강좌와 확인한 뒤 저장합니다.',
+    ],
+    en: [
+      'CourseHistory, Prerequisite and PlanCourse use two foreign keys as a composite primary key.',
+      'SavedTimetable also references the recommendation request (recommendation_id).',
+      'GraduationRequirement is matched by department name. Review has no foreign key: the server checks the',
+      '(course, professor) pair against the course catalog before saving it.',
+    ],
+  },
 };
 
 // 간단히 보기: 지원과 현장 인증에 관련된 표 7개. 페이지에서 처음에 보이는 그림이다.
 export const dongguramiSchema: SchemaData = {
   id: 'donggurami-schema',
-  label: '동구라미 데이터 모델 중 지원과 현장 인증 부분',
+  label: {
+    ko: '동구라미 데이터 모델 중 지원과 현장 인증 부분',
+    en: 'Donggurami data model: applications and event check-in',
+  },
   width: 800,
   tables: [
-    { id: 'user', name: 'User', note: '학생 계정', x: 8, y: 20, w: 172 },
-    { id: 'profile', name: 'Profile', note: '회원 정보', x: 212, y: 20, w: 172 },
-    { id: 'members', name: 'ClubMembers', note: '동아리 부원', x: 416, y: 20, w: 172 },
-    { id: 'club', name: 'Club', note: '동아리', x: 620, y: 20, w: 172 },
+    { id: 'user', name: 'User', note: { ko: '학생 계정', en: 'Student accounts' }, x: 8, y: 20, w: 172 },
+    { id: 'profile', name: 'Profile', note: { ko: '회원 정보', en: 'Member profiles' }, x: 212, y: 20, w: 172 },
+    { id: 'members', name: 'ClubMembers', note: { ko: '동아리 부원', en: 'Club members' }, x: 416, y: 20, w: 172 },
+    { id: 'club', name: 'Club', note: { ko: '동아리', en: 'Clubs' }, x: 620, y: 20, w: 172 },
     {
       id: 'event',
       name: 'EventVerification',
-      note: '행사 현장 인증 이력',
+      note: { ko: '행사 현장 인증 이력', en: 'Event check-ins' },
       x: 8,
       y: 116,
       w: 172,
@@ -885,7 +882,7 @@ export const dongguramiSchema: SchemaData = {
     {
       id: 'aplict',
       name: 'Aplict',
-      note: '지원 기록',
+      note: { ko: '지원 기록', en: 'Applications' },
       x: 416,
       y: 116,
       w: 172,
@@ -897,7 +894,14 @@ export const dongguramiSchema: SchemaData = {
         { name: 'uk_aplict_active', key: 'UQ' },
       ],
     },
-    { id: 'leader', name: 'Leader', note: '동아리 회장 계정', x: 620, y: 116, w: 172 },
+    {
+      id: 'leader',
+      name: 'Leader',
+      note: { ko: '동아리 회장 계정', en: 'Club president accounts' },
+      x: 620,
+      y: 116,
+      w: 172,
+    },
   ],
   links: [
     { from: ['user', 'right'], to: ['profile', 'left'], ends: ['1', '1'] },
@@ -907,25 +911,33 @@ export const dongguramiSchema: SchemaData = {
     { from: ['aplict', 'right'], to: ['club', 'left'], ends: ['N', ''] },
     { from: ['club', 'bottom'], to: ['leader', 'top'], ends: ['1', '1'] },
   ],
-  notes: [
-    'uk_aplict_active = UNIQUE(club_id, profile_id, active_flag). active_flag 는 처리 전이면 1, 처리된 뒤에는 NULL이 되는 생성 컬럼입니다.',
-    'EventVerification 은 외래 키 없이 UUID 값으로 사용자와 동아리를 가리킵니다.',
-    '나머지 테이블 15개는 자세히 보기에 있습니다.',
-  ],
+  notes: {
+    ko: [
+      'uk_aplict_active = UNIQUE(club_id, profile_id, active_flag). active_flag 는 처리 전이면 1, 처리된 뒤에는 NULL이 되는 생성 컬럼입니다.',
+      'EventVerification 은 외래 키 없이 UUID 값으로 사용자와 동아리를 가리킵니다.',
+      '나머지 테이블 15개는 자세히 보기에 있습니다.',
+    ],
+    en: [
+      'uk_aplict_active = UNIQUE(club_id, profile_id, active_flag). active_flag is a generated column:',
+      '1 while an application is pending, NULL once it has been processed.',
+      'EventVerification has no foreign keys. It points to the user and the club by UUID.',
+      'The detailed view has the other 15 tables.',
+    ],
+  },
 };
 
 // 자세히 보기: 2025년 10월 코드의 엔티티 22개 전체. 네 줄로 놓았다(x = 8, 212, 416, 620, 폭 172).
 // Club 으로 가는 선은 셋째·넷째 줄 사이(x 606)와 오른쪽 바깥(x 812)에 모은다.
 export const dongguramiSchemaFull: SchemaData = {
   id: 'donggurami-schema-full',
-  label: '동구라미 데이터 모델 (테이블 22개)',
+  label: { ko: '동구라미 데이터 모델 (테이블 22개)', en: 'Donggurami data model (22 tables)' },
   width: 820,
   tables: [
     // 첫째 줄: 계정, 인증 코드, 공지 작성자
     {
       id: 'user',
       name: 'User',
-      note: '학생 계정',
+      note: { ko: '학생 계정', en: 'Student accounts' },
       x: 8,
       y: 20,
       w: 172,
@@ -940,7 +952,7 @@ export const dongguramiSchemaFull: SchemaData = {
     {
       id: 'authToken',
       name: 'AuthToken',
-      note: '비밀번호 찾기 인증 코드',
+      note: { ko: '비밀번호 찾기 인증 코드', en: 'Password reset codes' },
       x: 8,
       y: 190,
       w: 172,
@@ -949,7 +961,7 @@ export const dongguramiSchemaFull: SchemaData = {
     {
       id: 'withdrawalToken',
       name: 'WithdrawalToken',
-      note: '회원 탈퇴 인증 코드',
+      note: { ko: '회원 탈퇴 인증 코드', en: 'Account deletion codes' },
       x: 8,
       y: 306,
       w: 172,
@@ -958,20 +970,16 @@ export const dongguramiSchemaFull: SchemaData = {
     {
       id: 'emailToken',
       name: 'EmailToken',
-      note: '가입 메일 인증',
+      note: { ko: '가입 메일 인증', en: 'Sign-up email checks' },
       x: 8,
       y: 422,
       w: 172,
-      columns: [
-        { name: 'email', key: 'UQ' },
-        { name: 'email_token_uuid', key: 'UQ' },
-        { name: 'is_verified' },
-      ],
+      columns: [{ name: 'email', key: 'UQ' }, { name: 'email_token_uuid', key: 'UQ' }, { name: 'is_verified' }],
     },
     {
       id: 'floorPhoto',
       name: 'FloorPhoto',
-      note: '동아리방 층별 도면',
+      note: { ko: '동아리방 층별 도면', en: 'Club room floor plans' },
       x: 8,
       y: 556,
       w: 172,
@@ -980,7 +988,7 @@ export const dongguramiSchemaFull: SchemaData = {
     {
       id: 'admin',
       name: 'Admin',
-      note: '동아리연합회 계정',
+      note: { ko: '동아리연합회 계정', en: 'Club union accounts' },
       x: 8,
       y: 656,
       w: 172,
@@ -991,7 +999,7 @@ export const dongguramiSchemaFull: SchemaData = {
     {
       id: 'profile',
       name: 'Profile',
-      note: '회원 정보',
+      note: { ko: '회원 정보', en: 'Member profiles' },
       x: 212,
       y: 20,
       w: 172,
@@ -1007,7 +1015,7 @@ export const dongguramiSchemaFull: SchemaData = {
     {
       id: 'event',
       name: 'EventVerification',
-      note: '행사 현장 인증 이력',
+      note: { ko: '행사 현장 인증 이력', en: 'Event check-ins' },
       x: 212,
       y: 208,
       w: 172,
@@ -1022,7 +1030,7 @@ export const dongguramiSchemaFull: SchemaData = {
     {
       id: 'memberTemp',
       name: 'ClubMemberTemp',
-      note: '기존 부원 가입 요청',
+      note: { ko: '기존 부원 가입 요청', en: 'Requests by current members' },
       x: 212,
       y: 378,
       w: 172,
@@ -1035,7 +1043,7 @@ export const dongguramiSchemaFull: SchemaData = {
     {
       id: 'category',
       name: 'ClubCategory',
-      note: '카테고리',
+      note: { ko: '카테고리', en: 'Categories' },
       x: 212,
       y: 512,
       w: 172,
@@ -1048,7 +1056,7 @@ export const dongguramiSchemaFull: SchemaData = {
     {
       id: 'notice',
       name: 'Notice',
-      note: '공지',
+      note: { ko: '공지', en: 'Notices' },
       x: 212,
       y: 656,
       w: 172,
@@ -1063,7 +1071,7 @@ export const dongguramiSchemaFull: SchemaData = {
     {
       id: 'members',
       name: 'ClubMembers',
-      note: '동아리 부원',
+      note: { ko: '동아리 부원', en: 'Club members' },
       x: 416,
       y: 20,
       w: 172,
@@ -1076,7 +1084,7 @@ export const dongguramiSchemaFull: SchemaData = {
     {
       id: 'aplict',
       name: 'Aplict',
-      note: '지원 기록',
+      note: { ko: '지원 기록', en: 'Applications' },
       x: 416,
       y: 154,
       w: 172,
@@ -1094,7 +1102,7 @@ export const dongguramiSchemaFull: SchemaData = {
       id: 'accountStatus',
       name: 'ClubMemberAccountStatus',
       nameSize: 11.5,
-      note: '동아리별 가입 승인 대기',
+      note: { ko: '동아리별 가입 승인 대기', en: 'Pending approvals by club' },
       x: 416,
       y: 378,
       w: 172,
@@ -1106,7 +1114,7 @@ export const dongguramiSchemaFull: SchemaData = {
     {
       id: 'mapping',
       name: 'ClubCategoryMapping',
-      note: '동아리와 카테고리 연결',
+      note: { ko: '동아리와 카테고리 연결', en: 'Links clubs to categories' },
       x: 416,
       y: 512,
       w: 172,
@@ -1118,7 +1126,7 @@ export const dongguramiSchemaFull: SchemaData = {
     {
       id: 'noticePhoto',
       name: 'NoticePhoto',
-      note: '공지 사진',
+      note: { ko: '공지 사진', en: 'Notice photos' },
       x: 416,
       y: 656,
       w: 172,
@@ -1129,7 +1137,7 @@ export const dongguramiSchemaFull: SchemaData = {
     {
       id: 'club',
       name: 'Club',
-      note: '동아리',
+      note: { ko: '동아리', en: 'Clubs' },
       x: 620,
       y: 20,
       w: 172,
@@ -1144,7 +1152,7 @@ export const dongguramiSchemaFull: SchemaData = {
     {
       id: 'leader',
       name: 'Leader',
-      note: '동아리 회장 계정',
+      note: { ko: '동아리 회장 계정', en: 'Club president accounts' },
       x: 620,
       y: 190,
       w: 172,
@@ -1158,7 +1166,7 @@ export const dongguramiSchemaFull: SchemaData = {
     {
       id: 'intro',
       name: 'ClubIntro',
-      note: '소개 글 · 모집 글',
+      note: { ko: '소개 글 · 모집 글', en: 'Introduction · recruitment' },
       x: 620,
       y: 342,
       w: 172,
@@ -1172,7 +1180,7 @@ export const dongguramiSchemaFull: SchemaData = {
     {
       id: 'introPhoto',
       name: 'ClubIntroPhoto',
-      note: '소개 사진',
+      note: { ko: '소개 사진', en: 'Introduction photos' },
       x: 620,
       y: 510,
       w: 172,
@@ -1181,7 +1189,7 @@ export const dongguramiSchemaFull: SchemaData = {
     {
       id: 'mainPhoto',
       name: 'ClubMainPhoto',
-      note: '대표 사진',
+      note: { ko: '대표 사진', en: 'Main photos' },
       x: 620,
       y: 626,
       w: 172,
@@ -1190,7 +1198,7 @@ export const dongguramiSchemaFull: SchemaData = {
     {
       id: 'hashtag',
       name: 'ClubHashtag',
-      note: '해시태그',
+      note: { ko: '해시태그', en: 'Hashtags' },
       x: 620,
       y: 724,
       w: 172,
@@ -1217,63 +1225,72 @@ export const dongguramiSchemaFull: SchemaData = {
     { from: ['admin', 'right'], to: ['notice', 'left'], ends: ['1', 'N'] },
     { from: ['notice', 'right'], to: ['noticePhoto', 'left'], ends: ['1', 'N'] },
   ],
-  notes: [
-    'uk_aplict_active = UNIQUE(club_id, profile_id, active_flag). active_flag 는 처리 전이면 1, 처리된 뒤에는 NULL이 되는 생성 컬럼입니다.',
-    'EventVerification 은 외래 키 없이 UUID 값으로 사용자와 동아리를 가리킵니다.',
-    'AuthToken 과 WithdrawalToken 의 user_uuid 는 User 의 uuid 를 참조합니다.',
-    '모든 테이블에 자동 증가 숫자 기본 키가 있으며, 그림에는 다른 테이블이 참조하는 기본 키만 적었습니다.',
-  ],
+  notes: {
+    ko: [
+      'uk_aplict_active = UNIQUE(club_id, profile_id, active_flag). active_flag 는 처리 전이면 1, 처리된 뒤에는 NULL이 되는 생성 컬럼입니다.',
+      'EventVerification 은 외래 키 없이 UUID 값으로 사용자와 동아리를 가리킵니다.',
+      'AuthToken 과 WithdrawalToken 의 user_uuid 는 User 의 uuid 를 참조합니다.',
+      '모든 테이블에 자동 증가 숫자 기본 키가 있으며, 그림에는 다른 테이블이 참조하는 기본 키만 적었습니다.',
+    ],
+    en: [
+      'uk_aplict_active = UNIQUE(club_id, profile_id, active_flag). active_flag is a generated column:',
+      '1 while an application is pending, NULL once it has been processed.',
+      'EventVerification has no foreign keys. It points to the user and the club by UUID.',
+      'user_uuid in AuthToken and WithdrawalToken references uuid in User.',
+      'Every table has an auto-increment primary key. Only the keys referenced by other tables are shown.',
+    ],
+  },
 };
 
 // 지능형SW융합대학 소개 웹사이트: 학부 대항 실시간 클릭 점수 단일 테이블.
 export const suwonSchema: SchemaData = {
   id: 'suwon-schema',
-  label: '지능형SW융합대학 소개 웹사이트 데이터 모델',
+  label: { ko: '지능형SW융합대학 소개 웹사이트 데이터 모델', en: 'College website data model' },
   width: 760,
   tables: [
     {
       id: 'click',
       name: 'click_table',
-      note: '학부별 누적 클릭 점수 · 3행',
+      note: { ko: '학부별 누적 클릭 점수 · 3행', en: 'Total clicks by division · 3 rows' },
       x: 12,
       y: 18,
       w: 248,
-      columns: [
-        { name: 'click_id', key: 'PK' },
-        { name: 'major' },
-        { name: 'click_num' },
-      ],
+      columns: [{ name: 'click_id', key: 'PK' }, { name: 'major' }, { name: 'click_num' }],
     },
   ],
-  notes: [
-    '서버 시작 시 테이블이 비어 있을 때만 3개 학부(정보통신·데이터과학·컴퓨터)를 넣고, 클릭마다 UPDATE ... SET click_num = click_num + 1 로 점수를 올립니다.',
-    '학과·졸업요건·건물 좌표는 프론트 정적 파일에, 건물 25곳 도보 시간표와 요청 제한 카운터는 서버 메모리에 두었습니다.',
-  ],
+  notes: {
+    ko: [
+      '서버 시작 시 테이블이 비어 있을 때만 3개 학부(정보통신·데이터과학·컴퓨터)를 넣고, 클릭마다 UPDATE ... SET click_num = click_num + 1 로 점수를 올립니다.',
+      '학과·졸업요건·건물 좌표는 프론트 정적 파일에, 건물 25곳 도보 시간표와 요청 제한 카운터는 서버 메모리에 두었습니다.',
+    ],
+    en: [
+      'At startup, the server adds the three divisions (ICT, data science, computer science) only if the table is empty.',
+      'Each click runs UPDATE ... SET click_num = click_num + 1.',
+      'Departments, graduation rules and building coordinates are static files in the frontend. Walking times',
+      'between 25 buildings and the request counters are kept in server memory.',
+    ],
+  },
 };
 
 // easyGym 간단히 보기: 회원권 결제·환불과 후기 핵심 테이블 4개.
 export const easygymSchema: SchemaData = {
   id: 'easygym-schema',
-  label: 'easyGym 데이터 모델 중 결제와 후기 부분',
+  label: { ko: 'easyGym 데이터 모델 중 결제와 후기 부분', en: 'easyGym data model: payments and reviews' },
   width: 760,
   tables: [
     {
       id: 'member',
       name: 'member_tbl',
-      note: '일반 회원',
+      note: { ko: '일반 회원', en: 'Members' },
       x: 20,
       y: 64,
       w: 196,
-      columns: [
-        { name: 'memberNo', key: 'PK' },
-        { name: 'memberId', key: 'UQ' },
-        { name: 'memberPoints' },
-      ],
+      columns: [{ name: 'memberNo', key: 'PK' }, { name: 'memberId', key: 'UQ' }, { name: 'memberPoints' }],
     },
     {
       id: 'payform',
       name: 'payform_tbl',
-      note: '회원권 결제 · 환불',
+      note: { ko: '회원권 결제 · 환불', en: 'Payments · refunds' },
       x: 260,
       y: 20,
       w: 212,
@@ -1290,20 +1307,16 @@ export const easygymSchema: SchemaData = {
     {
       id: 'detail',
       name: 'detail_tbl',
-      note: '운동시설',
+      note: { ko: '운동시설', en: 'Gyms' },
       x: 516,
       y: 20,
       w: 224,
-      columns: [
-        { name: 'detailNo', key: 'PK' },
-        { name: 'operatorNo', key: 'FK' },
-        { name: 'detailMonthlyPrice' },
-      ],
+      columns: [{ name: 'detailNo', key: 'PK' }, { name: 'operatorNo', key: 'FK' }, { name: 'detailMonthlyPrice' }],
     },
     {
       id: 'review',
       name: 'detailreview_tbl',
-      note: '구매자 시설 후기',
+      note: { ko: '구매자 시설 후기', en: 'Reviews by buyers' },
       x: 516,
       y: 222,
       w: 224,
@@ -1322,21 +1335,27 @@ export const easygymSchema: SchemaData = {
     { from: ['payform', 'bottom'], to: ['review', 'left'], ends: ['1', 'N'] },
     { from: ['detail', 'bottom'], to: ['review', 'top'], ends: ['1', 'N'] },
   ],
-  notes: [
-    '나머지 테이블 11개(사업자 · 관리자 · 카카오 연동 · 시설 사진 · 찜 · 신고 · 자유게시판 · 공지사항)는 자세히 보기에 있습니다.',
-  ],
+  notes: {
+    ko: [
+      '나머지 테이블 11개(사업자 · 관리자 · 카카오 연동 · 시설 사진 · 찜 · 신고 · 자유게시판 · 공지사항)는 자세히 보기에 있습니다.',
+    ],
+    en: [
+      'The detailed view has the other 11 tables: owners, admins, Kakao sign-in, gym photos, saved gyms, reports,',
+      'the community board and notices.',
+    ],
+  },
 };
 
 // easyGym 자세히 보기: MyBatis 매퍼와 데모 초기화 기준 테이블 15개 전체.
 export const easygymSchemaFull: SchemaData = {
   id: 'easygym-schema-full',
-  label: 'easyGym 데이터 모델 (테이블 15개)',
+  label: { ko: 'easyGym 데이터 모델 (테이블 15개)', en: 'easyGym data model (15 tables)' },
   width: 910,
   tables: [
     {
       id: 'member',
       name: 'member_tbl',
-      note: '일반 회원',
+      note: { ko: '일반 회원', en: 'Members' },
       x: 8,
       y: 20,
       w: 190,
@@ -1353,7 +1372,7 @@ export const easygymSchemaFull: SchemaData = {
     {
       id: 'freeboard',
       name: 'freeboard_tbl',
-      note: '자유게시판 게시글',
+      note: { ko: '자유게시판 게시글', en: 'Board posts' },
       x: 8,
       y: 248,
       w: 190,
@@ -1369,7 +1388,7 @@ export const easygymSchemaFull: SchemaData = {
     {
       id: 'kakao',
       name: 'kakao_tbl',
-      note: '카카오 로그인 연동',
+      note: { ko: '카카오 로그인 연동', en: 'Kakao sign-in' },
       x: 8,
       y: 444,
       w: 190,
@@ -1383,21 +1402,16 @@ export const easygymSchemaFull: SchemaData = {
     {
       id: 'admin',
       name: 'admin_tbl',
-      note: '관리자 계정',
+      note: { ko: '관리자 계정', en: 'Admin accounts' },
       x: 8,
       y: 600,
       w: 190,
-      columns: [
-        { name: 'adminNo', key: 'PK' },
-        { name: 'adminId' },
-        { name: 'adminPhone' },
-        { name: 'adminEmail' },
-      ],
+      columns: [{ name: 'adminNo', key: 'PK' }, { name: 'adminId' }, { name: 'adminPhone' }, { name: 'adminEmail' }],
     },
     {
       id: 'payform',
       name: 'payform_tbl',
-      note: '회원권 결제 · 환불',
+      note: { ko: '회원권 결제 · 환불', en: 'Payments · refunds' },
       x: 238,
       y: 20,
       w: 194,
@@ -1416,7 +1430,7 @@ export const easygymSchemaFull: SchemaData = {
     {
       id: 'review',
       name: 'detailreview_tbl',
-      note: '구매자 시설 후기',
+      note: { ko: '구매자 시설 후기', en: 'Reviews by buyers' },
       x: 238,
       y: 284,
       w: 194,
@@ -1433,7 +1447,7 @@ export const easygymSchemaFull: SchemaData = {
     {
       id: 'dibs',
       name: 'detaildibs_tbl',
-      note: '운동시설 찜',
+      note: { ko: '운동시설 찜', en: 'Saved gyms' },
       x: 238,
       y: 494,
       w: 194,
@@ -1446,7 +1460,7 @@ export const easygymSchemaFull: SchemaData = {
     {
       id: 'fbanswer',
       name: 'fbanswer_tbl',
-      note: '자유게시판 댓글',
+      note: { ko: '자유게시판 댓글', en: 'Board comments' },
       x: 238,
       y: 632,
       w: 194,
@@ -1461,7 +1475,7 @@ export const easygymSchemaFull: SchemaData = {
     {
       id: 'fboardimage',
       name: 'fboardimage_tbl',
-      note: '자유게시판 첨부 사진',
+      note: { ko: '자유게시판 첨부 사진', en: 'Board photos' },
       x: 238,
       y: 804,
       w: 194,
@@ -1475,7 +1489,7 @@ export const easygymSchemaFull: SchemaData = {
     {
       id: 'detail',
       name: 'detail_tbl',
-      note: '운동시설',
+      note: { ko: '운동시설', en: 'Gyms' },
       x: 472,
       y: 20,
       w: 202,
@@ -1493,7 +1507,7 @@ export const easygymSchemaFull: SchemaData = {
     {
       id: 'detailimage',
       name: 'detailimage_tbl',
-      note: '시설 등록 사진',
+      note: { ko: '시설 등록 사진', en: 'Gym photos' },
       x: 472,
       y: 266,
       w: 202,
@@ -1507,7 +1521,7 @@ export const easygymSchemaFull: SchemaData = {
     {
       id: 'report',
       name: 'detailreport_tbl',
-      note: '구매자 시설 신고',
+      note: { ko: '구매자 시설 신고', en: 'Reports by buyers' },
       x: 472,
       y: 422,
       w: 202,
@@ -1523,7 +1537,7 @@ export const easygymSchemaFull: SchemaData = {
     {
       id: 'notice',
       name: 'notice_tbl',
-      note: '공지사항',
+      note: { ko: '공지사항', en: 'Notices' },
       x: 472,
       y: 644,
       w: 202,
@@ -1539,7 +1553,7 @@ export const easygymSchemaFull: SchemaData = {
     {
       id: 'operators',
       name: 'operators_tbl',
-      note: '사업자 회원',
+      note: { ko: '사업자 회원', en: 'Gym owners' },
       x: 714,
       y: 20,
       w: 188,
@@ -1554,7 +1568,7 @@ export const easygymSchemaFull: SchemaData = {
     {
       id: 'noticeimage',
       name: 'noticeimage_tbl',
-      note: '공지사항 첨부 사진',
+      note: { ko: '공지사항 첨부 사진', en: 'Notice photos' },
       x: 714,
       y: 644,
       w: 188,
@@ -1583,8 +1597,15 @@ export const easygymSchemaFull: SchemaData = {
     { from: ['freeboard', 'right'], to: ['fboardimage', 'left'], ends: ['1', 'N'], via: 224 },
     { from: ['notice', 'right'], to: ['noticeimage', 'left'], ends: ['1', 'N'] },
   ],
-  notes: [
-    'payform_tbl 은 회원권 결제 상태(이용 중 · 환불 취소)와 사용 포인트를 기록하며, 시설 후기(detailreview_tbl)는 실제 구매 내역과 연결됩니다.',
-    '회원(member_tbl) · 사업자(operators_tbl) · 관리자(admin_tbl) 계정을 역할별 테이블로 나누어 관리합니다.',
-  ],
+  notes: {
+    ko: [
+      'payform_tbl 은 회원권 결제 상태(이용 중 · 환불 취소)와 사용 포인트를 기록하며, 시설 후기(detailreview_tbl)는 실제 구매 내역과 연결됩니다.',
+      '회원(member_tbl) · 사업자(operators_tbl) · 관리자(admin_tbl) 계정을 역할별 테이블로 나누어 관리합니다.',
+    ],
+    en: [
+      'payform_tbl stores the payment status (active or refunded) and the points used. Gym reviews (detailreview_tbl)',
+      'are linked to real purchases.',
+      'Member (member_tbl), owner (operators_tbl) and admin (admin_tbl) accounts are kept in separate tables.',
+    ],
+  },
 };

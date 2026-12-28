@@ -1,0 +1,28 @@
+---
+// 메인 페이지와 프로젝트 상세 페이지 맨 아래의 연락처 구역
+import CopyEmail from './CopyEmail.astro';
+import Title from './Title.astro';
+import { profile } from '../data/projects';
+import { inLang, langOf } from '../i18n';
+
+const invitation = inLang(
+  {
+    ko: '궁금한 점이나 제안이 있다면 편하게 메일을 보내 주세요.',
+    en: 'If you have a question or a suggestion, feel free to email me.',
+  },
+  langOf(Astro),
+);
+---
+
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="wrap block contact-inner">
+    <div>
+      <Title id="contact-title" en="Contact" ko="연락처" />
+      <p>{invitation}</p>
+    </div>
+    <div class="address">
+      <a class="address-mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+      <CopyEmail round />
+    </div>
+  </div>
+</section>

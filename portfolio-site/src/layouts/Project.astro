@@ -1,12 +1,19 @@
 ---
 import Base from './Base.astro';
+import AwardBadge from '../components/AwardBadge.astro';
 import Icon from '../components/Icon.astro';
 import Lightbox from '../components/Lightbox.astro';
 import LinkButtons from '../components/LinkButtons.astro';
+import ProjectCover from '../components/ProjectCover.astro';
 import Slider from '../components/Slider.astro';
+import TalkingPicture from '../components/TalkingPicture.astro';
+import Title from '../components/Title.astro';
 import { allProjects, findAward, findProject, isMainProject, profile } from '../data/projects';
 import { shotSets } from '../data/shots';
-import { imageUrl } from '../lib/paths';
+import { inLang, langOf, pageUrl } from '../i18n';
+import { englishHeadings } from '../i18n/headings';
+import type { IconName } from '../lib/icons';
+import { keepDots, keepDotsInHtml } from '../lib/text';
 
 interface MetaRow {
   label: string;
@@ -15,161 +22,194 @@ interface MetaRow {
 
 interface Props {
   frontmatter: {
-    /** src/data/projects.ts 의 key. 제목·분야·링크·사진·이전/다음 프로젝트를 가져온다. */
+    /** src/data/projects.ts 의 key. 제목·한 줄 소개·링크·표지·이전/다음 프로젝트를 가져온다. */
     project: string;
     /** 제목 아래 요약. 없으면 projects.ts 의 summary 를 쓴다. */
     lead?: string;
-    /** 이름에 '기간'이나 '역할'이 들어간 줄은 제목 오른쪽에, 나머지는 본문 위 표에 놓는다. */
+    /** 첫 화면 아래 띠에 놓는 핵심 정보. 서너 개가 알맞다. */
     meta?: MetaRow[];
+    /** 첫 화면의 태그에 놓는 사용 기술 */
     stack?: string[];
   };
   headings?: { depth: number; slug: string; text: string }[];
 }
 
 const { frontmatter, headings = [] } = Astro.props;
-const base = import.meta.env.BASE_URL;
+const lang = langOf(Astro);
+const home = pageUrl(lang);
+const { name } = inLang(profile, lang);
+const t = inLang(
+  {
+    site: { ko: `${name} 포트폴리오`, en: `${name} Portfolio` },
+    list: { ko: '프로젝트 목록', en: 'All projects' },
+    stack: { ko: '사용 기술', en: 'Technologies' },
+    period: { ko: '참여 기간', en: 'Period' },
+    role: { ko: '담당 역할', en: 'Role' },
+    toc: { ko: '목차', en: 'Contents' },
+    tocLabel: { ko: '이 프로젝트 목차', en: 'Contents of this project' },
+    all: { ko: '전체 보기', en: 'View all' },
+    prev: { ko: '이전 프로젝트', en: 'Previous project' },
+    next: { ko: '다음 프로젝트', en: 'Next project' },
+  },
+  lang,
+);
 
-const project = findProject(frontmatter.project);
+const project = inLang(findProject(frontmatter.project), lang);
 if (!project) throw new Error(`projects.ts 에 '${frontmatter.project}' 이 없습니다.`);
 const award = findAward(project.key);
+const figureLabel = inLang(
+  {
+    ko: `${project.title} 화면 그림. 누르면 말풍선이 나옵니다.`,
+    en: `Screens of ${project.title}. Press to show a speech bubble.`,
+  },
+  lang,
+);
 
 const lead = frontmatter.lead ?? project.summary;
-const main = isMainProject(project.key);
-const listUrl = `${base}${main ? '#projects' : '#more'}`;
+const listUrl = `${home}${isMainProject(project.key) ? '#projects' : '#more'}`;
 const toc = headings.filter((h) => h.depth === 2);
-
+const stack = frontmatter.stack ?? project.tech;
 const rows = frontmatter.meta ?? [];
-const isHeadline = (row: MetaRow) => /기간|역할/.test(row.label);
-const headline = rows.some(isHeadline)
-  ? rows.filter(isHeadline)
-  : [
-      { label: '참여 기간', value: project.period },
-      { label: '담당 역할', value: project.role },
-    ];
-const facts = rows.filter((row) => !isHeadline(row));
-const stack = frontmatter.stack ?? [];
+// 머리말에 기간과 역할이 없으면 projects.ts 의 값을 보탠다.
+const facts = rows.some((row) => /기간|역할|Period|Role/.test(row.label))
+  ? rows
+  : [...rows, { label: t.period, value: project.period }, { label: t.role, value: project.role }];
+
+const body = keepDotsInHtml(englishHeadings(await Astro.slots.render('default')));
+
+// 핵심 정보의 아이콘은 이름에 들어 있는 말로 고른다.
+const factIcons: [RegExp, IconName][] = [
+  [/기간|Period/, 'calendar'],
+  [/역할|Role/, 'user'],
+  [/규모|인원|Team|Scale/, 'team'],
+  [/품질|Quality/, 'check-square'],
+];
+const factIcon = (label: string): IconName => factIcons.find(([word]) => word.test(label))?.[1] ?? 'layers';
+
+// 제목이 길면 글자를 줄인다. 로마자와 기호는 한글의 절반 남짓한 폭으로 센다.
+const titleWidth = [...project.title].reduce((sum, char) => sum + (/[가-힣]/.test(char) ? 1 : 0.56), 0);
+const titleSize = titleWidth <= 7 ? undefined : titleWidth <= 11 ? 'is-medium' : 'is-long';
+// '수요·공급'처럼 가운뎃점으로 이은 말은 줄이 바뀌면서 갈라지지 않게 묶는다.
+const titleParts = project.title.split(/(\S+·\S+)/);
 
 const index = allProjects.findIndex((item) => item.key === project.key);
-const previous = allProjects[(index - 1 + allProjects.length) % allProjects.length];
-const next = allProjects[(index + 1) % allProjects.length];
+const siblings = inLang(
+  [
+    { label: t.prev, item: allProjects[(index - 1 + allProjects.length) % allProjects.length] },
+    { label: t.next, item: allProjects[(index + 1) % allProjects.length] },
+  ],
+  lang,
+);
 ---
 
-<Base title={`${project.title} · ${profile.name} 포트폴리오`} description={lead}>
-  <div class="wrap detail-main">
-    <nav class="detail-trail" aria-label="현재 위치">
-      <a href={listUrl}>{main ? '대표 프로젝트' : '그 밖의 프로젝트'}</a>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">{project.title}</span>
-    </nav>
-
-    <header class="detail-heading">
-      <div class="detail-heading-copy">
-        <p class="detail-type">
-          <span class="detail-type-rule" aria-hidden="true"></span>
-          {project.service}
-          {
-            project.award &&
-              (award ? (
-                <a
-                  class="detail-award detail-award-link"
-                  href={imageUrl(award.certificate)}
-                  data-zoom
-                  data-title={`${award.date.slice(0, 4)} ${award.name} · ${award.result}`}
-                  data-caption={award.caption}
-                  aria-label={`${award.name} ${project.award} 상장 보기`}
-                  title="상장 크게 보기"
-                >
-                  {project.award}
-                  <Icon name="expand" size={11} />
-                </a>
-              ) : (
-                <span class="detail-award">{project.award}</span>
-              ))
-          }
-        </p>
-        <h1>{project.title}</h1>
-        <p class="detail-deck">{lead}</p>
-      </div>
-      <div class="detail-heading-meta">
-        <dl>
-          {
-            headline.map((row) => (
-              <div>
-                <dt>{row.label}</dt>
-                <dd>{row.value}</dd>
-              </div>
-            ))
-          }
-        </dl>
-        <LinkButtons repos={project.repos} demo={project.demo} apiDocs={project.apiDocs} award={award} />
-        {project.demo?.up && project.demo.note && <p class="detail-note">{project.demo.note}</p>}
+<Base
+  title={`${project.title} · ${t.site}`}
+  description={lead}
+  current="projects"
+  tone={project.tone}
+  contact
+>
+  <article>
+    <header class="project-hero">
+      <div class="wrap project-intro">
+        <div class="project-intro-copy">
+          <a class="text-link" href={listUrl}><Icon name="grid" size={17} />{t.list}</a>
+          <h1 class={titleSize}>
+            {titleParts.map((part) => (part.includes('·') ? <span class="nowrap">{part}</span> : part))}
+          </h1>
+          <p class="project-subtitle">
+            {keepDots(project.service)}
+            <AwardBadge project={project} />
+          </p>
+          <p class="project-lead">{keepDots(lead)}</p>
+          <ul class="tags" aria-label={t.stack}>
+            {stack.map((item) => <li>{item}</li>)}
+          </ul>
+          <LinkButtons repos={project.repos} demo={project.demo} apiDocs={project.apiDocs} award={award} />
+          {project.demo?.up && project.demo.note && <p class="detail-note">{project.demo.note}</p>}
+        </div>
+        <div class="project-figure">
+          <TalkingPicture label={figureLabel} phrases={project.phrases}>
+            <ProjectCover cover={project.cover} />
+          </TalkingPicture>
+        </div>
       </div>
     </header>
 
-    {
-      shotSets[project.key] && (
-        <div class="detail-hero" style={project.heroTint ? `--hero-tint:${project.heroTint}` : undefined}>
-          <Slider set={project.key} />
-        </div>
-      )
-    }
+    <div class="facts">
+      <dl class="wrap" style={`--count:${facts.length}`}>
+        {
+          facts.map((row) => (
+            <div>
+              <dt>
+                <Icon name={factIcon(row.label)} size={18} />
+                {row.label}
+              </dt>
+              <dd>{keepDots(row.value)}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
 
-    <div class="detail-body">
+    <div class="wrap detail-main">
       {
-        toc.length > 0 && (
-          <aside class="detail-aside">
-            <nav aria-label="이 프로젝트 목차">
-              <p>목차</p>
-              {toc.map((item) => (
-                <a href={`#${item.slug}`}>{item.text}</a>
-              ))}
-            </nav>
-          </aside>
+        shotSets[project.key] && (
+          <div class="detail-screens">
+            <Slider set={project.key} />
+          </div>
         )
       }
 
-      <div class="detail-sections">
+      <div class="detail-body">
         {
-          (facts.length > 0 || stack.length > 0) && (
-            <dl class="detail-facts">
-              {facts.map((row) => (
-                <div>
-                  <dt>{row.label}</dt>
-                  <dd>{row.value}</dd>
-                </div>
-              ))}
-              {stack.length > 0 && (
-                <div>
-                  <dt>사용 기술</dt>
-                  <dd>
-                    <ul class="detail-tags">
-                      {stack.map((item) => (
-                        <li>{item}</li>
-                      ))}
-                    </ul>
-                  </dd>
-                </div>
-              )}
-            </dl>
+          toc.length > 0 && (
+            <aside class="detail-aside">
+              <nav aria-label={t.tocLabel} data-toc>
+                <p>{t.toc}</p>
+                {toc.map((item) => (
+                  <a href={`#${item.slug}`}>{keepDots(item.text)}</a>
+                ))}
+              </nav>
+            </aside>
           )
         }
-        <article class="case-prose">
-          <slot />
-        </article>
+        <div class="case-prose" set:html={body} />
       </div>
     </div>
+  </article>
 
-    <nav class="detail-more" aria-label="다른 프로젝트 보기">
-      <a class="detail-sibling" href={`${base}${previous.path}`}>
-        <span>이전 프로젝트</span>
-        <strong>{previous.title}</strong>
-      </a>
-      <a class="detail-sibling" href={`${base}${next.path}`}>
-        <span>다음 프로젝트</span>
-        <strong>{next.title}</strong>
-      </a>
-    </nav>
-    <div class="detail-bottom"><a href={`${base}#projects`}>전체 프로젝트 보기</a></div>
-  </div>
+  <section class="wrap block is-lined" aria-labelledby="more-title">
+    <div class="section-title">
+      <Title id="more-title" en="More Projects" ko="다른 프로젝트" />
+      <a class="text-link" href={`${home}#projects`}><Icon name="grid" size={17} />{t.all}</a>
+    </div>
+    <div class="related">
+      {
+        siblings.map(({ label, item }) => (
+          <a class="related-project" href={`${home}${item.path}`} data-tone={item.tone}>
+            <div class="cover">
+              <ProjectCover cover={item.cover} lazy />
+            </div>
+            <span>
+              <small>{label}</small>
+              <strong>
+                {item.title}
+                <Icon name="arrow-right" size={18} />
+              </strong>
+              <span>{keepDots(item.service)}</span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
   <Lightbox />
 </Base>
+
+<script>
+  import { followScroll } from '../lib/scroll-spy';
+
+  // 읽고 있는 곳을 목차에 표시한다.
+  followScroll(Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc] a')));
+</script>

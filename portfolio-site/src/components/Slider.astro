@@ -5,7 +5,9 @@
 import Icon from './Icon.astro';
 import { imageSize } from '../lib/image-size';
 import { imageUrl } from '../lib/paths';
+import { keepDots } from '../lib/text';
 import { shotSets, shotPath } from '../data/shots';
+import { inLang, langOf } from '../i18n';
 
 interface Props {
   /** shots.ts 의 key. 예: 'washcall' */
@@ -13,8 +15,27 @@ interface Props {
 }
 
 const { set } = Astro.props;
-const data = shotSets[set];
+const lang = langOf(Astro);
+const data = inLang(shotSets[set], lang);
 if (!data) throw new Error(`shots.ts 에 '${set}' 이 없습니다.`);
+
+const t = inLang(
+  {
+    label: { ko: '프로젝트 화면', en: 'Project screens' },
+    kinds: { ko: '화면 종류', en: 'Kinds of screens' },
+    screens: { ko: '화면', en: 'screens' },
+    hint: {
+      ko: '옆으로 끌어서 넘기고, 사진을 누르면 크게 볼 수 있습니다.',
+      en: 'Drag sideways to browse. Select a picture to enlarge it.',
+    },
+    prev: { ko: '이전 사진', en: 'Previous picture' },
+    next: { ko: '다음 사진', en: 'Next picture' },
+  },
+  lang,
+);
+const trackLabel = (label: string, count: number) =>
+  inLang({ ko: `${label} 화면 ${count}장`, en: `${label}, ${count} screens` }, lang);
+const enlarge = (title: string) => inLang({ ko: `${title} 크게 보기`, en: `Enlarge: ${title}` }, lang);
 
 const tabs = await Promise.all(
   data.tabs.map(async (tab) => ({
@@ -32,11 +53,11 @@ const tabs = await Promise.all(
 const pad = (count: number) => String(count).padStart(2, '0');
 ---
 
-<section class="slider" data-slider aria-label="프로젝트 화면">
+<section class="slider" data-slider aria-label={t.label}>
   <div class="slider-bar">
     {
       tabs.length > 1 ? (
-        <div class="slider-tabs" role="tablist" aria-label="화면 종류">
+        <div class="slider-tabs" role="tablist" aria-label={t.kinds}>
           {tabs.map((tab, index) => (
             <button type="button" role="tab" aria-selected={index === 0 ? 'true' : 'false'} data-tab={index}>
               {tab.label}
@@ -46,20 +67,20 @@ const pad = (count: number) => String(count).padStart(2, '0');
         </div>
       ) : (
         <p class="slider-label">
-          {tabs[0].label} 화면
+          {tabs[0].label} {t.screens}
           <span class="count">{pad(tabs[0].shots.length)}</span>
         </p>
       )
     }
-    <p class="slider-hint">옆으로 끌어서 넘기고, 사진을 누르면 크게 볼 수 있습니다.</p>
+    <p class="slider-hint">{t.hint}</p>
   </div>
   {
     tabs.map((tab, index) => (
       <div class:list={['slider-view', tab.device]} data-panel={index} data-zoom-group hidden={index !== 0}>
-        <button class="slider-arrow prev" type="button" data-dir="-1" aria-label="이전 사진" disabled>
+        <button class="slider-arrow prev" type="button" data-dir="-1" aria-label={t.prev} disabled>
           <Icon name="chevron-left" size={24} />
         </button>
-        <ul class="slider-track" data-track tabindex="0" aria-label={`${tab.label} 화면 ${tab.shots.length}장`}>
+        <ul class="slider-track" data-track tabindex="0" aria-label={trackLabel(tab.label, tab.shots.length)}>
           {tab.shots.map((shot, order) => (
             <li class:list={['slide', tab.device]}>
               <a
@@ -69,7 +90,7 @@ const pad = (count: number) => String(count).padStart(2, '0');
                 data-zoom
                 data-title={shot.title}
                 data-caption={shot.desc}
-                aria-label={`${shot.title} 크게 보기`}
+                aria-label={enlarge(shot.title)}
               >
                 <img
                   src={shot.url}
@@ -88,13 +109,13 @@ const pad = (count: number) => String(count).padStart(2, '0');
             </li>
           ))}
         </ul>
-        <button class="slider-arrow next" type="button" data-dir="1" aria-label="다음 사진">
+        <button class="slider-arrow next" type="button" data-dir="1" aria-label={t.next}>
           <Icon name="chevron-right" size={24} />
         </button>
       </div>
     ))
   }
-  {data.note && <p class="slider-note">{data.note}</p>}
+  {data.note && <p class="slider-note">{keepDots(data.note)}</p>}
 </section>
 
 <script>

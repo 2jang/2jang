@@ -6,23 +6,34 @@
 // data-zoom-actual-width 에 실제 크기(px)를 적으면, 창이 그보다 좁을 때(휴대폰) 문서를 눌러
 // 화면에 맞춘 크기와 실제 크기를 오갈 수 있다. 두 손가락 확대는 브라우저의 기능을 그대로 쓴다.
 import Icon from './Icon.astro';
+import { inLang, langOf } from '../i18n';
+
+const t = inLang(
+  {
+    label: { ko: '사진 크게 보기', en: 'Enlarged picture' },
+    close: { ko: '닫기', en: 'Close' },
+    prev: { ko: '이전 사진', en: 'Previous picture' },
+    next: { ko: '다음 사진', en: 'Next picture' },
+  },
+  langOf(Astro),
+);
 ---
 
-<dialog class="lightbox" aria-label="사진 크게 보기">
+<dialog class="lightbox" aria-label={t.label}>
   <div class="lightbox-bar">
     <span class="lightbox-count" data-count></span>
     <form method="dialog">
-      <button class="lightbox-close" type="submit" aria-label="닫기" autofocus><Icon name="x" size={20} /></button>
+      <button class="lightbox-close" type="submit" aria-label={t.close} autofocus><Icon name="x" size={20} /></button>
     </form>
   </div>
   <div class="lightbox-view" data-view>
-    <button class="lightbox-arrow prev" type="button" data-prev aria-label="이전 사진">
+    <button class="lightbox-arrow prev" type="button" data-prev aria-label={t.prev}>
       <Icon name="chevron-left" size={24} />
     </button>
     <div class="lightbox-scroll" data-scroll>
       <img data-large alt="" draggable="false" />
     </div>
-    <button class="lightbox-arrow next" type="button" data-next aria-label="다음 사진">
+    <button class="lightbox-arrow next" type="button" data-next aria-label={t.next}>
       <Icon name="chevron-right" size={24} />
     </button>
   </div>
