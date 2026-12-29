@@ -1,0 +1,207 @@
+---
+// PDF 의 프로젝트 한 개. 상세 페이지의 본문을 구역으로 나눠 layout.ts 에 적은 쪽에 놓는다.
+import ProjectCover from '../components/ProjectCover.astro';
+import { allProjects, isMainProject, type Project } from '../data/projects';
+import { shotPath, shotSets } from '../data/shots';
+import { inLang, langOf, type InLang } from '../i18n';
+import { imageSize } from '../lib/image-size';
+import { imageUrl } from '../lib/paths';
+import { screens, sheets, type Part } from './layout';
+import { forPrint, textForPrint } from './text';
+
+interface Props {
+  project: InLang<Project>;
+  /** 제목 아래 요약 */
+  lead: string;
+  /** 사용 기술 */
+  stack: string[];
+  /** 핵심 정보(기간, 역할 등) */
+  facts: { label: string; value: string }[];
+  /** 본문 HTML */
+  body: string;
+}
+
+const { project, lead, stack, facts, body } = Astro.props;
+const number = String(allProjects.findIndex(({ key }) => key === project.key) + 1).padStart(2, '0');
+const main = isMainProject(project.key);
+
+// ---- 본문 -----------------------------------------------------------------
+
+const source = forPrint(body);
+const sections = source.split(/(?=<h2[\s>])/);
+
+/** 제목(h2, h3)과 그 아래 내용으로 나눈다. */
+function split(html: string): [title: string, content: string] {
+  const end = html.search(/(?<=<\/h[23]>)/);
+  return [html.slice(0, end), html.slice(end)];
+}
+
+/** 영어 제목으로 구역을 찾는다. 한국어로 찾으면 '… 게이트웨이 구조' 같은 사례 제목도 걸린다. */
+const isNamed = (html: string, name: RegExp) => name.test(split(html)[0].replaceAll(/<[^>]+>/g, ' '));
+const section = (name: RegExp) => sections.find((html) => isNamed(html, name)) ?? '';
+
+const FIGURE = /<figure[\s\S]*?<\/figure>/g;
+
+const [overviewTitle, overview] = split(section(/Overview/));
+const poster = overview.match(/<img[^>]*>/)?.[0];
+const role = section(/My Role|Scope of Work/);
+const features = section(/Key Features/);
+const cases = sections.filter((html) => isNamed(html, /Case/));
+const closing = section(/Retrospective|Limitations/);
+
+// 구조 구역에는 소제목마다 그림 하나와 설명이 있다.
+const diagrams = section(/Architecture/)
+  .split(/(?=<h3[\s>])/)
+  .filter(Boolean)
+  .map((html) => {
+    const [title, content] = split(html);
+    const [figure = ''] = content.match(FIGURE) ?? [];
+    const caption = figure.match(/<figcaption>([\s\S]*?)<\/figcaption>/)?.[1];
+    // 데이터 모델 그림 안에 적힌 설명은 그림을 줄이면 읽을 수 없어서 밖으로 뺀다.
+    const NOTE = /<text class="schema-note"[^>]*>([\s\S]*?)<\/text>/g;
+    const notes = [...figure.matchAll(NOTE)].map(([, note]) => note.trim()).join(' ');
+    const text = [
+      caption && `<p class="pp-caption">${caption}</p>`,
+      content.replaceAll(FIGURE, ''),
+      notes && forPrint(`<p class="pp-small">${notes}</p>`),
+    ];
+    return { title, figure: figure.replaceAll(NOTE, ''), text: text.filter(Boolean).join('') };
+  });
+const diagramAt = (part: Part) => diagrams[parseInt(part.slice('arch'.length))];
+
+// ---- 화면과 링크 -----------------------------------------------------------
+
+const set = inLang(shotSets[project.key], langOf(Astro));
+const [tab] = set.tabs;
+const shots = await Promise.all(
+  screens[project.key].map(async (title) => {
+    const shot = tab.shots.find((item) => item.title === title);
+    if (!shot) throw new Error(`shots.ts 의 ${project.key} 에 '${title}' 화면이 없습니다.`);
+    const src = shotPath(project.key, tab.device, shot);
+    return { title, alt: shot.desc, url: imageUrl(src), size: await imageSize(src) };
+  }),
+);
+
+const links = [
+  { label: '상세 페이지', url: new URL(project.path, Astro.site).href },
+  ...(project.demo?.up ? [{ label: '서비스', url: project.demo.url }] : []),
+  ...(project.apiDocs ? [{ label: 'API 문서', url: project.apiDocs }] : []),
+  ...(project.repos ?? []),
+];
+const shortUrl = (url: string) => url.replace(/^https:\/\//, '').replace(/\/$/, '');
+
+// 쪽 아래 왼쪽에 프로젝트 이름을 넣는다. 오른쪽의 쪽 번호와 글자 모양은 pdf.css 에 있다.
+const pageName = `project-${number}`;
+const pageStyle = `@page ${pageName} { @bottom-left { content: '${number}  ${project.title}'; } }`;
+---
+
+<style is:inline set:html={pageStyle}></style>
+
+{/* 인쇄되지 않는 본문 사본. scripts/make-portfolio-pdf.py 가 PDF 에 빠진 글이 없는지 견줘 본다. */}
+<template data-source={project.key} set:html={source} />
+
+<article
+  class:list={['pp is-toned', main ? 'is-big' : 'is-small', `pp-${project.key}`]}
+  data-tone={project.tone}
+  style={`page: ${pageName}`}
+>
+  {
+    sheets[project.key].map((parts, index) => (
+      <section class="sheet" id={index === 0 ? `p-${project.key}` : undefined}>
+        {parts.map((part, order) => (
+          <>
+            {part === 'head' && (
+              <>
+                <header class="pp-head">
+                  <div>
+                    <p class="pp-number">
+                      {number} · {project.domain}
+                    </p>
+                    <h1>{project.title}</h1>
+                    <p class="pp-service" set:html={textForPrint(project.service)} />
+                    <p set:html={textForPrint(lead)} />
+                    <ul class="pp-tags">
+                      {stack.map((item) => (
+                        <li>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div class="cover">
+                    <ProjectCover cover={project.cover} />
+                  </div>
+                </header>
+                <div class="pp-info">
+                  <dl>
+                    {facts.map((row) => (
+                      <div>
+                        <dt>{row.label}</dt>
+                        <dd set:html={textForPrint(row.value)} />
+                      </div>
+                    ))}
+                  </dl>
+                  <p>
+                    {links.map(({ label, url }) => (
+                      <span>
+                        <b>{label}</b> <a href={url}>{shortUrl(url)}</a>
+                      </span>
+                    ))}
+                  </p>
+                </div>
+              </>
+            )}
+            {part === 'overview' && (
+              <div class="pp-overview">
+                <Fragment set:html={overviewTitle} />
+                {poster ? (
+                  <div class="pp-pair has-poster">
+                    <Fragment set:html={poster} />
+                    <div set:html={overview.replaceAll(FIGURE, '')} />
+                  </div>
+                ) : (
+                  <div class="pp-pair" set:html={overview} />
+                )}
+              </div>
+            )}
+            {part === 'role' && <div class="pp-role" set:html={role} />}
+            {part === 'features' && <div class="pp-features" set:html={features} />}
+            {part === 'screens' && (
+              <div class="pp-screens">
+                {order === 0 && (
+                  <h2>
+                    <span lang="en">Screens</span> <small>주요 화면</small>
+                  </h2>
+                )}
+                <div class={`pp-shots ${tab.device}`}>
+                  {shots.map((shot) => (
+                    <figure>
+                      <img src={shot.url} alt={shot.alt} width={shot.size?.width} height={shot.size?.height} />
+                      <figcaption>{shot.title}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+                {set.note && <p class="pp-note" set:html={textForPrint(set.note)} />}
+              </div>
+            )}
+            {part.startsWith('arch') && (
+              <div class:list={['pp-arch', part.endsWith('+') && 'is-wide']}>
+                <Fragment set:html={diagramAt(part).title} />
+                <div class="pp-fig">
+                  <Fragment set:html={diagramAt(part).figure} />
+                  <div class="pp-side" set:html={diagramAt(part).text} />
+                </div>
+              </div>
+            )}
+            {part === 'cases' && (
+              <div class:list={['pp-cases', !main && cases.length > 1 && 'is-pair']}>
+                {cases.map((item) => (
+                  <div class="pp-case" set:html={item} />
+                ))}
+              </div>
+            )}
+            {part === 'closing' && <div class="pp-closing" set:html={closing} />}
+          </>
+        ))}
+      </section>
+    ))
+  }
+</article>

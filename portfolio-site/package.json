@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "pdf": "python scripts/make-portfolio-pdf.py",
     "astro": "astro"
   },
   "dependencies": {

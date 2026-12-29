@@ -1,0 +1,48 @@
+---
+// 포트폴리오 PDF 가 되는 A4 페이지. scripts/make-portfolio-pdf.py 가 빌드할 때만 생긴다(astro.config.mjs).
+// 프로젝트의 글은 상세 페이지(src/pages/projects/*.mdx)를 그대로 불러온다. 이 페이지에서 부르면
+// 그 파일의 레이아웃(layouts/Project.astro)이 상세 페이지 대신 PdfProject.astro 를 쓴다.
+import type { MDXInstance } from 'astro';
+import '../styles/global.css';
+import './pdf.css';
+import { allProjects, profile } from '../data/projects';
+import { inLang, langOf } from '../i18n';
+import { screens, sheets } from './layout';
+import PdfFront from './PdfFront.astro';
+import { sourceVersion } from './source.mjs';
+
+const { name } = inLang(profile, langOf(Astro));
+const files = Object.values(
+  import.meta.glob<MDXInstance<{ project: string }>>('../pages/projects/*.mdx', { eager: true }),
+);
+const projects = allProjects.map(({ key }) => {
+  const file = files.find((item) => item.frontmatter.project === key);
+  if (!file) throw new Error(`src/pages/projects 에 '${key}' 의 글이 없습니다.`);
+  if (!sheets[key] || !screens[key]) throw new Error(`src/pdf/layout.ts 에 '${key}' 의 배치가 없습니다.`);
+  return file.default;
+});
+---
+
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>{name} 포트폴리오</title>
+    <meta name="author" content={name} />
+    <meta name="source" content={sourceVersion()} />
+    <link rel="stylesheet" href="/pdf-fonts/fonts.css" />
+  </head>
+  <body class="pdf">
+    <PdfFront />
+    {projects.map((Project) => <Project />)}
+    <script is:inline>
+      // 구조 그림 둘레의 빈 곳을 잘라, 같은 자리에서 더 크게 보이게 한다.
+      // 작은 그림이 자리를 채우려고 지나치게 커지지 않게 폭도 정한다.
+      for (const svg of document.querySelectorAll('.pp-fig svg')) {
+        const { x, y, width, height } = svg.getBBox();
+        svg.setAttribute('viewBox', [x - 3, y - 3, width + 6, height + 6].join(' '));
+        svg.style.maxWidth = `${(width + 6) * (svg.closest('.is-wide') ? 0.24 : 0.19)}mm`;
+      }
+    </script>
+  </body>
+</html>

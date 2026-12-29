@@ -1,0 +1,818 @@
+/*
+ * 포트폴리오 PDF(A4)의 모양. src/pdf/page.astro 에서만 쓴다. 색은 global.css 의 것을 그대로 쓴다.
+ *
+ * 인쇄 폭(184mm)보다 넓은 것이 하나라도 있으면 브라우저가 쪽 전체를 줄여서 찍는다.
+ * 그러면 글자가 작아지는데, scripts/make-portfolio-pdf.py 가 알려 준다.
+ */
+
+@page {
+  size: A4;
+  margin: 12mm 13mm 15mm;
+
+  /* 쪽 아래의 글자는 페이지 안에서 이미 쓴 굵기(700)로만 나온다. */
+  @bottom-left {
+    color: #8b8a9a;
+    font: 700 7pt 'Pdf KR';
+  }
+
+  @bottom-right {
+    content: counter(page) ' / ' counter(pages);
+    color: #8b8a9a;
+    font: 700 7pt 'Pdf KR';
+  }
+}
+
+/* 글꼴은 scripts/make-portfolio-pdf.py 가 굵기를 고정해서 준다. */
+html {
+  font-size: 8.7pt !important;
+}
+
+.pdf {
+  --font-title: 'Pdf Latin', 'Pdf KR', sans-serif;
+  --font-body: 'Pdf KR', 'Pdf Latin', sans-serif;
+  --font-mono: Consolas, 'Pdf KR', monospace;
+
+  min-width: 0;
+  margin: 0;
+  background: #fff;
+  color: #3f3f4c;
+  font: 400 8.7pt/1.56 var(--font-body);
+  letter-spacing: -0.008em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  print-color-adjust: exact;
+}
+
+.pdf :is(p, ul, ol, dl, dd, figure, h1, h2, h3) {
+  margin: 0;
+  padding: 0;
+}
+
+.pdf :is(ul, ol) {
+  list-style: none;
+}
+
+.pdf :is(strong, b) {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.pdf a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.pdf code {
+  padding: 0 0.8mm;
+  border: 0;
+  border-radius: 0.8mm;
+  background: color-mix(in srgb, var(--accent) 9%, #fff);
+  color: var(--ink);
+  font: 400 0.92em var(--font-mono);
+  white-space: normal;
+  box-decoration-break: clone;
+}
+
+/* 줄이 바뀔 때 갈라지지 않게 묶은 말(text.ts) */
+.pdf .nb {
+  white-space: nowrap;
+}
+
+.pdf h2 {
+  margin-bottom: 1.9mm;
+  color: var(--ink);
+  font: 800 12.6pt/1.25 var(--font-title);
+  letter-spacing: -0.035em;
+}
+
+.pdf h3 {
+  margin-bottom: 1.9mm;
+  color: var(--ink);
+  font: 800 10.6pt/1.25 var(--font-title);
+  letter-spacing: -0.03em;
+}
+
+.pdf :is(h2, h3) small {
+  margin-left: 0.6mm;
+  color: var(--muted);
+  font: 700 7.6pt var(--font-body);
+  letter-spacing: -0.01em;
+}
+
+/* 쪽 하나 */
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 5.4mm;
+  break-after: page;
+}
+
+.pp:last-of-type .sheet:last-child {
+  break-after: auto;
+}
+
+/* ---- 첫 쪽 ---------------------------------------------------------------- */
+
+.front {
+  gap: 6.4mm;
+}
+
+.fr-head {
+  display: grid;
+  grid-template-columns: 1fr 52mm;
+  gap: 6mm;
+  align-items: center;
+}
+
+.fr-head img {
+  width: 52mm;
+  height: auto;
+}
+
+.fr-eyebrow {
+  color: var(--accent);
+  font: 700 9pt var(--font-title);
+}
+
+.pdf .fr-head h1 {
+  margin: 0.6mm 0 2.6mm;
+  color: var(--ink);
+  font: 800 31pt/1.12 var(--font-title);
+  letter-spacing: -0.05em;
+}
+
+.fr-head h1 span {
+  color: var(--accent);
+}
+
+.fr-hello {
+  color: var(--ink);
+  font-size: 11.6pt;
+}
+
+.pdf .fr-line {
+  margin-top: 1mm;
+  font-size: 9.4pt;
+}
+
+.pdf .fr-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6mm 5mm;
+  margin-top: 2.6mm;
+  font-size: 9pt;
+}
+
+.fr-about {
+  display: grid;
+  grid-template-columns: 1.28fr 1fr;
+  gap: 9mm;
+}
+
+.pdf .fr-about p + p {
+  margin-top: 1.3mm;
+}
+
+.fr-award {
+  display: grid;
+  grid-template-columns: 14mm 1fr;
+  padding: 2mm 0;
+  border-top: 0.2mm solid var(--line);
+}
+
+.fr-award time {
+  color: var(--accent);
+  font: 700 8pt/1.9 var(--font-title);
+}
+
+.fr-award strong {
+  display: block;
+}
+
+.pdf .fr-award b {
+  color: var(--accent);
+}
+
+.fr-award small {
+  margin-left: 1.6mm;
+  color: var(--muted);
+  font-size: 7.8pt;
+}
+
+.fr-stack {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3mm 7mm;
+}
+
+.fr-stack dt {
+  color: var(--accent);
+  font-size: 8pt;
+  font-weight: 700;
+}
+
+.pdf .fr-stack dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9mm;
+  margin-top: 0.8mm;
+}
+
+.fr-stack span {
+  padding: 0.4mm 1.7mm;
+  border-radius: 1.1mm;
+  background: var(--pale);
+  color: var(--ink);
+  font-size: 7.6pt;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.pdf .fr-tool {
+  margin-top: 2.4mm;
+  color: var(--muted);
+  font-size: 7.8pt;
+}
+
+.fr-index {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9mm;
+}
+
+.pdf .fr-index p {
+  padding-bottom: 1.2mm;
+  color: var(--muted);
+  font-size: 7.8pt;
+  font-weight: 700;
+}
+
+.fr-index li {
+  border-top: 0.2mm solid var(--line);
+}
+
+.fr-index a {
+  display: grid;
+  grid-template-columns: 8mm 1fr auto;
+  align-items: baseline;
+  padding: 2mm 0;
+  color: var(--ink);
+}
+
+.fr-index i {
+  color: var(--accent);
+  font: 700 9pt var(--font-title);
+}
+
+.fr-index strong {
+  display: block;
+  font-size: 9.6pt;
+}
+
+.fr-index small {
+  color: var(--muted);
+  font-size: 7.8pt;
+}
+
+.fr-index em {
+  color: var(--accent);
+  font-size: 8pt;
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* ---- 프로젝트: 제목과 핵심 정보 --------------------------------------------- */
+
+.pp-head {
+  display: grid;
+  grid-template-columns: 1fr 62mm;
+  gap: 8mm;
+  align-items: start;
+}
+
+.pp-head .cover {
+  position: relative;
+  width: 62mm;
+  height: 38.5mm;
+  aspect-ratio: auto;
+  border-radius: 2.6mm;
+  overflow: hidden;
+}
+
+.pp-number {
+  color: var(--accent);
+  font: 700 8pt var(--font-title);
+  letter-spacing: 0.02em;
+}
+
+.pdf .pp-head h1 {
+  margin-top: 0.2mm;
+  color: var(--ink);
+  font: 800 23pt/1.16 var(--font-title);
+  letter-spacing: -0.045em;
+}
+
+.pdf .pp-service {
+  margin: 0.6mm 0 1.6mm;
+  color: var(--ink);
+  font-size: 10pt;
+  font-weight: 700;
+}
+
+.pdf .pp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm;
+  margin-top: 2.2mm;
+}
+
+.pp-tags li {
+  padding: 0.5mm 1.9mm;
+  border-radius: 1.2mm;
+  background: color-mix(in srgb, var(--accent) 9%, #fff);
+  color: var(--ink);
+  font-size: 7.6pt;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.pp-info {
+  padding: 2.4mm 0;
+  border-block: 0.25mm solid var(--line);
+}
+
+.pp-info dl {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 5mm;
+}
+
+.pp-info dt {
+  color: var(--accent);
+  font-size: 7.6pt;
+  font-weight: 700;
+}
+
+.pp-info dd {
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.42;
+}
+
+/* 링크 */
+.pdf .pp-info > p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3mm 4.6mm;
+  margin-top: 1.7mm;
+  font-size: 8pt;
+}
+
+/* ---- 프로젝트: 소개, 담당 역할, 화면, 주요 기능 ------------------------------- */
+
+.pp-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8mm;
+}
+
+/* 소개 그림이 있으면 그림 옆에 글을 놓는다. */
+.pp-pair.has-poster {
+  grid-template-columns: 92mm 1fr;
+  gap: 6mm;
+  align-items: center;
+}
+
+.has-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0.25mm solid var(--line);
+  border-radius: 1.8mm;
+}
+
+.pdf .has-poster p + p {
+  margin-top: 2mm;
+}
+
+.pp-role .role-list ul {
+  display: block;
+  columns: 2;
+  column-gap: 8mm;
+}
+
+/* 앞에 점을 찍는 목록 */
+.pp-role li,
+.pp-closing li,
+.pp-side ul li {
+  position: relative;
+  padding: 0 0 0 3mm;
+}
+
+:is(.pp-role li, .pp-closing li, .pp-side ul li)::before {
+  position: absolute;
+  top: 1.75mm;
+  left: 0;
+  width: 1.1mm;
+  height: 1.1mm;
+  border-radius: 50%;
+  background: var(--accent);
+  content: '';
+}
+
+.pp-role li {
+  break-inside: avoid;
+}
+
+.pdf .pp-role li + li {
+  margin-top: 1.3mm;
+}
+
+.pdf .pp-role .role-peer {
+  margin-top: 2.4mm;
+  padding: 2mm 3mm;
+  border: 0;
+  border-radius: 1.8mm;
+  background: color-mix(in srgb, var(--accent) 6%, #fff);
+  font-size: 8pt;
+  line-height: 1.5;
+}
+
+.pp-shots {
+  display: flex;
+  justify-content: space-between;
+  gap: 3mm;
+}
+
+.pp-shots figure {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.pp-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border: 0.25mm solid var(--line);
+  border-radius: 1.4mm;
+  object-fit: cover;
+  object-position: top;
+}
+
+.pp-shots.mobile img {
+  aspect-ratio: 9 / 19.4;
+  border-radius: 1.8mm;
+}
+
+.pdf .pp-shots figcaption {
+  margin-top: 1mm;
+  color: var(--ink);
+  font-size: 7.4pt;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* 촬영 조건 */
+.pdf .pp-note {
+  margin-top: 1mm;
+  color: var(--muted);
+  font-size: 7.2pt;
+  line-height: 1.45;
+}
+
+.pp-features ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.6mm 6mm;
+}
+
+.pp-features ul:has(> li:nth-child(4):last-child) {
+  grid-template-columns: 1fr 1fr;
+}
+
+.pp-features li {
+  padding: 0;
+  border: 0;
+  font-size: 8.2pt;
+  line-height: 1.52;
+}
+
+.pp-features li > strong:first-child {
+  display: block;
+  font-size: 8.7pt;
+}
+
+.pdf .pp-features .feature-grid + p {
+  margin-top: 1.6mm;
+}
+
+/* ---- 프로젝트: 구조 --------------------------------------------------------- */
+
+/*
+ * 그림 옆에 설명을 놓는다. --fig 는 그림 칸의 폭, --fig-h 는 그림의 가장 큰 높이다.
+ * is-wide(layout.ts 의 +)는 그림을 쪽 너비로 키우고 설명을 아래에 놓는다.
+ */
+.pp-fig {
+  display: grid;
+  grid-template-columns: var(--fig, 122mm) minmax(0, 1fr);
+  gap: 5.5mm;
+  align-items: center;
+}
+
+.is-wide .pp-fig {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.8mm;
+}
+
+.pp-fig .diagram {
+  display: grid;
+  place-items: center;
+  padding: 2.4mm;
+  border: 0.25mm solid color-mix(in srgb, var(--accent) 26%, #fff);
+  border-radius: 2.4mm;
+  background: #fff;
+  overflow: visible;
+}
+
+.pp-fig .scroll {
+  width: 100%;
+  padding: 0;
+  overflow: visible !important;
+}
+
+.pp-fig .diagram .scroll svg {
+  display: block;
+  width: 100%;
+  min-width: 0 !important;
+  max-width: 100%;
+  height: auto;
+  max-height: var(--fig-h, 64mm);
+  margin: 0 auto;
+}
+
+/* 그림의 설명은 옆 글의 맨 앞(.pp-caption)에 적는다. 보기 단추가 있던 자리는 비어 있다. */
+.pp-fig .diagram figcaption,
+.pp-side .schema-switch {
+  display: none;
+}
+
+.pp-side {
+  font-size: 8.2pt;
+  line-height: 1.55;
+}
+
+.pdf .pp-side p + p {
+  margin-top: 1.4mm;
+}
+
+.pdf .pp-side .pp-caption {
+  margin-bottom: 1.4mm;
+}
+
+.pdf .pp-side .pp-small {
+  margin-top: 1.8mm;
+  color: var(--muted);
+  font-size: 7.4pt;
+  line-height: 1.5;
+}
+
+.pp-side ol {
+  counter-reset: step;
+}
+
+.pp-side ol li {
+  position: relative;
+  padding-left: 4mm;
+  counter-increment: step;
+}
+
+.pp-side ol li::before {
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+  content: counter(step) '.';
+}
+
+.pdf .pp-side li + li {
+  margin-top: 1.2mm;
+}
+
+/* 표는 목록처럼 놓는다. */
+.pp-side :is(table, tbody, tr, td) {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+}
+
+.pp-side tr {
+  padding: 1.4mm 0;
+}
+
+.pp-side tr + tr {
+  border-top: 0.2mm solid var(--line);
+}
+
+.pp-side td:first-child {
+  color: var(--accent);
+  font-size: 7.6pt;
+  font-weight: 700;
+}
+
+/* 그림 아래에서는 목록과 표를 나란히 놓는다. */
+.is-wide .pp-side :is(ol, ul, tbody) {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6mm;
+}
+
+.pdf .is-wide .pp-side li + li {
+  margin-top: 0;
+}
+
+.is-wide .pp-side tr {
+  padding: 0;
+  border: 0;
+}
+
+.pdf .is-wide .pp-side .pp-small {
+  margin-top: 1.1mm;
+}
+
+/* ---- 프로젝트: 사례와 회고 --------------------------------------------------- */
+
+.pp-cases {
+  display: grid;
+  gap: 6mm;
+}
+
+.pp-cases.is-pair {
+  grid-template-columns: 1fr 1fr;
+  gap: 9mm;
+}
+
+.pp-case h2 {
+  font-size: 11.6pt;
+}
+
+.pp-case .case-number {
+  display: block;
+  margin-bottom: 0.5mm;
+  color: var(--accent);
+  font: 700 8pt var(--font-title);
+  letter-spacing: 0;
+}
+
+.pp-case ul {
+  border-bottom: 0.2mm solid var(--line);
+}
+
+.pp-case li {
+  position: relative;
+  padding: 1.9mm 0 1.9mm 21mm;
+  border-top: 0.2mm solid var(--line);
+  break-inside: avoid;
+}
+
+.pdf .pp-case li > strong:first-child {
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.is-pair .pp-case h2 {
+  font-size: 10.6pt;
+}
+
+.is-pair .pp-case li {
+  padding: 1.5mm 0;
+  font-size: 8.4pt;
+  line-height: 1.52;
+}
+
+.pdf .is-pair .pp-case li > strong:first-child {
+  position: static;
+  margin-right: 0.8mm;
+}
+
+.pdf .pp-case table {
+  width: 100%;
+  margin-top: 2.6mm;
+  border-collapse: collapse;
+  font-size: 8.2pt;
+}
+
+.pp-case :is(th, td) {
+  padding: 1.2mm 2.4mm;
+  border: 0;
+  border-bottom: 0.2mm solid var(--line);
+  text-align: left;
+}
+
+.pp-case th {
+  background: color-mix(in srgb, var(--accent) 7%, #fff);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ---- 프로젝트마다 다른 것 ---------------------------------------------------- */
+
+/* 대표 프로젝트는 쪽에 자리가 있어서 조금 크고 넓게 놓는다. */
+.is-big {
+  --fig: 128mm;
+  --fig-h: 82mm;
+}
+
+.is-big .sheet + .sheet,
+.pp-washcall .sheet {
+  gap: 6.8mm;
+}
+
+.is-big .pp-cases {
+  gap: 7.5mm;
+}
+
+.is-big .pp-case li {
+  padding-block: 2.3mm;
+  font-size: 9pt;
+  line-height: 1.62;
+}
+
+/* 그 밖의 프로젝트는 두 쪽에 맞춰 조금 촘촘하게 놓는다. */
+.is-small .sheet {
+  gap: 4.2mm;
+}
+
+.is-small .pp-head {
+  grid-template-columns: 1fr 56mm;
+}
+
+.is-small .pp-head .cover {
+  width: 56mm;
+  height: 34.8mm;
+}
+
+.is-small .pp-role {
+  line-height: 1.52;
+}
+
+.is-small .pp-shots.pc img {
+  aspect-ratio: 16 / 9.4;
+}
+
+.is-small .pp-features ul {
+  gap: 2.1mm 6mm;
+}
+
+.is-small .pp-features li {
+  font-size: 8pt;
+  line-height: 1.48;
+}
+
+.pp-timetable .sheet:first-of-type {
+  gap: 3.8mm;
+}
+
+/* 구조 그림의 크기 */
+.pp-privacy-lens {
+  --fig: 140mm;
+  --fig-h: 88mm;
+}
+
+.pp-washcall {
+  --fig: 126mm;
+}
+
+.pp-easygym {
+  --fig: 136mm;
+  --fig-h: 70mm;
+}
+
+.pp-timetable .pp-arch:has(.schema) {
+  --fig: 142mm;
+}
+
+/* 표가 하나뿐인 데이터 모델 */
+.pp-suwon-ai .pp-arch:has(.schema) {
+  --fig: 56mm;
+}
+
+.is-wide {
+  --fig-h: 100mm;
+}
+
+.pp-donggurami .is-wide {
+  --fig-h: 55mm;
+}
+
+.pp-hwaseong-dashboard .is-wide {
+  --fig-h: 80mm;
+}
+
+.pp-deepfake-voice .is-wide {
+  --fig-h: 74mm;
+}

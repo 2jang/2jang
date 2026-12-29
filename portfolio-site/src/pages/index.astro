@@ -7,8 +7,11 @@ import Mascot from '../components/Mascot.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import TechLogo from '../components/TechLogo.astro';
 import Title from '../components/Title.astro';
+import { bio, toolNote } from '../data/about';
+import portfolioPdf from '../data/portfolio-pdf.json';
 import { mainProjects, subProjects, mainTech, awards, skills, profile, findProject } from '../data/projects';
 import { inLang, langOf, pageUrl } from '../i18n';
+import { imageUrl } from '../lib/paths';
 
 const lang = langOf(Astro);
 const home = pageUrl(lang);
@@ -26,27 +29,10 @@ const t = inLang(
     layout: { ko: '프로젝트 보기 방식', en: 'Project layout' },
     grid: { ko: '격자 보기', en: 'Grid view' },
     list: { ko: '목록 보기', en: 'List view' },
-    bio: {
-      ko: [
-        'Java(Spring Boot)와 Python(FastAPI)으로 API 서버를 개발하고 DB를 설계하며, 기존 운영 서버를 넘겨받아 유지보수하거나 직접 배포해 실제 서비스를 운영해 봤습니다.',
-        '정보보호 전공을 살려 인증이나 개인정보 보안에 허술한 곳이 없는지 살피고 보완합니다.',
-        'React와 JavaScript로 프론트엔드도 직접 해 봐서, 동료가 일하는 흐름을 알고 함께 맞춰 가며 개발합니다.',
-        '문제가 생기면 로그로 원인을 찾고, 같은 문제가 다시 생기지 않도록 테스트 코드를 작성합니다.',
-        '여러 프로젝트에서 팀장과 백엔드를 맡아 팀원들과 의논하며 서비스를 끝까지 완성했습니다.',
-      ],
-      en: [
-        'I build API servers with Java (Spring Boot) and Python (FastAPI) and design their databases. I have taken over and maintained a server that was already in use, and I have deployed and run live services myself.',
-        'I majored in information security, so I check authentication and the handling of personal data for weak spots and fix them.',
-        'I have also built frontends with React and JavaScript, so I understand how my teammates work and can fit my work to theirs.',
-        'When something breaks, I find the cause in the logs and write tests so that it does not happen again.',
-        'In several projects I was both team lead and backend developer, and worked with my teammates until the service was finished.',
-      ],
-    },
     viewResume: { ko: '이력서 보기', en: 'View résumé' },
-    toolNote: {
-      ko: 'AI 코딩 도구(Claude Code)를 쓸 때도 구조와 기준은 먼저 정하고, 만들어진 코드는 읽고 테스트한 뒤 반영합니다.',
-      en: 'When I use an AI coding tool (Claude Code), I decide the structure and the standards first, and I read and test the code it writes before I use it.',
-    },
+    // 포트폴리오 PDF 는 한국어로만 있다.
+    getPdf: { ko: '포트폴리오 PDF', en: 'Portfolio PDF (Korean)' },
+    pdfFile: { ko: `${name}_포트폴리오.pdf`, en: `${name} - Portfolio (Korean).pdf` },
   },
   lang,
 );
@@ -143,10 +129,17 @@ const t = inLang(
     <div>
       <Title id="about-title" en="About Me" ko={`개발자 ${name}`} />
       <div class="bio">
-        {t.bio.map((paragraph) => <p>{paragraph}</p>)}
+        {inLang(bio, lang).map((paragraph) => <p>{paragraph}</p>)}
       </div>
       <div class="about-actions">
         <a class="button secondary" href={`${home}resume/`}><Icon name="file" size={20} />{t.viewResume}</a>
+        <a
+          class="button secondary"
+          href={`${imageUrl('/portfolio.pdf')}?v=${portfolioPdf.version}`}
+          download={t.pdfFile}
+        >
+          <Icon name="download" size={20} />{t.getPdf}
+        </a>
         <a class="button secondary" href={profile.github} target="_blank" rel="noopener">
           <Icon name="github" size={20} />github.com/{profile.handle}
         </a>
@@ -195,7 +188,7 @@ const t = inLang(
         ))
       }
     </div>
-    <p class="tool-note">{t.toolNote}</p>
+    <p class="tool-note">{inLang(toolNote, lang)}</p>
   </section>
   <Lightbox />
 </Base>
