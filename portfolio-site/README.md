@@ -25,11 +25,14 @@ npm run dev
 | `src/pages/resume.astro` | 이력서 페이지(`/resume`). 이력서 PDF 를 쪽마다 그림으로 보여 주고, 받는 단추를 둡니다. |
 | `src/pages/resume-doc.astro` | 미니 PC 에 둔 문서를 보여 주는 화면(`/resume/<이름>`)의 틀. 함수가 이 틀에 문서 정보를 채웁니다. |
 | `functions/resume/[[path]].js` | Cloudflare Pages 함수. `/resume/<이름>` 의 화면을 만들고, PDF 와 쪽 그림을 미니 PC 에서 가져와 전합니다. |
+| `src/data/about.ts` | 소개 글. 메인 페이지와 포트폴리오 PDF 가 함께 씁니다. |
 | `src/data/projects.ts` | 프로젝트 목록(제목, 분야, 한 줄 소개, 기간, 역할, 대표 기술, 링크, 표지, 색, 말풍선 문구)과 수상, 주요 기술, 기술 스택, 머리글 이름, 메일 주소 |
 | `src/data/shots.ts` | 프로젝트별 화면 캡처 목록과 사진 설명 |
 | `src/data/diagrams.ts` | 구조도의 박스와 화살표 좌표 |
 | `src/data/schemas.ts` | DB 구조 그림의 표, 컬럼, 관계 |
 | `src/data/resume.json` | 이력서의 Google Drive 주소, PDF 크기, 쪽 크기 |
+| `src/pdf/` | 포트폴리오 PDF 의 바탕이 되는 A4 페이지. PDF 를 만들 때만 쓰고 배포하지 않습니다. |
+| `src/data/portfolio-pdf.json` | 포트폴리오 PDF 의 판 번호와, 만들 때 쓴 글과 사진의 해시. 스크립트가 적습니다. |
 | `src/i18n/index.ts` | 한국어와 영어 중 지금 페이지의 글을 고르는 코드 |
 | `src/i18n/headings.ts` | 상세 페이지 본문 제목의 영어 이름 |
 | `src/components/ProjectCard.astro` | 메인 페이지의 프로젝트 카드. 격자와 목록 두 가지 모양으로 보여 줍니다. |
@@ -61,7 +64,8 @@ npm run dev
 | `scripts/make-fonts.py` | 한글 글꼴을 여러 파일로 나눠 만드는 스크립트 |
 | `public/resume.pdf`, `public/resume-pages/` | 이력서 PDF 와 쪽 그림(SVG). 스크립트로 넣습니다. |
 | `scripts/make-resume-pages.py` | 이력서 PDF 를 사이트에 넣고 쪽 그림을 만드는 스크립트 |
-| `public/_headers` | Cloudflare Pages 가 응답에 붙이는 머리글. 이력서 PDF 와 쪽 그림이 검색 결과에 나오지 않게 합니다. |
+| `public/portfolio.pdf`, `scripts/make-portfolio-pdf.py` | 포트폴리오 PDF 와, 사이트의 글과 그림으로 이 PDF 를 만드는 스크립트 |
+| `public/_headers` | Cloudflare Pages 가 응답에 붙이는 머리글. 이력서 PDF 와 쪽 그림, 포트폴리오 PDF 가 검색 결과에 나오지 않게 합니다. |
 | `public/_routes.json` | 함수를 거치는 주소. `/resume/` 아래만 함수로 보내고, 이력서 페이지(`/resume/`) 자체는 뺍니다. |
 
 ## 디자인
@@ -105,6 +109,7 @@ python scripts/make-fonts.py "<Pretendard 가변 글꼴 경로>"
 2. `src/pages/projects/<이름>.mdx` 와 `src/pages/en/projects/<이름>.mdx` 를 만들고 같은 폴더에 있는 `washcall.mdx` 의 머리말 형식을 따릅니다. 머리말의 `project` 값은 `projects.ts` 의 `key` 와 같아야 합니다.
 3. 머리말 `meta` 는 첫 화면 아래의 띠에 아이콘과 함께 놓이고(서너 줄이 알맞습니다), `stack` 은 요약 아래의 태그가 됩니다. 기술은 언어와 프레임워크, DB, 배포, 테스트, 그 외 순서로 적습니다. 카드의 대표 기술 세 개(`projects.ts` 의 `tech`)도 같은 순서입니다. `meta` 에 '기간'이나 '역할'(영어는 'Period'나 'Role') 줄이 없으면 `projects.ts` 의 값을 보탭니다.
 4. 본문의 `##` 제목이 왼쪽 목차가 됩니다. 순서는 프로젝트 소개, 주요 기능, 담당 역할, 구조, 사례, 회고입니다.
+5. `src/pdf/layout.ts` 에 포트폴리오 PDF 의 쪽 배치와 넣을 화면을 적고, PDF 를 다시 만듭니다.
 
 ## 사진
 
@@ -136,6 +141,21 @@ python scripts/make-resume-pages.py "<이력서 PDF 경로>"
 - Google Drive 의 파일은 따로 바꿉니다. Drive 에서 새 버전으로 올리면 주소가 바뀌지 않습니다. 주소가 바뀌었으면 `src/data/resume.json` 의 `drive` 를 고칩니다.
 - 이력서에는 연락처가 들어 있어 검색 결과에 나오지 않게 했습니다. 페이지는 `noindex` 로, PDF 와 쪽 그림은 `public/_headers` 로 막습니다.
 - 이력서 페이지로 가는 링크는 머리글과 바닥글, 메인 페이지의 소개 구역에 있습니다.
+
+## 포트폴리오 PDF
+
+메인 페이지 소개 구역의 "포트폴리오 PDF" 단추로 프로젝트 8개를 모두 담은 A4 PDF(`public/portfolio.pdf`)를 받습니다. 한국어로만 있어서 영어 페이지의 단추도 같은 파일을 받습니다.
+사이트의 글과 그림으로 만들기 때문에 글은 사이트에서만 고칩니다. 글이나 사진을 바꿨으면 아래 명령으로 다시 만듭니다. 20초쯤 걸립니다. 컴퓨터에 설치된 Edge 나 Chrome 을 화면 없이 실행하고, Python 3.10 이상이 필요합니다(`pip install pymupdf pillow fonttools brotli`).
+
+```bash
+npm run pdf
+```
+
+- 다시 만들지 않았으면 `npm run build` 를 할 때 알려 줍니다. 빌드와 배포는 그대로 됩니다.
+- 쪽이 넘치거나, 빠진 글이 있거나, 글자가 줄어들면 PDF 를 바꾸지 않고 무엇이 문제인지 알려 줍니다.
+- 어느 쪽에 무엇을 놓을지와 넣을 화면은 `src/pdf/layout.ts` 에, 모양은 `src/pdf/pdf.css` 에 있습니다.
+- 화면 사진은 프로젝트마다 몇 장만 고릅니다. 나머지 화면과 전체 테이블 그림, 상장은 사이트에만 있습니다.
+- 사이트와 같은 내용이라, 검색 결과에는 사이트가 나오도록 PDF 는 `public/_headers` 로 막습니다.
 
 ## 미니 PC 의 문서 보기
 
@@ -199,4 +219,5 @@ Astro 7 은 Node 22.23.4 이상이 필요합니다. 없는 주소는 `dist/404.h
 
 - `src` 에서 `<Todo` 를 검색해 남은 항목이 없어야 합니다.
 - 한국어 글을 고쳤으면 영어 글도 같은 내용이어야 합니다.
+- 글이나 사진을 고쳤으면 `npm run pdf` 로 포트폴리오 PDF 도 다시 만듭니다.
 - 사진에 실제 이름, 학번, 전화번호가 보이지 않아야 합니다.

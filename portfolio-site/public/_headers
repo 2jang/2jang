@@ -5,3 +5,6 @@
   X-Robots-Tag: noindex
 /resume-pages/*
   X-Robots-Tag: noindex
+# 포트폴리오 PDF 는 사이트와 같은 내용이라, 검색 결과에는 사이트가 나오게 한다.
+/portfolio.pdf
+  X-Robots-Tag: noindex

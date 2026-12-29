@@ -14,6 +14,7 @@ import { inLang, langOf, pageUrl } from '../i18n';
 import { englishHeadings } from '../i18n/headings';
 import type { IconName } from '../lib/icons';
 import { keepDots, keepDotsInHtml } from '../lib/text';
+import PdfProject from '../pdf/PdfProject.astro';
 
 interface MetaRow {
   label: string;
@@ -100,112 +101,121 @@ const siblings = inLang(
   ],
   lang,
 );
+
+// 포트폴리오 PDF 의 바탕이 되는 페이지(src/pdf/page.astro)에서는 같은 글을 A4 쪽에 놓는다.
+const inPdf = Astro.url.pathname.startsWith('/portfolio-pdf');
 ---
 
-<Base
-  title={`${project.title} · ${t.site}`}
-  description={lead}
-  current="projects"
-  tone={project.tone}
-  contact
->
-  <article>
-    <header class="project-hero">
-      <div class="wrap project-intro">
-        <div class="project-intro-copy">
-          <a class="text-link" href={listUrl}><Icon name="grid" size={17} />{t.list}</a>
-          <h1 class={titleSize}>
-            {titleParts.map((part) => (part.includes('·') ? <span class="nowrap">{part}</span> : part))}
-          </h1>
-          <p class="project-subtitle">
-            {keepDots(project.service)}
-            <AwardBadge project={project} />
-          </p>
-          <p class="project-lead">{keepDots(lead)}</p>
-          <ul class="tags" aria-label={t.stack}>
-            {stack.map((item) => <li>{item}</li>)}
-          </ul>
-          <LinkButtons repos={project.repos} demo={project.demo} apiDocs={project.apiDocs} award={award} />
-          {project.demo?.up && project.demo.note && <p class="detail-note">{project.demo.note}</p>}
-        </div>
-        <div class="project-figure">
-          <TalkingPicture label={figureLabel} phrases={project.phrases}>
-            <ProjectCover cover={project.cover} />
-          </TalkingPicture>
-        </div>
-      </div>
-    </header>
-
-    <div class="facts">
-      <dl class="wrap" style={`--count:${facts.length}`}>
-        {
-          facts.map((row) => (
-            <div>
-              <dt>
-                <Icon name={factIcon(row.label)} size={18} />
-                {row.label}
-              </dt>
-              <dd>{keepDots(row.value)}</dd>
+{
+  inPdf ? (
+    <PdfProject project={project} lead={lead} stack={stack} facts={facts} body={body} />
+  ) : (
+    <Base
+      title={`${project.title} · ${t.site}`}
+      description={lead}
+      current="projects"
+      tone={project.tone}
+      contact
+    >
+      <article>
+        <header class="project-hero">
+          <div class="wrap project-intro">
+            <div class="project-intro-copy">
+              <a class="text-link" href={listUrl}><Icon name="grid" size={17} />{t.list}</a>
+              <h1 class={titleSize}>
+                {titleParts.map((part) => (part.includes('·') ? <span class="nowrap">{part}</span> : part))}
+              </h1>
+              <p class="project-subtitle">
+                {keepDots(project.service)}
+                <AwardBadge project={project} />
+              </p>
+              <p class="project-lead">{keepDots(lead)}</p>
+              <ul class="tags" aria-label={t.stack}>
+                {stack.map((item) => <li>{item}</li>)}
+              </ul>
+              <LinkButtons repos={project.repos} demo={project.demo} apiDocs={project.apiDocs} award={award} />
+              {project.demo?.up && project.demo.note && <p class="detail-note">{project.demo.note}</p>}
             </div>
-          ))
-        }
-      </dl>
-    </div>
-
-    <div class="wrap detail-main">
-      {
-        shotSets[project.key] && (
-          <div class="detail-screens">
-            <Slider set={project.key} />
+            <div class="project-figure">
+              <TalkingPicture label={figureLabel} phrases={project.phrases}>
+                <ProjectCover cover={project.cover} />
+              </TalkingPicture>
+            </div>
           </div>
-        )
-      }
+        </header>
 
-      <div class="detail-body">
-        {
-          toc.length > 0 && (
-            <aside class="detail-aside">
-              <nav aria-label={t.tocLabel} data-toc>
-                <p>{t.toc}</p>
-                {toc.map((item) => (
-                  <a href={`#${item.slug}`}>{keepDots(item.text)}</a>
-                ))}
-              </nav>
-            </aside>
-          )
-        }
-        <div class="case-prose" set:html={body} />
-      </div>
-    </div>
-  </article>
+        <div class="facts">
+          <dl class="wrap" style={`--count:${facts.length}`}>
+            {
+              facts.map((row) => (
+                <div>
+                  <dt>
+                    <Icon name={factIcon(row.label)} size={18} />
+                    {row.label}
+                  </dt>
+                  <dd>{keepDots(row.value)}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
 
-  <section class="wrap block is-lined" aria-labelledby="more-title">
-    <div class="section-title">
-      <Title id="more-title" en="More Projects" ko="다른 프로젝트" />
-      <a class="text-link" href={`${home}#projects`}><Icon name="grid" size={17} />{t.all}</a>
-    </div>
-    <div class="related">
-      {
-        siblings.map(({ label, item }) => (
-          <a class="related-project" href={`${home}${item.path}`} data-tone={item.tone}>
-            <div class="cover">
-              <ProjectCover cover={item.cover} lazy />
-            </div>
-            <span>
-              <small>{label}</small>
-              <strong>
-                {item.title}
-                <Icon name="arrow-right" size={18} />
-              </strong>
-              <span>{keepDots(item.service)}</span>
-            </span>
-          </a>
-        ))
-      }
-    </div>
-  </section>
-  <Lightbox />
-</Base>
+        <div class="wrap detail-main">
+          {
+            shotSets[project.key] && (
+              <div class="detail-screens">
+                <Slider set={project.key} />
+              </div>
+            )
+          }
+
+          <div class="detail-body">
+            {
+              toc.length > 0 && (
+                <aside class="detail-aside">
+                  <nav aria-label={t.tocLabel} data-toc>
+                    <p>{t.toc}</p>
+                    {toc.map((item) => (
+                      <a href={`#${item.slug}`}>{keepDots(item.text)}</a>
+                    ))}
+                  </nav>
+                </aside>
+              )
+            }
+            <div class="case-prose" set:html={body} />
+          </div>
+        </div>
+      </article>
+
+      <section class="wrap block is-lined" aria-labelledby="more-title">
+        <div class="section-title">
+          <Title id="more-title" en="More Projects" ko="다른 프로젝트" />
+          <a class="text-link" href={`${home}#projects`}><Icon name="grid" size={17} />{t.all}</a>
+        </div>
+        <div class="related">
+          {
+            siblings.map(({ label, item }) => (
+              <a class="related-project" href={`${home}${item.path}`} data-tone={item.tone}>
+                <div class="cover">
+                  <ProjectCover cover={item.cover} lazy />
+                </div>
+                <span>
+                  <small>{label}</small>
+                  <strong>
+                    {item.title}
+                    <Icon name="arrow-right" size={18} />
+                  </strong>
+                  <span>{keepDots(item.service)}</span>
+                </span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+      <Lightbox />
+    </Base>
+  )
+}
 
 <script>
   import { followScroll } from '../lib/scroll-spy';
