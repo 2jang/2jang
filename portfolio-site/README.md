@@ -138,6 +138,7 @@ python scripts/make-resume-pages.py "<이력서 PDF 경로>"
 ```
 
 - PDF 를 `public/resume.pdf` 로 복사하고, 쪽 그림을 `public/resume-pages` 에 다시 만들고, PDF 크기와 쪽 크기를 `src/data/resume.json` 에 적습니다.
+- 사람인에서 받은 PDF 는 첨부한 포트폴리오 파일에 로그인해야 열리는 주소가 걸려 있습니다. 스크립트가 이 링크를 `https://2jang.dev/portfolio.pdf` 로 바꿉니다. 그래서 Google Drive 에도 원본이 아니라 `public/resume.pdf` 를 올립니다.
 - Google Drive 의 파일은 따로 바꿉니다. Drive 에서 새 버전으로 올리면 주소가 바뀌지 않습니다. 주소가 바뀌었으면 `src/data/resume.json` 의 `drive` 를 고칩니다.
 - 이력서에는 연락처가 들어 있어 검색 결과에 나오지 않게 했습니다. 페이지는 `noindex` 로, PDF 와 쪽 그림은 `public/_headers` 로 막습니다.
 - 이력서 페이지로 가는 링크는 머리글과 바닥글, 메인 페이지의 소개 구역에 있습니다.
